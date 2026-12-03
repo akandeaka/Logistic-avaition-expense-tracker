@@ -172,6 +172,10 @@ body::before {
 .auth-toggle a:hover { text-decoration: underline; }
 .auth-error { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--danger); padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-top: 12px; display:none; }
 .auth-success { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--success); padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-top: 12px; display:none; }
+.auth-status-box { text-align: center; padding: 20px; }
+.auth-status-box .icon { font-size: 64px; margin-bottom: 16px; }
+.auth-status-box h2 { font-size: 22px; margin-bottom: 12px; color: #fff; }
+.auth-status-box p { color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
 
 /* LAYOUT */
 .app-layout { display: flex; min-height: 100vh; position: relative; z-index: 1; }
@@ -184,18 +188,28 @@ body::before {
   -webkit-backdrop-filter: blur(20px);
   border-right: 1px solid var(--border);
   padding: 24px 16px;
-  position: fixed; top: 0; left: 0; bottom: 0;
-  overflow-y: auto; z-index: 100;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 100;
   transition: transform 0.3s;
 }
 .sidebar-logo {
-  display: flex; align-items: center; gap: 12px;
-  padding: 0 8px 24px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
 }
 .sidebar-logo-icon {
-  width: 50px; height: 50px;
-  background: transparent; border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
+  width: 50px;
+  height: 50px;
+  background: transparent;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   box-shadow: none;
 }
 .sidebar-logo-icon img { width: 100%; height: 100%; object-fit: contain; }
@@ -205,9 +219,18 @@ body::before {
 .nav-section { margin-bottom: 24px; }
 .nav-section-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); padding: 0 12px; margin-bottom: 8px; font-weight: 600; }
 .nav-item {
-  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px;
-  color: var(--text-secondary); cursor: pointer; font-size: 14px; font-weight: 500;
-  transition: all 0.2s; margin-bottom: 2px; border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  margin-bottom: 2px;
+  border: 1px solid transparent;
 }
 .nav-item:hover { background: var(--bg-glass); color: var(--text-primary); }
 .nav-item.active { background: rgba(45, 138, 78, 0.1); color: #2d8a4e; border-color: rgba(45, 138, 78, 0.2); }
@@ -219,7 +242,8 @@ body::before {
 .user-avatar {
   width: 36px; height: 36px;
   background: linear-gradient(135deg, #1e3a5f 0%, #2d8a4e 100%);
-  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
   font-weight: 600; font-size: 14px; color: #fff;
 }
 .user-info { flex: 1; min-width: 0; }
@@ -244,8 +268,13 @@ body::before {
 
 /* CARDS */
 .card { 
-  background: var(--bg-card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 20px;
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 16px; 
+  padding: 24px; 
+  margin-bottom: 20px;
   transition: all 0.2s;
 }
 .card:hover { border-color: var(--border-light); }
@@ -255,8 +284,14 @@ body::before {
 /* KPI GRID */
 .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
 .kpi-card { 
-  background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border);
-  border-radius: 14px; padding: 20px; position: relative; overflow: hidden; transition: all 0.3s;
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 14px; 
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
 }
 .kpi-card:hover { transform: translateY(-2px); border-color: var(--border-light); box-shadow: var(--shadow-md); }
 .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gradient-primary); opacity: 0; transition: opacity 0.3s; }
@@ -274,8 +309,12 @@ body::before {
 /* TOP CUSTOMER SPOTLIGHT */
 .top-customer-spotlight {
   background: linear-gradient(135deg, rgba(251, 191, 36, 0.08) 0%, rgba(245, 158, 11, 0.04) 100%);
-  border: 1px solid rgba(251, 191, 36, 0.2); border-radius: 20px; padding: 28px; margin-bottom: 24px;
-  position: relative; overflow: hidden;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
 }
 .top-customer-spotlight::before { content: ''; position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(251, 191, 36, 0.15) 0%, transparent 70%); border-radius: 50%; }
 .top-customer-spotlight::after { content: '👑'; position: absolute; top: 20px; right: 24px; font-size: 48px; opacity: 0.3; }
@@ -316,8 +355,15 @@ body::before {
 .form-group { display: flex; flex-direction: column; }
 .form-group label { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 .form-group input, .form-group select, .form-group textarea { 
-  padding: 10px 12px; background: rgba(3, 7, 18, 0.6); border: 1px solid var(--border); border-radius: 8px; 
-  color: var(--text-primary); font-size: 14px; outline: none; transition: all 0.2s; font-family: inherit;
+  padding: 10px 12px; 
+  background: rgba(3, 7, 18, 0.6);
+  border: 1px solid var(--border); 
+  border-radius: 8px; 
+  color: var(--text-primary); 
+  font-size: 14px; 
+  outline: none; 
+  transition: all 0.2s;
+  font-family: inherit;
 }
 .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 .form-group textarea { resize: vertical; min-height: 70px; }
@@ -348,6 +394,9 @@ tr:hover td { background: rgba(45, 138, 78, 0.03); }
 .status-paid { background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.2); }
 .status-partial { background: rgba(245, 158, 11, 0.1); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.2); }
 .status-unpaid { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2); }
+.status-approved { background: rgba(45, 138, 78, 0.1); color: var(--success); border: 1px solid rgba(45, 138, 78, 0.2); }
+.status-pending { background: rgba(245, 158, 11, 0.1); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.2); }
+.status-suspended { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2); }
 .no-data { text-align: center; padding: 48px 20px; color: var(--text-muted); font-size: 14px; }
 
 /* FILTER BAR */
@@ -386,6 +435,11 @@ tr:hover td { background: rgba(45, 138, 78, 0.03); }
 /* MOBILE MENU */
 .mobile-menu-btn { display: none; position: fixed; top: 16px; left: 16px; z-index: 200; width: 40px; height: 40px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); font-size: 18px; cursor: pointer; align-items: center; justify-content: center; }
 
+/* MODAL */
+.modal-overlay { display: none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.8); z-index:2000; align-items:center; justify-content:center; padding:20px; backdrop-filter: blur(5px); }
+.modal-overlay.active { display: flex; }
+.modal-content { background: var(--bg-card-solid); border: 1px solid var(--border); border-radius: 16px; padding: 32px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; }
+
 /* RESPONSIVE */
 @media (max-width: 1024px) {
   .sidebar { transform: translateX(-100%); }
@@ -420,7 +474,7 @@ tr:hover td { background: rgba(45, 138, 78, 0.03); }
       <input type="password" id="loginPassword" placeholder="Enter your password">
       <div id="loginError" class="auth-error"></div>
       <button class="auth-btn" onclick="handleLogin()">Sign In to Dashboard</button>
-      <p class="auth-toggle">New to AKINEX? <a onclick="toggleAuth()">Create account</a></p>
+      <p class="auth-toggle">New to AKINEX? <a onclick="toggleAuth()">Request Access</a></p>
     </div>
 
     <div id="signupForm" style="display:none">
@@ -436,8 +490,26 @@ tr:hover td { background: rgba(45, 138, 78, 0.03); }
       <input type="password" id="signupConfirm" placeholder="Confirm password">
       <div id="signupError" class="auth-error"></div>
       <div id="signupSuccess" class="auth-success"></div>
-      <button class="auth-btn" onclick="handleSignup()">Create Account</button>
+      <button class="auth-btn" onclick="handleSignup()">Request Account Access</button>
       <p class="auth-toggle">Already have an account? <a onclick="toggleAuth()">Sign in</a></p>
+    </div>
+
+    <div id="pendingForm" style="display:none">
+      <div class="auth-status-box">
+        <div class="icon">⏳</div>
+        <h2>Account Pending Approval</h2>
+        <p>Your account has been created successfully, but it requires admin validation before you can access the platform.<br><br>Please contact the administrator to activate your account.</p>
+        <button class="auth-btn" onclick="handleLogout()">Back to Login</button>
+      </div>
+    </div>
+
+    <div id="suspendedForm" style="display:none">
+      <div class="auth-status-box">
+        <div class="icon">🚫</div>
+        <h2>Account Suspended</h2>
+        <p>Your access to the AKINEX platform has been suspended. This usually happens due to unpaid subscription fees or policy violations.<br><br>Please contact support to resolve this issue.</p>
+        <button class="auth-btn" onclick="handleLogout()">Back to Login</button>
+      </div>
     </div>
   </div>
 </div>
@@ -447,47 +519,33 @@ tr:hover td { background: rgba(45, 138, 78, 0.03); }
   <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
   
   <div class="app-layout">
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-logo">
-        <div class="sidebar-logo-icon">
-          <img src="logo.png" alt="AKINEX">
-        </div>
-        <div class="sidebar-logo-text">
-          AKINEX
-          <span>Technologies</span>
-        </div>
+        <div class="sidebar-logo-icon"><img src="logo.png" alt="AKINEX"></div>
+        <div class="sidebar-logo-text">AKINEX<span>Technologies</span></div>
       </div>
 
       <div class="nav-section">
         <div class="nav-section-title">Main</div>
-        <div class="nav-item active" onclick="switchTab('dashboard', this)">
-          <span class="nav-item-icon">📊</span> Dashboard
-        </div>
-        <div class="nav-item" onclick="switchTab('jobs', this)">
-          <span class="nav-item-icon">📋</span> Jobs & Shipments
-          <span class="nav-item-badge" id="jobCount">0</span>
-        </div>
-        <div class="nav-item" onclick="switchTab('customers', this)">
-          <span class="nav-item-icon">👥</span> Customers
-        </div>
+        <div class="nav-item active" onclick="switchTab('dashboard', this)"><span class="nav-item-icon">📊</span> Dashboard</div>
+        <div class="nav-item" onclick="switchTab('jobs', this)"><span class="nav-item-icon">📋</span> Jobs & Shipments <span class="nav-item-badge" id="jobCount">0</span></div>
+        <div class="nav-item" onclick="switchTab('customers', this)"><span class="nav-item-icon">👥</span> Customers</div>
       </div>
 
       <div class="nav-section">
         <div class="nav-section-title">Analytics</div>
-        <div class="nav-item" onclick="switchTab('reports', this)">
-          <span class="nav-item-icon">📈</span> Reports
-        </div>
-        <div class="nav-item" onclick="switchTab('insights', this)">
-          <span class="nav-item-icon">🧠</span> AI Insights
-        </div>
+        <div class="nav-item" onclick="switchTab('reports', this)"><span class="nav-item-icon">📈</span> Reports</div>
+        <div class="nav-item" onclick="switchTab('insights', this)"><span class="nav-item-icon">🧠</span> AI Insights</div>
+      </div>
+
+      <div class="nav-section" id="adminNavSection" style="display:none">
+        <div class="nav-section-title">Administration</div>
+        <div class="nav-item" onclick="switchTab('admin', this)"><span class="nav-item-icon">🛡️</span> Admin Panel</div>
       </div>
 
       <div class="nav-section">
         <div class="nav-section-title">System</div>
-        <div class="nav-item" onclick="switchTab('data', this)">
-          <span class="nav-item-icon">⚙️</span> Data & Settings
-        </div>
+        <div class="nav-item" onclick="switchTab('data', this)"><span class="nav-item-icon">⚙️</span> Data & Settings</div>
       </div>
 
       <div class="sidebar-footer">
@@ -498,65 +556,29 @@ tr:hover td { background: rgba(45, 138, 78, 0.03); }
             <div class="user-email" id="userEmail">user@email.com</div>
           </div>
         </div>
-        <div class="sync-indicator" id="syncStatus">
-          <span class="sync-dot"></span>
-          <span>Cloud Synced</span>
-        </div>
+        <div class="sync-indicator" id="syncStatus"><span class="sync-dot"></span><span>Cloud Synced</span></div>
         <button class="logout-btn" onclick="handleLogout()" style="margin-top:10px">🚪 Sign Out</button>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main-content">
       <!-- DASHBOARD PAGE -->
       <div id="page-dashboard" class="page active">
         <div class="top-bar">
-          <div class="page-title">
-            Dashboard
-            <span>Real-time overview of your logistics operations</span>
-          </div>
-          <div class="top-actions">
-            <button class="btn btn-primary" onclick="switchTab('jobs', document.querySelectorAll('.nav-item')[1])">+ New Job</button>
-          </div>
+          <div class="page-title">Dashboard<span>Real-time overview of your logistics operations</span></div>
+          <div class="top-actions"><button class="btn btn-primary" onclick="switchTab('jobs', document.querySelectorAll('.nav-item')[1])">+ New Job</button></div>
         </div>
-
         <div class="filter-bar">
-          <div class="form-group">
-            <label>Period</label>
-            <select id="dashPeriod" onchange="loadDashboard()">
-              <option value="today">Today</option>
-              <option value="week">This Week</option>
-              <option value="month" selected>This Month</option>
-              <option value="quarter">This Quarter</option>
-              <option value="year">This Year</option>
-              <option value="all">All Time</option>
-              <option value="custom">Custom Range</option>
-            </select>
-          </div>
-          <div class="form-group" id="customDashRange" style="display:none">
-            <label>From</label>
-            <input type="date" id="dashDateFrom" onchange="loadDashboard()">
-          </div>
-          <div class="form-group" id="customDashRange2" style="display:none">
-            <label>To</label>
-            <input type="date" id="dashDateTo" onchange="loadDashboard()">
-          </div>
+          <div class="form-group"><label>Period</label><select id="dashPeriod" onchange="loadDashboard()"><option value="today">Today</option><option value="week">This Week</option><option value="month" selected>This Month</option><option value="quarter">This Quarter</option><option value="year">This Year</option><option value="all">All Time</option><option value="custom">Custom Range</option></select></div>
+          <div class="form-group" id="customDashRange" style="display:none"><label>From</label><input type="date" id="dashDateFrom" onchange="loadDashboard()"></div>
+          <div class="form-group" id="customDashRange2" style="display:none"><label>To</label><input type="date" id="dashDateTo" onchange="loadDashboard()"></div>
         </div>
-
         <div class="kpi-grid" id="kpiGrid"></div>
         <div id="topCustomerSpotlight"></div>
-
         <div class="insights-panel" id="insightsPanel">
-          <div class="insights-header">
-            <div>
-              <h2>🧠 Business Intelligence</h2>
-              <div class="insights-subtitle">AI-powered analysis based on aviation, shipping & clearing industry benchmarks</div>
-            </div>
-            <div class="insights-tag">Live Analysis</div>
-          </div>
+          <div class="insights-header"><div><h2>🧠 Business Intelligence</h2><div class="insights-subtitle">AI-powered analysis based on aviation, shipping & clearing industry benchmarks</div></div><div class="insights-tag">Live Analysis</div></div>
           <div id="insightsContent"></div>
         </div>
-
         <div class="charts-grid">
           <div class="chart-card"><h3>💰 Revenue vs Cost vs Profit</h3><div class="chart-container"><canvas id="revenueChart"></canvas></div></div>
           <div class="chart-card"><h3>📈 Profit Trend (12 Months)</h3><div class="chart-container"><canvas id="profitTrendChart"></canvas></div></div>
@@ -573,37 +595,16 @@ tr:hover td { background: rgba(45, 138, 78, 0.03); }
           <div class="chart-card"><h3>📉 Monthly Performance</h3><div class="chart-container"><canvas id="trendChart"></canvas></div></div>
           <div class="chart-card"><h3>⚖️ Direction Profitability</h3><div class="chart-container"><canvas id="directionProfitChart"></canvas></div></div>
         </div>
-
-        <div class="card">
-          <h2 class="card-title"><span class="icon">🏆</span> Top Customers</h2>
-          <div class="table-wrapper">
-            <table>
-              <thead><tr><th>Rank</th><th>Customer</th><th>Jobs</th><th>Billed</th><th>Paid</th><th>Owed</th><th>Status</th></tr></thead>
-              <tbody id="topCustomersTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title"><span class="icon">⚠️</span> Outstanding Payments</h2>
-          <div class="table-wrapper">
-            <table>
-              <thead><tr><th>Date</th><th>Customer</th><th>Goods</th><th>Charged</th><th>Paid</th><th>Owed</th></tr></thead>
-              <tbody id="outstandingTableBody"></tbody>
-            </table>
-          </div>
-        </div>
+        <div class="card"><h2 class="card-title"><span class="icon">🏆</span> Top Customers</h2><div class="table-wrapper"><table><thead><tr><th>Rank</th><th>Customer</th><th>Jobs</th><th>Billed</th><th>Paid</th><th>Owed</th><th>Status</th></tr></thead><tbody id="topCustomersTableBody"></tbody></table></div></div>
+        <div class="card"><h2 class="card-title"><span class="icon">⚠️</span> Outstanding Payments</h2><div class="table-wrapper"><table><thead><tr><th>Date</th><th>Customer</th><th>Goods</th><th>Charged</th><th>Paid</th><th>Owed</th></tr></thead><tbody id="outstandingTableBody"></tbody></table></div></div>
       </div>
 
       <!-- JOBS PAGE -->
       <div id="page-jobs" class="page">
-        <div class="top-bar">
-          <div class="page-title">Jobs & Shipments<span>Manage all your clearing, import, and export operations</span></div>
-        </div>
+        <div class="top-bar"><div class="page-title">Jobs & Shipments<span>Manage all your clearing, import, and export operations</span></div></div>
         <div class="card">
           <h2 class="card-title" id="jobFormTitle">➕ Add New Job / Shipment</h2>
           <input type="hidden" id="editJobId" value="">
-          
           <div class="form-section-title"><span class="num">1</span> Customer & Service Details</div>
           <div class="form-grid">
             <div class="form-group"><label>Date</label><input type="date" id="jobDate"></div>
@@ -612,14 +613,12 @@ tr:hover td { background: rgba(45, 138, 78, 0.03); }
             <div class="form-group"><label>Goods Description</label><input type="text" id="jobGoods" placeholder="e.g. 10kg groundnut"></div>
             <div class="form-group"><label>Origin / Destination</label><input type="text" id="jobOrigin" placeholder="e.g. London → Lagos"></div>
           </div>
-
           <div class="form-section-title"><span class="num">2</span> Billing Information</div>
           <div class="form-grid">
             <div class="form-group"><label>Currency</label><select id="jobCurrency" onchange="calcJobBalance()"><option value="NGN">₦ NGN</option><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option></select></div>
             <div class="form-group"><label>Amount Charged</label><input type="number" id="jobCharged" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()"></div>
             <div class="form-group"><label>Amount in ₦ (auto-converted)</label><input type="text" id="jobChargedNGN" readonly placeholder="0.00" style="background: rgba(45, 138, 78, 0.05);"></div>
           </div>
-
           <div class="form-section-title"><span class="num">3</span> Payment Status</div>
           <div class="form-grid">
             <div class="form-group"><label>Status</label><select id="jobStatus" onchange="handleStatusChange()"><option value="Paid in Full">✅ Paid in Full</option><option value="Partially Paid">⏳ Partially Paid</option><option value="Unpaid">❌ Unpaid</option></select></div>
@@ -627,7 +626,6 @@ tr:hover td { background: rgba(45, 138, 78, 0.03); }
             <div class="form-group"><label>Balance Owed (auto)</label><input type="text" id="jobOwed" readonly placeholder="0.00" style="background: rgba(239, 68, 68, 0.05);"></div>
             <div class="form-group"><label>Payment Method</label><select id="jobPaymentMethod"><option value="Cash">💵 Cash</option><option value="Bank Transfer">🏦 Bank Transfer</option><option value="Cheque">📝 Cheque</option><option value="Mobile Money">📱 Mobile Money</option><option value="Other">Other</option></select></div>
           </div>
-
           <div class="form-section-title"><span class="num">4</span> Operational Expenses (₦)</div>
           <div class="form-grid">
             <div class="form-group"><label>🚛 Transport</label><input type="number" id="expTransport" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()"></div>
@@ -637,17 +635,14 @@ tr:hover td { background: rgba(45, 138, 78, 0.03); }
             <div class="form-group"><label>📦 Miscellaneous</label><input type="number" id="expMisc" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()"></div>
             <div class="form-group"><label>➕ Other</label><input type="number" id="expOther" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()"></div>
           </div>
-
           <div class="form-section-title"><span class="num">5</span> Notes</div>
           <div class="form-group"><textarea id="jobNotes" placeholder="Optional notes about this shipment..."></textarea></div>
-
           <div class="btn-group">
             <button class="btn btn-primary" onclick="saveJob()">💾 Save Job</button>
             <button class="btn btn-secondary" onclick="clearJobForm()">Clear Form</button>
             <button class="btn btn-secondary" id="cancelEditBtn" style="display:none" onclick="cancelEdit()">Cancel Edit</button>
           </div>
         </div>
-
         <div class="card">
           <h2 class="card-title"><span class="icon">📋</span> All Jobs</h2>
           <div class="filter-bar">
@@ -655,57 +650,23 @@ tr:hover td { background: rgba(45, 138, 78, 0.03); }
             <div class="form-group"><label>Direction</label><select id="jobFilterDirection" onchange="renderJobs()"><option value="All">All Directions</option><option value="Export">Export</option><option value="Import">Import</option><option value="Clearing">Clearing</option></select></div>
             <div class="form-group" style="flex:1;min-width:200px"><label>Search</label><input type="text" id="jobSearch" placeholder="Search customer or goods..." oninput="renderJobs()"></div>
           </div>
-          <div class="table-wrapper">
-            <table>
-              <thead><tr><th>Date</th><th>Customer</th><th>Dir</th><th>Goods</th><th>Charged</th><th>Paid</th><th>Owed</th><th>Expenses</th><th>Profit</th><th>Status</th><th>Actions</th></tr></thead>
-              <tbody id="jobsTableBody"></tbody>
-            </table>
-          </div>
+          <div class="table-wrapper"><table><thead><tr><th>Date</th><th>Customer</th><th>Dir</th><th>Goods</th><th>Charged</th><th>Paid</th><th>Owed</th><th>Expenses</th><th>Profit</th><th>Status</th><th>Actions</th></tr></thead><tbody id="jobsTableBody"></tbody></table></div>
         </div>
       </div>
 
       <!-- CUSTOMERS PAGE -->
       <div id="page-customers" class="page">
         <div class="top-bar"><div class="page-title">Customers<span>Complete customer relationship overview</span></div></div>
-        <div class="card">
-          <h2 class="card-title"><span class="icon">👥</span> Customer Summary (All Time)</h2>
-          <div class="table-wrapper">
-            <table>
-              <thead><tr><th>Customer</th><th>Jobs</th><th>Total Billed</th><th>Total Paid</th><th>Outstanding</th><th>Last Job</th><th>Status</th></tr></thead>
-              <tbody id="customersTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-        <div class="card">
-          <h2 class="card-title"><span class="icon">⚠️</span> Outstanding Payments</h2>
-          <div class="table-wrapper">
-            <table>
-              <thead><tr><th>Date</th><th>Customer</th><th>Goods</th><th>Charged</th><th>Paid</th><th>Owed</th></tr></thead>
-              <tbody id="outstandingTableBody2"></tbody>
-            </table>
-          </div>
-        </div>
+        <div class="card"><h2 class="card-title"><span class="icon">👥</span> Customer Summary (All Time)</h2><div class="table-wrapper"><table><thead><tr><th>Customer</th><th>Jobs</th><th>Total Billed</th><th>Total Paid</th><th>Outstanding</th><th>Last Job</th><th>Status</th></tr></thead><tbody id="customersTableBody"></tbody></table></div></div>
+        <div class="card"><h2 class="card-title"><span class="icon">⚠️</span> Outstanding Payments</h2><div class="table-wrapper"><table><thead><tr><th>Date</th><th>Customer</th><th>Goods</th><th>Charged</th><th>Paid</th><th>Owed</th></tr></thead><tbody id="outstandingTableBody2"></tbody></table></div></div>
       </div>
 
       <!-- REPORTS PAGE -->
       <div id="page-reports" class="page">
         <div class="top-bar"><div class="page-title">Performance Reports<span>Detailed analytics with custom date ranges</span></div></div>
         <div class="card">
-          <div class="report-header">
-            <div><h2 class="card-title" style="margin:0">📊 Generate Report</h2></div>
-            <div class="report-period">
-              <button class="period-btn" onclick="setReportPeriod('week', this)">Weekly</button>
-              <button class="period-btn active" onclick="setReportPeriod('month', this)">Monthly</button>
-              <button class="period-btn" onclick="setReportPeriod('quarter', this)">Quarterly</button>
-              <button class="period-btn" onclick="setReportPeriod('year', this)">Yearly</button>
-              <button class="period-btn" onclick="setReportPeriod('custom', this)">Custom</button>
-            </div>
-          </div>
-          <div class="custom-date-range" id="customReportRange" style="display:none;margin-top:16px">
-            <div class="form-group"><label>From</label><input type="date" id="reportDateFrom"></div>
-            <div class="form-group"><label>To</label><input type="date" id="reportDateTo"></div>
-            <button class="btn btn-primary" onclick="generateReport()" style="margin-top:18px">Generate Report</button>
-          </div>
+          <div class="report-header"><div><h2 class="card-title" style="margin:0">📊 Generate Report</h2></div><div class="report-period"><button class="period-btn" onclick="setReportPeriod('week', this)">Weekly</button><button class="period-btn active" onclick="setReportPeriod('month', this)">Monthly</button><button class="period-btn" onclick="setReportPeriod('quarter', this)">Quarterly</button><button class="period-btn" onclick="setReportPeriod('year', this)">Yearly</button><button class="period-btn" onclick="setReportPeriod('custom', this)">Custom</button></div></div>
+          <div class="custom-date-range" id="customReportRange" style="display:none;margin-top:16px"><div class="form-group"><label>From</label><input type="date" id="reportDateFrom"></div><div class="form-group"><label>To</label><input type="date" id="reportDateTo"></div><button class="btn btn-primary" onclick="generateReport()" style="margin-top:18px">Generate Report</button></div>
         </div>
         <div id="reportContent"></div>
       </div>
@@ -714,11 +675,23 @@ tr:hover td { background: rgba(45, 138, 78, 0.03); }
       <div id="page-insights" class="page">
         <div class="top-bar"><div class="page-title">AI Business Insights<span>Industry-specific recommendations powered by your data</span></div></div>
         <div class="insights-panel">
-          <div class="insights-header">
-            <div><h2>🧠 Strategic Business Intelligence</h2><div class="insights-subtitle">Aviation, shipping & clearing industry benchmarks applied to your operations</div></div>
-            <div class="insights-tag">Powered by AKINEX AI</div>
-          </div>
+          <div class="insights-header"><div><h2>🧠 Strategic Business Intelligence</h2><div class="insights-subtitle">Aviation, shipping & clearing industry benchmarks applied to your operations</div></div><div class="insights-tag">Powered by AKINEX AI</div></div>
           <div id="insightsContentFull"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN PANEL PAGE -->
+      <div id="page-admin" class="page">
+        <div class="top-bar"><div class="page-title">Admin Supervision Panel<span>Manage users, approve accounts, and handle subscriptions</span></div></div>
+        <div class="kpi-grid" id="adminKpiGrid"></div>
+        <div class="card">
+          <h2 class="card-title"><span class="icon">🛡️</span> Registered Users</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Name</th><th>Company</th><th>Email</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="adminUsersTableBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -735,6 +708,21 @@ tr:hover td { background: rgba(45, 138, 78, 0.03); }
             <button class="btn btn-danger" onclick="confirmClearData()">🗑️ Clear All Data</button>
           </div>
         </div>
+
+        <div class="card" style="border: 1px solid rgba(45, 138, 78, 0.3);">
+          <h2 class="card-title"><span class="icon">🔄</span> Migrate Data from Old Account</h2>
+          <p style="color:var(--text-secondary);margin-bottom:16px;font-size:14px;line-height:1.6">Moving from an old account? Follow these 3 simple steps to transfer all your jobs, customers, and settings.</p>
+          <div style="background: rgba(0,0,0,0.2); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+            <div style="display: flex; gap: 16px; margin-bottom: 16px; align-items: flex-start;"><div style="background: var(--gradient-primary); color: #fff; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">1</div><div><div style="font-weight: 600; margin-bottom: 4px;">Export from Old Account</div><div style="font-size: 13px; color: var(--text-secondary);">Sign in to your OLD account → Go to Data & Settings → Click "📥 Export Backup (JSON)"</div></div></div>
+            <div style="display: flex; gap: 16px; margin-bottom: 16px; align-items: flex-start;"><div style="background: var(--gradient-primary); color: #fff; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">2</div><div><div style="font-weight: 600; margin-bottom: 4px;">Sign in to New Account</div><div style="font-size: 13px; color: var(--text-secondary);">Log out and sign in (or create) your NEW account</div></div></div>
+            <div style="display: flex; gap: 16px; align-items: flex-start;"><div style="background: var(--gradient-primary); color: #fff; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">3</div><div><div style="font-weight: 600; margin-bottom: 4px;">Import the Backup File</div><div style="font-size: 13px; color: var(--text-secondary);">Click the button below and select the JSON file you exported in Step 1</div></div></div>
+          </div>
+          <div class="btn-group" style="margin-top: 0;">
+            <button class="btn btn-primary" onclick="openMigrationModal()">🔄 Start Data Migration</button>
+            <button class="btn btn-secondary" onclick="showMigrationHelp()">❓ Need Help?</button>
+          </div>
+        </div>
+
         <div class="card">
           <h2 class="card-title"><span class="icon">💱</span> Exchange Rates</h2>
           <p style="color:var(--text-secondary);margin-bottom:16px;font-size:13px">Set current rates for automatic currency conversion</p>
@@ -750,37 +738,84 @@ tr:hover td { background: rgba(45, 138, 78, 0.03); }
   </div>
 </div>
 
+<!-- MIGRATION MODAL -->
+<div class="modal-overlay" id="migrationModal">
+  <div class="modal-content">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <h2 style="font-size: 20px; font-weight: 700; color: var(--text-primary);">🔄 Migrate Your Data</h2>
+      <button onclick="closeMigrationModal()" style="background:none; border:none; color:var(--text-secondary); font-size:24px; cursor:pointer;">&times;</button>
+    </div>
+    
+    <div id="migrationStep1">
+      <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 14px;">Select the backup file (.json) exported from your old account.</p>
+      <div style="border: 2px dashed var(--border); border-radius: 12px; padding: 32px; text-align: center; margin-bottom: 20px; cursor: pointer;" onclick="document.getElementById('migrationFile').click()">
+        <div style="font-size: 48px; margin-bottom: 12px;">📁</div>
+        <div style="font-weight: 600; margin-bottom: 4px;">Click to select backup file</div>
+        <div style="font-size: 12px; color: var(--text-muted);">or drag and drop here</div>
+      </div>
+      <input type="file" id="migrationFile" accept=".json" style="display:none" onchange="handleMigrationFile(event)">
+      <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 10px; padding: 14px; margin-bottom: 20px; font-size: 13px; color: var(--warning);">⚠️ <strong>Important:</strong> This will <strong>merge</strong> the imported data with your current data.</div>
+      <div style="display: flex; gap: 10px;"><button class="btn btn-secondary" onclick="closeMigrationModal()" style="flex:1;">Cancel</button></div>
+    </div>
+
+    <div id="migrationStep2" style="display:none;">
+      <div style="text-align: center; padding: 20px 0;">
+        <div style="font-size: 64px; margin-bottom: 16px;">📊</div>
+        <h3 style="font-size: 18px; margin-bottom: 8px;">Migration Preview</h3>
+        <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 24px;">Review what will be imported:</p>
+        <div id="migrationPreview" style="background: rgba(0,0,0,0.2); border-radius: 10px; padding: 16px; margin-bottom: 20px; text-align: left;"></div>
+        <div style="display: flex; gap: 10px;"><button class="btn btn-secondary" onclick="resetMigration()" style="flex:1;">Back</button><button class="btn btn-primary" onclick="confirmMigration()" style="flex:1;">✓ Confirm Import</button></div>
+      </div>
+    </div>
+
+    <div id="migrationStep3" style="display:none;">
+      <div style="text-align: center; padding: 20px 0;">
+        <div style="font-size: 64px; margin-bottom: 16px;" id="migrationResultIcon">⏳</div>
+        <h3 style="font-size: 18px; margin-bottom: 8px;" id="migrationResultTitle">Migrating...</h3>
+        <p style="color: var(--text-secondary); font-size: 13px;" id="migrationResultText">Please wait while your data is transferred.</p>
+        <button class="btn btn-primary" id="migrationDoneBtn" onclick="closeMigrationModal()" style="margin-top: 20px; display:none;">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 // ==================== FIREBASE CONFIG ====================
-// REPLACE WITH YOUR OWN FIREBASE CONFIG FROM FIREBASE CONSOLE
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyCTcWUeJwp-0P3Fr-01JbsHCAn7-Z5ZBh8",
+  authDomain: "logistic-avaiation-exp-tracker.firebaseapp.com",
+  projectId: "logistic-avaiation-exp-tracker",
+  storageBucket: "logistic-avaiation-exp-tracker.firebasestorage.app",
+  messagingSenderId: "239362778127",
+  appId: "1:239362778127:web:035ca8b9405af2f426ef7a"
 };
+
+const ADMIN_EMAIL = 'akande.akinpelu913@gmail.com';
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-let currentUser = null, allJobs = [], exchangeRates = { USD: 1500, GBP: 1900, EUR: 1600 }, charts = {}, reportPeriod = 'month';
+let currentUser = null, currentUserData = null, allJobs = [], exchangeRates = { USD: 1500, GBP: 1900, EUR: 1600 }, charts = {}, reportPeriod = 'month';
 
+// ==================== AUTH ====================
 function toggleAuth() {
   const login = document.getElementById('loginForm'), signup = document.getElementById('signupForm');
-  if (login.style.display === 'none') { login.style.display = 'block'; signup.style.display = 'none'; } 
-  else { login.style.display = 'none'; signup.style.display = 'block'; }
+  const pending = document.getElementById('pendingForm'), suspended = document.getElementById('suspendedForm');
+  login.style.display = 'none'; signup.style.display = 'none'; pending.style.display = 'none'; suspended.style.display = 'none';
+  if (login.dataset.active === 'true') { signup.style.display = 'block'; login.dataset.active = 'false'; } 
+  else { login.style.display = 'block'; login.dataset.active = 'true'; }
   clearAuthErrors();
 }
+
 function clearAuthErrors() {
   document.getElementById('loginError').style.display = 'none';
   document.getElementById('signupError').style.display = 'none';
   document.getElementById('signupSuccess').style.display = 'none';
 }
+
 function showAuthError(id, msg) { const el = document.getElementById(id); el.textContent = msg; el.style.display = 'block'; }
 
 async function handleLogin() {
@@ -789,6 +824,7 @@ async function handleLogin() {
   if (!email || !password) return showAuthError('loginError', 'Please fill in all fields');
   try { await auth.signInWithEmailAndPassword(email, password); } catch(e) { showAuthError('loginError', e.message.replace('Firebase: ','')); }
 }
+
 async function handleSignup() {
   clearAuthErrors();
   const name = document.getElementById('signupName').value.trim(), company = document.getElementById('signupCompany').value.trim();
@@ -800,29 +836,86 @@ async function handleSignup() {
   try {
     const cred = await auth.createUserWithEmailAndPassword(email, password);
     await cred.user.updateProfile({ displayName: name });
-    await db.collection('users').doc(cred.user.uid).set({ name, company, email, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-    document.getElementById('signupSuccess').textContent = '✓ Account created! Signing you in...';
+    await db.collection('users').doc(cred.user.uid).set({ 
+      name, company, email, status: 'pending', 
+      createdAt: firebase.firestore.FieldValue.serverTimestamp() 
+    });
+    document.getElementById('signupSuccess').textContent = '✓ Account created! Waiting for Admin approval.';
     document.getElementById('signupSuccess').style.display = 'block';
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('signupForm').style.display = 'none';
+    document.getElementById('pendingForm').style.display = 'block';
   } catch(e) { showAuthError('signupError', e.message.replace('Firebase: ','')); }
 }
-async function handleLogout() { await auth.signOut(); }
 
-auth.onAuthStateChanged(user => {
+async function handleLogout() { 
+  await auth.signOut(); 
+  document.getElementById('loginForm').style.display = 'block';
+  document.getElementById('signupForm').style.display = 'none';
+  document.getElementById('pendingForm').style.display = 'none';
+  document.getElementById('suspendedForm').style.display = 'none';
+}
+
+auth.onAuthStateChanged(async user => {
   if (user) {
     currentUser = user;
-    document.getElementById('authScreen').style.display = 'none';
-    document.getElementById('mainApp').style.display = 'block';
-    document.getElementById('userEmail').textContent = user.email;
-    document.getElementById('userName').textContent = user.displayName || user.email.split('@')[0];
-    document.getElementById('userAvatar').textContent = (user.displayName || user.email)[0].toUpperCase();
-    loadData();
+    try {
+      const userDoc = await db.collection('users').doc(user.uid).get();
+      if (userDoc.exists) {
+        currentUserData = userDoc.data();
+        const status = currentUserData.status || 'pending';
+        
+        if (status === 'approved' || user.email === ADMIN_EMAIL) {
+          document.getElementById('authScreen').style.display = 'none';
+          document.getElementById('mainApp').style.display = 'block';
+          document.getElementById('userEmail').textContent = user.email;
+          document.getElementById('userName').textContent = user.displayName || user.email.split('@')[0];
+          document.getElementById('userAvatar').textContent = (user.displayName || user.email)[0].toUpperCase();
+          if (user.email === ADMIN_EMAIL) {
+            document.getElementById('adminNavSection').style.display = 'block';
+          } else {
+            document.getElementById('adminNavSection').style.display = 'none';
+          }
+          loadData();
+        } else if (status === 'suspended') {
+          document.getElementById('loginForm').style.display = 'none';
+          document.getElementById('signupForm').style.display = 'none';
+          document.getElementById('pendingForm').style.display = 'none';
+          document.getElementById('suspendedForm').style.display = 'block';
+          document.getElementById('authScreen').style.display = 'flex';
+          document.getElementById('mainApp').style.display = 'none';
+        } else {
+          document.getElementById('loginForm').style.display = 'none';
+          document.getElementById('signupForm').style.display = 'none';
+          document.getElementById('pendingForm').style.display = 'block';
+          document.getElementById('suspendedForm').style.display = 'none';
+          document.getElementById('authScreen').style.display = 'flex';
+          document.getElementById('mainApp').style.display = 'none';
+        }
+      } else {
+        if (user.email === ADMIN_EMAIL) {
+          await db.collection('users').doc(user.uid).set({ name: 'Admin', company: 'AKINEX', email: user.email, status: 'approved', createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          currentUserData = { status: 'approved' };
+          document.getElementById('authScreen').style.display = 'none';
+          document.getElementById('mainApp').style.display = 'block';
+          document.getElementById('adminNavSection').style.display = 'block';
+          loadData();
+        } else {
+          handleLogout();
+        }
+      }
+    } catch(e) {
+      console.error(e);
+      showAuthError('loginError', 'Error checking account status.');
+    }
   } else {
-    currentUser = null;
+    currentUser = null; currentUserData = null;
     document.getElementById('authScreen').style.display = 'flex';
     document.getElementById('mainApp').style.display = 'none';
   }
 });
 
+// ==================== DATA LOADING ====================
 async function loadData() {
   setSyncStatus('loading');
   try {
@@ -850,25 +943,24 @@ function setSyncStatus(status) {
 }
 
 function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+
 function switchTab(tab, btn) {
   document.querySelectorAll('.nav-item').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   if (btn) btn.classList.add('active');
-  else {
-    const items = document.querySelectorAll('.nav-item');
-    const map = { dashboard:0, jobs:1, customers:2, reports:3, insights:4, data:5 };
-    if (items[map[tab]]) items[map[tab]].classList.add('active');
-  }
   document.getElementById('page-' + tab).classList.add('active');
   if (tab === 'dashboard') loadDashboard();
   if (tab === 'jobs') { renderJobs(); updateCustomerDatalist(); }
   if (tab === 'customers') renderCustomers();
   if (tab === 'reports') generateReport();
   if (tab === 'insights') renderFullInsights();
+  if (tab === 'admin') loadAdminPanel();
   if (window.innerWidth < 1024) document.getElementById('sidebar').classList.remove('open');
 }
 
+// ==================== JOB FORM ====================
 function setDefaultDate() { const today = new Date().toISOString().split('T')[0]; if (!document.getElementById('jobDate').value) document.getElementById('jobDate').value = today; }
+
 function handleStatusChange() {
   const status = document.getElementById('jobStatus').value, charged = parseFloat(document.getElementById('jobCharged').value) || 0;
   const currency = document.getElementById('jobCurrency').value, rate = currency === 'NGN' ? 1 : (exchangeRates[currency] || 1);
@@ -877,6 +969,7 @@ function handleStatusChange() {
   else if (status === 'Unpaid') document.getElementById('jobPaid').value = 0;
   calcJobBalance();
 }
+
 function calcJobBalance() {
   const charged = parseFloat(document.getElementById('jobCharged').value) || 0, paid = parseFloat(document.getElementById('jobPaid').value) || 0;
   const currency = document.getElementById('jobCurrency').value, rate = currency === 'NGN' ? 1 : (exchangeRates[currency] || 1);
@@ -885,23 +978,28 @@ function calcJobBalance() {
   const owed = Math.max(0, chargedNGN - paid);
   document.getElementById('jobOwed').value = '₦' + owed.toLocaleString('en-NG', {minimumFractionDigits:2, maximumFractionDigits:2});
 }
-function getExpenses() {
-  return {
-    transport: parseFloat(document.getElementById('expTransport').value) || 0, customs: parseFloat(document.getElementById('expCustoms').value) || 0,
-    agent: parseFloat(document.getElementById('expAgent').value) || 0, documentation: parseFloat(document.getElementById('expDoc').value) || 0,
-    miscellaneous: parseFloat(document.getElementById('expMisc').value) || 0, other: parseFloat(document.getElementById('expOther').value) || 0
-  };
+
+function getExpenses() { 
+  return { 
+    transport: parseFloat(document.getElementById('expTransport').value)||0, 
+    customs: parseFloat(document.getElementById('expCustoms').value)||0, 
+    agent: parseFloat(document.getElementById('expAgent').value)||0, 
+    documentation: parseFloat(document.getElementById('expDoc').value)||0, 
+    miscellaneous: parseFloat(document.getElementById('expMisc').value)||0, 
+    other: parseFloat(document.getElementById('expOther').value)||0 
+  }; 
 }
+
 function totalExpenses(exp) { return exp.transport + exp.customs + exp.agent + exp.documentation + exp.miscellaneous + exp.other; }
 
 async function saveJob() {
   const date = document.getElementById('jobDate').value, customer = document.getElementById('jobCustomer').value.trim();
   const direction = document.getElementById('jobDirection').value, goods = document.getElementById('jobGoods').value.trim();
   const origin = document.getElementById('jobOrigin').value.trim(), currency = document.getElementById('jobCurrency').value;
-  const charged = parseFloat(document.getElementById('jobCharged').value) || 0, paid = parseFloat(document.getElementById('jobPaid').value) || 0;
+  const charged = parseFloat(document.getElementById('jobCharged').value)||0, paid = parseFloat(document.getElementById('jobPaid').value)||0;
   const status = document.getElementById('jobStatus').value, paymentMethod = document.getElementById('jobPaymentMethod').value;
   const notes = document.getElementById('jobNotes').value.trim(), expenses = getExpenses(), expTotal = totalExpenses(expenses);
-  const rate = currency === 'NGN' ? 1 : (exchangeRates[currency] || 1), chargedNGN = charged * rate;
+  const rate = currency === 'NGN' ? 1 : (exchangeRates[currency]||1), chargedNGN = charged * rate;
   const owed = Math.max(0, chargedNGN - paid), profit = paid - expTotal;
   if (!date || !customer) { showToast('Please fill in Date and Customer', 'error'); return; }
   const jobData = { date, customer, direction, goods, origin, currency, charged, paid, chargedNGN, owed, status, paymentMethod, notes, expenses, expTotal, profit, updatedAt: new Date().toISOString() };
@@ -915,239 +1013,233 @@ async function saveJob() {
 }
 
 function clearJobForm() {
-  document.getElementById('editJobId').value = '';
-  document.getElementById('jobFormTitle').innerHTML = '➕ Add New Job / Shipment';
-  document.getElementById('cancelEditBtn').style.display = 'none';
+  document.getElementById('editJobId').value = ''; document.getElementById('jobFormTitle').innerHTML = '➕ Add New Job / Shipment'; document.getElementById('cancelEditBtn').style.display = 'none';
   ['jobCustomer','jobGoods','jobOrigin','jobCharged','jobPaid','jobNotes','expTransport','expCustoms','expAgent','expDoc','expMisc','expOther'].forEach(id => { document.getElementById(id).value = ''; });
   document.getElementById('jobChargedNGN').value = ''; document.getElementById('jobOwed').value = '';
   document.getElementById('jobStatus').value = 'Paid in Full'; document.getElementById('jobPaymentMethod').value = 'Cash';
-  document.getElementById('jobCurrency').value = 'NGN'; document.getElementById('jobDirection').value = 'Export';
-  setDefaultDate();
+  document.getElementById('jobCurrency').value = 'NGN'; document.getElementById('jobDirection').value = 'Export'; setDefaultDate();
 }
+
 function cancelEdit() { clearJobForm(); showToast('Edit cancelled', 'info'); }
+
 function editJob(id) {
   const job = allJobs.find(j => j.id === id); if (!job) return;
-  document.getElementById('editJobId').value = id; document.getElementById('jobFormTitle').innerHTML = '✏️ Edit Job / Shipment';
-  document.getElementById('cancelEditBtn').style.display = 'inline-flex';
-  document.getElementById('jobDate').value = job.date; document.getElementById('jobCustomer').value = job.customer;
-  document.getElementById('jobDirection').value = job.direction; document.getElementById('jobGoods').value = job.goods || '';
-  document.getElementById('jobOrigin').value = job.origin || ''; document.getElementById('jobCurrency').value = job.currency || 'NGN';
-  document.getElementById('jobCharged').value = job.charged || 0; document.getElementById('jobPaid').value = job.paid || 0;
-  document.getElementById('jobStatus').value = job.status || 'Paid in Full'; document.getElementById('jobPaymentMethod').value = job.paymentMethod || 'Cash';
-  document.getElementById('jobNotes').value = job.notes || '';
-  if (job.expenses) {
-    document.getElementById('expTransport').value = job.expenses.transport || 0; document.getElementById('expCustoms').value = job.expenses.customs || 0;
-    document.getElementById('expAgent').value = job.expenses.agent || 0; document.getElementById('expDoc').value = job.expenses.documentation || 0;
-    document.getElementById('expMisc').value = job.expenses.miscellaneous || 0; document.getElementById('expOther').value = job.expenses.other || 0;
-  }
-  calcJobBalance(); window.scrollTo({ top: 0, behavior: 'smooth' });
-  switchTab('jobs', document.querySelectorAll('.nav-item')[1]);
+  document.getElementById('editJobId').value = id; document.getElementById('jobFormTitle').innerHTML = '✏️ Edit Job / Shipment'; document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+  document.getElementById('jobDate').value = job.date; document.getElementById('jobCustomer').value = job.customer; document.getElementById('jobDirection').value = job.direction;
+  document.getElementById('jobGoods').value = job.goods || ''; document.getElementById('jobOrigin').value = job.origin || ''; document.getElementById('jobCurrency').value = job.currency || 'NGN';
+  document.getElementById('jobCharged').value = job.charged || 0; document.getElementById('jobPaid').value = job.paid || 0; document.getElementById('jobStatus').value = job.status || 'Paid in Full';
+  document.getElementById('jobPaymentMethod').value = job.paymentMethod || 'Cash'; document.getElementById('jobNotes').value = job.notes || '';
+  if (job.expenses) { document.getElementById('expTransport').value = job.expenses.transport||0; document.getElementById('expCustoms').value = job.expenses.customs||0; document.getElementById('expAgent').value = job.expenses.agent||0; document.getElementById('expDoc').value = job.expenses.documentation||0; document.getElementById('expMisc').value = job.expenses.miscellaneous||0; document.getElementById('expOther').value = job.expenses.other||0; }
+  calcJobBalance(); window.scrollTo({ top: 0, behavior: 'smooth' }); switchTab('jobs', document.querySelectorAll('.nav-item')[1]);
 }
-async function deleteJob(id) {
-  if (!confirm('Are you sure you want to delete this job? This cannot be undone.')) return;
-  setSyncStatus('saving');
-  try { await db.collection('users').doc(currentUser.uid).collection('jobs').doc(id).delete(); showToast('✓ Job deleted', 'success'); await loadData(); } 
-  catch(e) { showToast('Error deleting: ' + e.message, 'error'); }
-}
+
+async function deleteJob(id) { if (!confirm('Are you sure you want to delete this job?')) return; setSyncStatus('saving'); try { await db.collection('users').doc(currentUser.uid).collection('jobs').doc(id).delete(); showToast('✓ Job deleted', 'success'); await loadData(); } catch(e) { showToast('Error deleting: ' + e.message, 'error'); } }
 
 function renderJobs() {
-  const filterStatus = document.getElementById('jobFilterStatus').value, filterDir = document.getElementById('jobFilterDirection').value;
-  const search = (document.getElementById('jobSearch').value || '').toLowerCase();
-  let filtered = allJobs.filter(j => {
-    if (filterStatus !== 'All' && j.status !== filterStatus) return false;
-    if (filterDir !== 'All' && j.direction !== filterDir) return false;
-    if (search && !j.customer.toLowerCase().includes(search) && !(j.goods||'').toLowerCase().includes(search)) return false;
-    return true;
-  });
+  const filterStatus = document.getElementById('jobFilterStatus').value, filterDir = document.getElementById('jobFilterDirection').value, search = (document.getElementById('jobSearch').value||'').toLowerCase();
+  let filtered = allJobs.filter(j => { if (filterStatus!=='All' && j.status!==filterStatus) return false; if (filterDir!=='All' && j.direction!==filterDir) return false; if (search && !j.customer.toLowerCase().includes(search) && !(j.goods||'').toLowerCase().includes(search)) return false; return true; });
   const tbody = document.getElementById('jobsTableBody');
   if (filtered.length === 0) { tbody.innerHTML = '<tr><td colspan="11" class="no-data">No jobs found. Click "+ New Job" to get started.</td></tr>'; return; }
-  tbody.innerHTML = filtered.map(j => {
-    const statusClass = j.status === 'Paid in Full' ? 'status-paid' : j.status === 'Partially Paid' ? 'status-partial' : 'status-unpaid';
-    const statusIcon = j.status === 'Paid in Full' ? '✓' : j.status === 'Partially Paid' ? '◐' : '✗';
-    return `<tr><td>${formatDate(j.date)}</td><td><strong>${esc(j.customer)}</strong></td><td>${j.direction}</td><td>${esc(j.goods||'-')}</td><td>₦${formatNum(j.chargedNGN||0)}</td><td>₦${formatNum(j.paid||0)}</td><td style="color:${(j.owed||0)>0?'var(--danger)':'var(--success)'}">₦${formatNum(j.owed||0)}</td><td>₦${formatNum(j.expTotal||0)}</td><td style="color:${(j.profit||0)>=0?'var(--success)':'var(--danger)'};font-weight:600">₦${formatNum(j.profit||0)}</td><td><span class="status-badge ${statusClass}">${statusIcon} ${j.status}</span></td><td><button class="btn btn-warning btn-sm" onclick="editJob('${j.id}')" title="Edit">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteJob('${j.id}')" title="Delete">🗑️</button></td></tr>`;
-  }).join('');
+  tbody.innerHTML = filtered.map(j => { const statusClass = j.status==='Paid in Full'?'status-paid':j.status==='Partially Paid'?'status-partial':'status-unpaid'; const statusIcon = j.status==='Paid in Full'?'✓':j.status==='Partially Paid'?'◐':'✗'; return `<tr><td>${formatDate(j.date)}</td><td><strong>${esc(j.customer)}</strong></td><td>${j.direction}</td><td>${esc(j.goods||'-')}</td><td>₦${formatNum(j.chargedNGN||0)}</td><td>₦${formatNum(j.paid||0)}</td><td style="color:${(j.owed||0)>0?'var(--danger)':'var(--success)'}">₦${formatNum(j.owed||0)}</td><td>₦${formatNum(j.expTotal||0)}</td><td style="color:${(j.profit||0)>=0?'var(--success)':'var(--danger)'};font-weight:600">₦${formatNum(j.profit||0)}</td><td><span class="status-badge ${statusClass}">${statusIcon} ${j.status}</span></td><td><button class="btn btn-warning btn-sm" onclick="editJob('${j.id}')" title="Edit">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteJob('${j.id}')" title="Delete">🗑️</button></td></tr>`; }).join('');
 }
 
-function getCustomerStats(jobs) {
-  const customerMap = {};
-  jobs.forEach(j => {
-    if (!customerMap[j.customer]) customerMap[j.customer] = { jobs:0, billed:0, paid:0, owed:0, profit:0, lastDate:'', directions:{}, goodsTypes:{} };
-    const c = customerMap[j.customer]; c.jobs++; c.billed += (j.chargedNGN||0); c.paid += (j.paid||0); c.owed += (j.owed||0); c.profit += (j.profit||0);
-    if (j.date > c.lastDate) c.lastDate = j.date;
-    c.directions[j.direction] = (c.directions[j.direction]||0) + 1; if (j.goods) c.goodsTypes[j.goods] = (c.goodsTypes[j.goods]||0) + 1;
-  });
-  return customerMap;
-}
+function getCustomerStats(jobs) { const customerMap = {}; jobs.forEach(j => { if (!customerMap[j.customer]) customerMap[j.customer] = { jobs:0, billed:0, paid:0, owed:0, profit:0, lastDate:'', directions:{}, goodsTypes:{} }; const c = customerMap[j.customer]; c.jobs++; c.billed += (j.chargedNGN||0); c.paid += (j.paid||0); c.owed += (j.owed||0); c.profit += (j.profit||0); if (j.date > c.lastDate) c.lastDate = j.date; c.directions[j.direction] = (c.directions[j.direction]||0)+1; if (j.goods) c.goodsTypes[j.goods] = (c.goodsTypes[j.goods]||0)+1; }); return customerMap; }
 
 function renderCustomers() {
-  const customerMap = getCustomerStats(allJobs), tbody = document.getElementById('customersTableBody');
-  const entries = Object.entries(customerMap).sort((a,b) => b[1].billed - a[1].billed);
-  if (entries.length === 0) tbody.innerHTML = '<tr><td colspan="7" class="no-data">No customers yet. Add your first job to see customer data.</td></tr>';
-  else tbody.innerHTML = entries.map(([name, c]) => {
-    const statusClass = c.owed <= 0 ? 'status-paid' : c.paid > 0 ? 'status-partial' : 'status-unpaid';
-    const statusText = c.owed <= 0 ? '✓ Clear' : c.paid > 0 ? '◐ Partial' : '✗ Owing';
-    return `<tr><td><strong>${esc(name)}</strong></td><td>${c.jobs}</td><td>₦${formatNum(c.billed)}</td><td>₦${formatNum(c.paid)}</td><td style="color:${c.owed>0?'var(--danger)':'var(--success)'};font-weight:600">₦${formatNum(c.owed)}</td><td>${c.lastDate ? formatDate(c.lastDate) : '-'}</td><td><span class="status-badge ${statusClass}">${statusText}</span></td></tr>`;
-  }).join('');
-  const outstanding = allJobs.filter(j => (j.owed||0) > 0).sort((a,b) => (b.owed||0) - (a.owed||0));
-  ['outstandingTableBody', 'outstandingTableBody2'].forEach(tid => {
-    const otbody = document.getElementById(tid); if (!otbody) return;
-    if (outstanding.length === 0) otbody.innerHTML = '<tr><td colspan="6" class="no-data">✓ No outstanding payments — great job!</td></tr>';
-    else otbody.innerHTML = outstanding.map(j => `<tr><td>${formatDate(j.date)}</td><td><strong>${esc(j.customer)}</strong></td><td>${esc(j.goods||'-')}</td><td>₦${formatNum(j.chargedNGN||0)}</td><td>₦${formatNum(j.paid||0)}</td><td style="color:var(--danger);font-weight:600">₦${formatNum(j.owed||0)}</td></tr>`).join('');
-  });
+  const customerMap = getCustomerStats(allJobs), tbody = document.getElementById('customersTableBody'); const entries = Object.entries(customerMap).sort((a,b)=>b[1].billed-a[1].billed);
+  if (entries.length===0) tbody.innerHTML = '<tr><td colspan="7" class="no-data">No customers yet.</td></tr>';
+  else tbody.innerHTML = entries.map(([name, c]) => { const statusClass = c.owed<=0?'status-paid':c.paid>0?'status-partial':'status-unpaid'; const statusText = c.owed<=0?'✓ Clear':c.paid>0?'◐ Partial':'✗ Owing'; return `<tr><td><strong>${esc(name)}</strong></td><td>${c.jobs}</td><td>₦${formatNum(c.billed)}</td><td>₦${formatNum(c.paid)}</td><td style="color:${c.owed>0?'var(--danger)':'var(--success)'};font-weight:600">₦${formatNum(c.owed)}</td><td>${c.lastDate?formatDate(c.lastDate):'-'}</td><td><span class="status-badge ${statusClass}">${statusText}</span></td></tr>`; }).join('');
+  const outstanding = allJobs.filter(j => (j.owed||0)>0).sort((a,b)=>(b.owed||0)-(a.owed||0));
+  ['outstandingTableBody','outstandingTableBody2'].forEach(tid => { const otbody = document.getElementById(tid); if (!otbody) return; if (outstanding.length===0) otbody.innerHTML = '<tr><td colspan="6" class="no-data">✓ No outstanding payments.</td></tr>'; else otbody.innerHTML = outstanding.map(j => `<tr><td>${formatDate(j.date)}</td><td><strong>${esc(j.customer)}</strong></td><td>${esc(j.goods||'-')}</td><td>₦${formatNum(j.chargedNGN||0)}</td><td>₦${formatNum(j.paid||0)}</td><td style="color:var(--danger);font-weight:600">₦${formatNum(j.owed||0)}</td></tr>`).join(''); });
 }
+
 function updateCustomerDatalist() { const customers = [...new Set(allJobs.map(j => j.customer))]; document.getElementById('customerList').innerHTML = customers.map(c => `<option value="${esc(c)}">`).join(''); }
 
-function getDateRange(period) {
-  const now = new Date(), today = now.toISOString().split('T')[0]; let from, to = today;
-  switch(period) {
-    case 'today': from = today; break;
-    case 'week': const weekAgo = new Date(now); weekAgo.setDate(now.getDate() - 7); from = weekAgo.toISOString().split('T')[0]; break;
-    case 'month': const monthAgo = new Date(now); monthAgo.setMonth(now.getMonth() - 1); from = monthAgo.toISOString().split('T')[0]; break;
-    case 'quarter': const qAgo = new Date(now); qAgo.setMonth(now.getMonth() - 3); from = qAgo.toISOString().split('T')[0]; break;
-    case 'year': const yearAgo = new Date(now); yearAgo.setFullYear(now.getFullYear() - 1); from = yearAgo.toISOString().split('T')[0]; break;
-    case 'all': from = '2000-01-01'; break;
-    case 'custom': from = document.getElementById('dashDateFrom').value || '2000-01-01'; to = document.getElementById('dashDateTo').value || today; break;
-  }
-  return { from, to };
-}
+// ==================== DASHBOARD ====================
+function getDateRange(period) { const now = new Date(), today = now.toISOString().split('T')[0]; let from, to = today; switch(period) { case 'today': from=today; break; case 'week': const wa=new Date(now); wa.setDate(now.getDate()-7); from=wa.toISOString().split('T')[0]; break; case 'month': const ma=new Date(now); ma.setMonth(now.getMonth()-1); from=ma.toISOString().split('T')[0]; break; case 'quarter': const qa=new Date(now); qa.setMonth(now.getMonth()-3); from=qa.toISOString().split('T')[0]; break; case 'year': const ya=new Date(now); ya.setFullYear(now.getFullYear()-1); from=ya.toISOString().split('T')[0]; break; case 'all': from='2000-01-01'; break; case 'custom': from=document.getElementById('dashDateFrom').value||'2000-01-01'; to=document.getElementById('dashDateTo').value||today; break; } return { from, to }; }
 
 function loadDashboard() {
-  const period = document.getElementById('dashPeriod').value;
-  document.getElementById('customDashRange').style.display = period === 'custom' ? 'flex' : 'none';
-  document.getElementById('customDashRange2').style.display = period === 'custom' ? 'flex' : 'none';
-  const { from, to } = getDateRange(period), filtered = allJobs.filter(j => j.date >= from && j.date <= to);
-  const totalJobs = filtered.length, totalBilled = filtered.reduce((s,j) => s + (j.chargedNGN||0), 0);
-  const totalReceived = filtered.reduce((s,j) => s + (j.paid||0), 0), totalOutstanding = filtered.reduce((s,j) => s + (j.owed||0), 0);
-  const totalExpenses = filtered.reduce((s,j) => s + (j.expTotal||0), 0), netProfit = totalReceived - totalExpenses;
-  document.getElementById('kpiGrid').innerHTML = `
-    <div class="kpi-card"><div class="label">Total Jobs</div><div class="value blue">${totalJobs}</div><div class="trend up">📦 Active shipments</div></div>
-    <div class="kpi-card"><div class="label">Total Billed</div><div class="value">₦${formatNum(totalBilled)}</div><div class="trend">💼 Invoiced amount</div></div>
-    <div class="kpi-card"><div class="label">Total Received</div><div class="value green">₦${formatNum(totalReceived)}</div><div class="trend up">✓ Collected</div></div>
-    <div class="kpi-card"><div class="label">Outstanding</div><div class="value red">₦${formatNum(totalOutstanding)}</div><div class="trend ${totalOutstanding>0?'down':'up'}">${totalOutstanding>0?'⚠ Follow up':'✓ All clear'}</div></div>
-    <div class="kpi-card"><div class="label">Total Expenses</div><div class="value red">₦${formatNum(totalExpenses)}</div><div class="trend">📊 Operational costs</div></div>
-    <div class="kpi-card"><div class="label">Net Profit</div><div class="value ${netProfit>=0?'green':'red'}">₦${formatNum(netProfit)}</div><div class="trend ${netProfit>=0?'up':'down'}">${netProfit>=0?'📈 Profitable':'📉 Loss'}</div></div>`;
-  renderTopCustomerSpotlight(filtered);
-  renderBusinessInsights(filtered, totalJobs, totalBilled, totalReceived, totalOutstanding, totalExpenses, netProfit, 'insightsContent');
-  renderTopCustomersTable(filtered); renderCharts(filtered, totalBilled, totalReceived, totalExpenses, netProfit);
+  const period = document.getElementById('dashPeriod').value; document.getElementById('customDashRange').style.display = period==='custom'?'flex':'none'; document.getElementById('customDashRange2').style.display = period==='custom'?'flex':'none';
+  const { from, to } = getDateRange(period), filtered = allJobs.filter(j => j.date>=from && j.date<=to);
+  const totalJobs = filtered.length, totalBilled = filtered.reduce((s,j)=>s+(j.chargedNGN||0),0), totalReceived = filtered.reduce((s,j)=>s+(j.paid||0),0), totalOutstanding = filtered.reduce((s,j)=>s+(j.owed||0),0), totalExpenses = filtered.reduce((s,j)=>s+(j.expTotal||0),0), netProfit = totalReceived - totalExpenses;
+  document.getElementById('kpiGrid').innerHTML = `<div class="kpi-card"><div class="label">Total Jobs</div><div class="value blue">${totalJobs}</div><div class="trend up">📦 Active shipments</div></div><div class="kpi-card"><div class="label">Total Billed</div><div class="value">₦${formatNum(totalBilled)}</div><div class="trend">💼 Invoiced amount</div></div><div class="kpi-card"><div class="label">Total Received</div><div class="value green">₦${formatNum(totalReceived)}</div><div class="trend up">✓ Collected</div></div><div class="kpi-card"><div class="label">Outstanding</div><div class="value red">₦${formatNum(totalOutstanding)}</div><div class="trend ${totalOutstanding>0?'down':'up'}">${totalOutstanding>0?'⚠ Follow up':'✓ All clear'}</div></div><div class="kpi-card"><div class="label">Total Expenses</div><div class="value red">₦${formatNum(totalExpenses)}</div><div class="trend">📊 Operational costs</div></div><div class="kpi-card"><div class="label">Net Profit</div><div class="value ${netProfit>=0?'green':'red'}">₦${formatNum(netProfit)}</div><div class="trend ${netProfit>=0?'up':'down'}">${netProfit>=0?'📈 Profitable':'📉 Loss'}</div></div>`;
+  renderTopCustomerSpotlight(filtered); renderBusinessInsights(filtered, totalJobs, totalBilled, totalReceived, totalOutstanding, totalExpenses, netProfit, 'insightsContent'); renderTopCustomersTable(filtered); renderCharts(filtered, totalBilled, totalReceived, totalExpenses, netProfit);
 }
 
-function renderTopCustomerSpotlight(filtered) {
-  const container = document.getElementById('topCustomerSpotlight'); if (filtered.length === 0) { container.innerHTML = ''; return; }
-  const customerMap = getCustomerStats(filtered), entries = Object.entries(customerMap).sort((a,b) => b[1].paid - a[1].paid);
-  if (entries.length === 0) { container.innerHTML = ''; return; }
-  const [topName, topData] = entries[0], profitMargin = topData.billed > 0 ? ((topData.profit / topData.billed) * 100).toFixed(1) : 0;
-  const topDirection = Object.entries(topData.directions).sort((a,b) => b[1]-a[1])[0], topGood = Object.entries(topData.goodsTypes).sort((a,b) => b[1]-a[1])[0];
-  container.innerHTML = `<div class="top-customer-spotlight"><div class="tc-header"><div><div class="tc-badge">🏆 #1 Best Customer</div><div class="tc-name">${esc(topName)}</div><div class="tc-subtitle">Your most valuable customer this period</div></div></div><div class="tc-stats"><div class="tc-stat"><div class="tc-label">Total Jobs</div><div class="tc-value blue">${topData.jobs}</div></div><div class="tc-stat"><div class="tc-label">Total Billed</div><div class="tc-value gold">₦${formatNum(topData.billed)}</div></div><div class="tc-stat"><div class="tc-label">Total Paid</div><div class="tc-value green">₦${formatNum(topData.paid)}</div></div><div class="tc-stat"><div class="tc-label">Profit Generated</div><div class="tc-value ${topData.profit>=0?'green':'red'}">₦${formatNum(topData.profit)}</div></div><div class="tc-stat"><div class="tc-label">Profit Margin</div><div class="tc-value gold">${profitMargin}%</div></div><div class="tc-stat"><div class="tc-label">Outstanding</div><div class="tc-value ${topData.owed>0?'red':'green'}">₦${formatNum(topData.owed)}</div></div><div class="tc-stat"><div class="tc-label">Top Direction</div><div class="tc-value blue">${topDirection ? topDirection[0] : '-'}</div></div><div class="tc-stat"><div class="tc-label">Top Goods</div><div class="tc-value" style="font-size:13px">${topGood ? esc(topGood[0]) : '-'}</div></div></div></div>`;
-}
+function renderTopCustomerSpotlight(filtered) { const container = document.getElementById('topCustomerSpotlight'); if (filtered.length===0) { container.innerHTML=''; return; } const customerMap = getCustomerStats(filtered), entries = Object.entries(customerMap).sort((a,b)=>b[1].paid-a[1].paid); if (entries.length===0) { container.innerHTML=''; return; } const [topName, topData] = entries[0], profitMargin = topData.billed>0?((topData.profit/topData.billed)*100).toFixed(1):0; const topDirection = Object.entries(topData.directions).sort((a,b)=>b[1]-a[1])[0], topGood = Object.entries(topData.goodsTypes).sort((a,b)=>b[1]-a[1])[0]; container.innerHTML = `<div class="top-customer-spotlight"><div class="tc-header"><div><div class="tc-badge">🏆 #1 Best Customer</div><div class="tc-name">${esc(topName)}</div><div class="tc-subtitle">Your most valuable customer this period</div></div></div><div class="tc-stats"><div class="tc-stat"><div class="tc-label">Total Jobs</div><div class="tc-value blue">${topData.jobs}</div></div><div class="tc-stat"><div class="tc-label">Total Billed</div><div class="tc-value gold">₦${formatNum(topData.billed)}</div></div><div class="tc-stat"><div class="tc-label">Total Paid</div><div class="tc-value green">₦${formatNum(topData.paid)}</div></div><div class="tc-stat"><div class="tc-label">Profit Generated</div><div class="tc-value ${topData.profit>=0?'green':'red'}">₦${formatNum(topData.profit)}</div></div><div class="tc-stat"><div class="tc-label">Profit Margin</div><div class="tc-value gold">${profitMargin}%</div></div><div class="tc-stat"><div class="tc-label">Outstanding</div><div class="tc-value ${topData.owed>0?'red':'green'}">₦${formatNum(topData.owed)}</div></div><div class="tc-stat"><div class="tc-label">Top Direction</div><div class="tc-value blue">${topDirection?topDirection[0]:'-'}</div></div><div class="tc-stat"><div class="tc-label">Top Goods</div><div class="tc-value" style="font-size:13px">${topGood?esc(topGood[0]):'-'}</div></div></div></div>`; }
 
 function buildInsights(filtered, totalJobs, totalBilled, totalReceived, totalOutstanding, totalExpenses, netProfit) {
-  const insights = [], profitMargin = totalBilled > 0 ? ((netProfit / totalBilled) * 100) : 0, collectionRate = totalBilled > 0 ? ((totalReceived / totalBilled) * 100) : 0;
-  const outstandingRatio = totalBilled > 0 ? ((totalOutstanding / totalBilled) * 100) : 0;
-  const expTotals = { transport:0, customs:0, agent:0, documentation:0, miscellaneous:0, other:0 };
-  filtered.forEach(j => { if (j.expenses) { expTotals.transport += j.expenses.transport||0; expTotals.customs += j.expenses.customs||0; expTotals.agent += j.expenses.agent||0; expTotals.documentation += j.expenses.documentation||0; expTotals.miscellaneous += j.expenses.miscellaneous||0; expTotals.other += j.expenses.other||0; } });
-  const totalExp = Object.values(expTotals).reduce((a,b) => a+b, 0), transportPct = totalExp > 0 ? (expTotals.transport/totalExp)*100 : 0, customsPct = totalExp > 0 ? (expTotals.customs/totalExp)*100 : 0;
-  const dirStats = {}; filtered.forEach(j => { if (!dirStats[j.direction]) dirStats[j.direction] = { jobs:0, revenue:0, profit:0 }; dirStats[j.direction].jobs++; dirStats[j.direction].revenue += (j.paid||0); dirStats[j.direction].profit += (j.profit||0); });
-  const customerMap = getCustomerStats(filtered), customerEntries = Object.entries(customerMap).sort((a,b) => b[1].billed - a[1].billed);
-  const topCustomerShare = customerEntries.length > 0 && totalBilled > 0 ? (customerEntries[0][1].billed / totalBilled) * 100 : 0;
-  const paidFull = filtered.filter(j => j.status === 'Paid in Full').length, partial = filtered.filter(j => j.status === 'Partially Paid').length, unpaid = filtered.filter(j => j.status === 'Unpaid').length;
-  
-  if (totalJobs === 0) insights.push({ type: 'info', icon: '📋', title: 'Welcome to AKINEX', text: 'Start adding jobs to see personalized business insights based on aviation, shipping, and clearing industry benchmarks.', metric: '' });
+  const insights = [], profitMargin = totalBilled>0?((netProfit/totalBilled)*100):0, collectionRate = totalBilled>0?((totalReceived/totalBilled)*100):0, outstandingRatio = totalBilled>0?((totalOutstanding/totalBilled)*100):0;
+  const expTotals = { transport:0, customs:0, agent:0, documentation:0, miscellaneous:0, other:0 }; filtered.forEach(j => { if (j.expenses) { expTotals.transport+=j.expenses.transport||0; expTotals.customs+=j.expenses.customs||0; expTotals.agent+=j.expenses.agent||0; expTotals.documentation+=j.expenses.documentation||0; expTotals.miscellaneous+=j.expenses.miscellaneous||0; expTotals.other+=j.expenses.other||0; } });
+  const totalExp = Object.values(expTotals).reduce((a,b)=>a+b,0), transportPct = totalExp>0?(expTotals.transport/totalExp)*100:0, customsPct = totalExp>0?(expTotals.customs/totalExp)*100:0;
+  const dirStats = {}; filtered.forEach(j => { if (!dirStats[j.direction]) dirStats[j.direction] = { jobs:0, revenue:0, profit:0 }; dirStats[j.direction].jobs++; dirStats[j.direction].revenue+=(j.paid||0); dirStats[j.direction].profit+=(j.profit||0); });
+  const customerMap = getCustomerStats(filtered), customerEntries = Object.entries(customerMap).sort((a,b)=>b[1].billed-a[1].billed); const topCustomerShare = customerEntries.length>0&&totalBilled>0?(customerEntries[0][1].billed/totalBilled)*100:0;
+  const paidFull = filtered.filter(j=>j.status==='Paid in Full').length, partial = filtered.filter(j=>j.status==='Partially Paid').length, unpaid = filtered.filter(j=>j.status==='Unpaid').length;
+  if (totalJobs===0) insights.push({ type:'info', icon:'📋', title:'Welcome to AKINEX', text:'Start adding jobs to see personalized business insights based on aviation, shipping, and clearing industry benchmarks.', metric:'' });
   else {
-    if (profitMargin < 0) insights.push({ type: 'negative', icon: '📉', title: 'Critical: Operating at a Loss', text: `Your profit margin is ${profitMargin.toFixed(1)}%. In the clearing and forwarding industry, healthy margins are 15-25%. Immediately review your expense structure.`, metric: `Margin: ${profitMargin.toFixed(1)}% | Benchmark: 15-25%` });
-    else if (profitMargin < 15) insights.push({ type: 'warning', icon: '⚠️', title: 'Low Profit Margin — Action Needed', text: `Your margin of ${profitMargin.toFixed(1)}% is below the industry standard of 15-25%. Consider adding value-added services like warehousing or insurance brokerage.`, metric: `Current: ${profitMargin.toFixed(1)}% | Target: 15-25%` });
-    else if (profitMargin >= 25) insights.push({ type: 'positive', icon: '📈', title: 'Excellent Profit Performance', text: `Your ${profitMargin.toFixed(1)}% profit margin exceeds industry benchmarks! Consider reinvesting in technology or expanding your fleet.`, metric: `Margin: ${profitMargin.toFixed(1)}% | Above Industry Average` });
-    else insights.push({ type: 'positive', icon: '✅', title: 'Healthy Profit Margin', text: `Your ${profitMargin.toFixed(1)}% margin is within the healthy range for logistics operations. Maintain this by monitoring expense ratios.`, metric: `Margin: ${profitMargin.toFixed(1)}% | Industry: 15-25%` });
-    
-    if (collectionRate < 70) insights.push({ type: 'negative', icon: '💸', title: 'Critical: Cash Flow Risk', text: `Only ${collectionRate.toFixed(1)}% of billed amounts collected. Implement 50-70% advance payment for new customers and automated reminders.`, metric: `Collection: ${collectionRate.toFixed(1)}% | Target: >85%` });
-    else if (collectionRate < 90) insights.push({ type: 'warning', icon: '⏰', title: 'Improve Collection Efficiency', text: `${collectionRate.toFixed(1)}% collection rate is acceptable but leaves room for improvement. Offer small discounts (2-3%) for early payment.`, metric: `Collection: ${collectionRate.toFixed(1)}% | Industry Avg: 85-92%` });
-    else insights.push({ type: 'positive', icon: '💰', title: 'Strong Cash Collection', text: `${collectionRate.toFixed(1)}% collection rate is excellent! Strong cash flow allows you to negotiate better rates with airlines and shipping lines.`, metric: `Collection: ${collectionRate.toFixed(1)}% | Above Average` });
-    
-    if (totalOutstanding > 0 && outstandingRatio > 30) insights.push({ type: 'negative', icon: '🚨', title: 'High Outstanding Payments Risk', text: `${outstandingRatio.toFixed(1)}% of revenue is outstanding (₦${formatNum(totalOutstanding)}). Send formal demand letters and consider suspending services for chronic defaulters.`, metric: `Outstanding: ₦${formatNum(totalOutstanding)} (${outstandingRatio.toFixed(1)}%)` });
-    if (transportPct > 50 && totalExp > 0) insights.push({ type: 'warning', icon: '🚛', title: 'High Transport Cost Ratio', text: `Transport accounts for ${transportPct.toFixed(1)}% of expenses. Consolidate shipments for volume discounts and negotiate annual contracts.`, metric: `Transport: ${transportPct.toFixed(1)}% | Target: <40%` });
-    if (customsPct > 30 && totalExp > 0) insights.push({ type: 'info', icon: '🏛️', title: 'Customs & Duty Optimization', text: `Customs/duty represents ${customsPct.toFixed(1)}% of expenses. Leverage all available duty exemptions and free trade agreements.`, metric: `Customs/Duty: ${customsPct.toFixed(1)}% of expenses` });
-    
-    const dirEntries = Object.entries(dirStats).sort((a,b) => b[1].profit - a[1].profit);
-    if (dirEntries.length >= 2) { const best = dirEntries[0], worst = dirEntries[dirEntries.length-1]; if (best[1].profit > 0 && worst[1].profit < best[1].profit * 0.3) insights.push({ type: 'strategy', icon: '🎯', title: `Strategic Focus: ${best[0]} Operations`, text: `${best[0]} jobs generate significantly higher profit (₦${formatNum(best[1].profit)}) vs ${worst[0]}. Consider reallocating resources.`, metric: `Best: ${best[0]} (₦${formatNum(best[1].profit)}) | Weakest: ${worst[0]} (₦${formatNum(worst[1].profit)})` }); }
-    if (topCustomerShare > 50 && customerEntries.length > 1) insights.push({ type: 'warning', icon: '⚠️', title: 'Customer Concentration Risk', text: `${customerEntries[0][0]} accounts for ${topCustomerShare.toFixed(1)}% of revenue. Actively acquire new customers to diversify.`, metric: `Top Customer: ${topCustomerShare.toFixed(1)}% | Safe: <30%` });
-    if (unpaid > 0) insights.push({ type: 'negative', icon: '❌', title: `${unpaid} Unpaid Job${unpaid>1?'s':''} Need Attention`, text: `You have ${unpaid} job${unpaid>1?'s':''} with zero payment. Implement a policy: no cargo release until minimum 50% payment is received.`, metric: `Unpaid: ${unpaid} jobs | Value: ₦${formatNum(filtered.filter(j=>j.status==='Unpaid').reduce((s,j)=>s+(j.owed||0),0))}` });
-    if (totalJobs > 0 && totalJobs < 10) insights.push({ type: 'strategy', icon: '🚀', title: 'Growth Opportunity', text: `With ${totalJobs} jobs in this period, there's significant room for growth. Partner with e-commerce platforms and expand into cold chain logistics.`, metric: `Volume: ${totalJobs} jobs | Market: High Opportunity` });
-    
-    const currentMonth = new Date().getMonth();
-    if (currentMonth >= 9 && currentMonth <= 11) insights.push({ type: 'info', icon: '📅', title: 'Peak Season Alert (Q4)', text: 'Q4 is peak season for logistics. Pre-book cargo space, secure warehouse capacity, and charge premium rates (10-20% higher) for urgent shipments.', metric: 'Peak Season: October - December' });
-    else if (currentMonth >= 2 && currentMonth <= 4) insights.push({ type: 'info', icon: '🌱', title: 'Agricultural Export Season', text: 'Q1-Q2 is peak season for agricultural exports. Build relationships with farming cooperatives and secure reliable cold chain transport.', metric: 'Export Season: February - May' });
-    insights.push({ type: 'info', icon: '💱', title: 'Currency Risk Management', text: `With NGN volatility, protect margins by quoting international shipments in USD/GBP/EUR and building a 5-10% currency buffer into pricing.`, metric: `Rates: 1 USD = ₦${exchangeRates.USD} | 1 GBP = ₦${exchangeRates.GBP}` });
+    if (profitMargin<0) insights.push({ type:'negative', icon:'📉', title:'Critical: Operating at a Loss', text:`Your profit margin is ${profitMargin.toFixed(1)}%. In the clearing industry, healthy margins are 15-25%. Review your expense structure immediately.`, metric:`Margin: ${profitMargin.toFixed(1)}% | Benchmark: 15-25%` });
+    else if (profitMargin<15) insights.push({ type:'warning', icon:'⚠️', title:'Low Profit Margin', text:`Your margin of ${profitMargin.toFixed(1)}% is below the 15-25% industry standard. Consider adding value-added services.`, metric:`Current: ${profitMargin.toFixed(1)}% | Target: 15-25%` });
+    else if (profitMargin>=25) insights.push({ type:'positive', icon:'📈', title:'Excellent Profit Performance', text:`Your ${profitMargin.toFixed(1)}% margin exceeds benchmarks! Consider reinvesting in technology or fleet expansion.`, metric:`Margin: ${profitMargin.toFixed(1)}% | Above Average` });
+    else insights.push({ type:'positive', icon:'✅', title:'Healthy Profit Margin', text:`Your ${profitMargin.toFixed(1)}% margin is within the healthy range. Maintain this by monitoring expense ratios.`, metric:`Margin: ${profitMargin.toFixed(1)}% | Industry: 15-25%` });
+    if (collectionRate<70) insights.push({ type:'negative', icon:'💸', title:'Critical: Cash Flow Risk', text:`Only ${collectionRate.toFixed(1)}% collected. Implement 50-70% advance payments for new customers.`, metric:`Collection: ${collectionRate.toFixed(1)}% | Target: >85%` });
+    else if (collectionRate<90) insights.push({ type:'warning', icon:'⏰', title:'Improve Collection', text:`${collectionRate.toFixed(1)}% collection is acceptable but can improve. Offer 2-3% early payment discounts.`, metric:`Collection: ${collectionRate.toFixed(1)}% | Avg: 85-92%` });
+    else insights.push({ type:'positive', icon:'💰', title:'Strong Cash Collection', text:`${collectionRate.toFixed(1)}% collection is excellent! Strong cash flow allows better negotiation with airlines.`, metric:`Collection: ${collectionRate.toFixed(1)}% | Above Average` });
+    if (totalOutstanding>0 && outstandingRatio>30) insights.push({ type:'negative', icon:'🚨', title:'High Outstanding Risk', text:`${outstandingRatio.toFixed(1)}% of revenue is outstanding (₦${formatNum(totalOutstanding)}). Send demand letters and suspend services for defaulters.`, metric:`Outstanding: ₦${formatNum(totalOutstanding)} (${outstandingRatio.toFixed(1)}%)` });
+    if (transportPct>50 && totalExp>0) insights.push({ type:'warning', icon:'🚛', title:'High Transport Costs', text:`Transport is ${transportPct.toFixed(1)}% of expenses. Consolidate shipments and negotiate annual contracts.`, metric:`Transport: ${transportPct.toFixed(1)}% | Target: <40%` });
+    if (customsPct>30 && totalExp>0) insights.push({ type:'info', icon:'🏛️', title:'Customs Optimization', text:`Customs/duty is ${customsPct.toFixed(1)}% of expenses. Leverage duty exemptions and free trade agreements.`, metric:`Customs: ${customsPct.toFixed(1)}% of expenses` });
+    const dirEntries = Object.entries(dirStats).sort((a,b)=>b[1].profit-a[1].profit); if (dirEntries.length>=2) { const best=dirEntries[0], worst=dirEntries[dirEntries.length-1]; if (best[1].profit>0 && worst[1].profit<best[1].profit*0.3) insights.push({ type:'strategy', icon:'🎯', title:`Focus on ${best[0]}`, text:`${best[0]} generates ₦${formatNum(best[1].profit)} profit vs ${worst[0]} (₦${formatNum(worst[1].profit)}). Reallocate resources.`, metric:`Best: ${best[0]} | Weakest: ${worst[0]}` }); }
+    if (topCustomerShare>50 && customerEntries.length>1) insights.push({ type:'warning', icon:'⚠️', title:'Customer Concentration', text:`${customerEntries[0][0]} is ${topCustomerShare.toFixed(1)}% of revenue. Diversify your client base.`, metric:`Top Customer: ${topCustomerShare.toFixed(1)}% | Safe: <30%` });
+    if (unpaid>0) insights.push({ type:'negative', icon:'❌', title:`${unpaid} Unpaid Jobs`, text:`Implement a strict policy: no cargo release until 50% payment is received.`, metric:`Unpaid: ${unpaid} jobs` });
+    if (totalJobs>0 && totalJobs<10) insights.push({ type:'strategy', icon:'🚀', title:'Growth Opportunity', text:`With ${totalJobs} jobs, there's room to grow. Partner with e-commerce platforms and expand into cold chain.`, metric:`Volume: ${totalJobs} jobs` });
+    const currentMonth = new Date().getMonth(); if (currentMonth>=9 && currentMonth<=11) insights.push({ type:'info', icon:'📅', title:'Peak Season (Q4)', text:'Pre-book cargo space and charge premium rates (10-20% higher) for urgent shipments.', metric:'Oct - Dec' }); else if (currentMonth>=2 && currentMonth<=4) insights.push({ type:'info', icon:'🌱', title:'Agro Export Season', text:'Build relationships with farming cooperatives for groundnut, sesame, and cocoa exports.', metric:'Feb - May' });
+    insights.push({ type:'info', icon:'💱', title:'Currency Risk', text:`Quote international shipments in USD/GBP/EUR and build a 5-10% currency buffer.`, metric:`1 USD = ₦${exchangeRates.USD}` });
   }
   return insights;
 }
 
-function renderBusinessInsights(filtered, totalJobs, totalBilled, totalReceived, totalOutstanding, totalExpenses, netProfit, containerId) {
-  const insights = buildInsights(filtered, totalJobs, totalBilled, totalReceived, totalOutstanding, totalExpenses, netProfit);
-  document.getElementById(containerId).innerHTML = insights.slice(0, 6).map(i => `<div class="insight-item ${i.type}"><div class="insight-icon">${i.icon}</div><div class="insight-content"><div class="insight-title">${i.title}</div><div class="insight-text">${i.text}</div>${i.metric ? `<div class="insight-metric">${i.metric}</div>` : ''}</div></div>`).join('');
-}
-function renderFullInsights() {
-  const period = document.getElementById('dashPeriod')?.value || 'month', { from, to } = getDateRange(period);
-  const filtered = allJobs.filter(j => j.date >= from && j.date <= to);
-  const totalJobs = filtered.length, totalBilled = filtered.reduce((s,j) => s + (j.chargedNGN||0), 0);
-  const totalReceived = filtered.reduce((s,j) => s + (j.paid||0), 0), totalOutstanding = filtered.reduce((s,j) => s + (j.owed||0), 0);
-  const totalExpenses = filtered.reduce((s,j) => s + (j.expTotal||0), 0), netProfit = totalReceived - totalExpenses;
-  const insights = buildInsights(filtered, totalJobs, totalBilled, totalReceived, totalOutstanding, totalExpenses, netProfit);
-  document.getElementById('insightsContentFull').innerHTML = insights.map(i => `<div class="insight-item ${i.type}"><div class="insight-icon">${i.icon}</div><div class="insight-content"><div class="insight-title">${i.title}</div><div class="insight-text">${i.text}</div>${i.metric ? `<div class="insight-metric">${i.metric}</div>` : ''}</div></div>`).join('');
-}
+function renderBusinessInsights(filtered, totalJobs, totalBilled, totalReceived, totalOutstanding, totalExpenses, netProfit, containerId) { const insights = buildInsights(filtered, totalJobs, totalBilled, totalReceived, totalOutstanding, totalExpenses, netProfit); document.getElementById(containerId).innerHTML = insights.slice(0,6).map(i => `<div class="insight-item ${i.type}"><div class="insight-icon">${i.icon}</div><div class="insight-content"><div class="insight-title">${i.title}</div><div class="insight-text">${i.text}</div>${i.metric?`<div class="insight-metric">${i.metric}</div>`:''}</div></div>`).join(''); }
 
-function renderTopCustomersTable(filtered) {
-  const customerMap = getCustomerStats(filtered), entries = Object.entries(customerMap).sort((a,b) => b[1].billed - a[1].billed);
-  const tbody = document.getElementById('topCustomersTableBody');
-  if (entries.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="no-data">No jobs in this period</td></tr>'; return; }
-  tbody.innerHTML = entries.map(([name, c], idx) => {
-    const statusClass = c.owed <= 0 ? 'status-paid' : c.paid > 0 ? 'status-partial' : 'status-unpaid';
-    const statusText = c.owed <= 0 ? '✓ Clear' : c.paid > 0 ? '◐ Partial' : '✗ Owing';
-    const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
-    return `<tr><td><strong>${medal}</strong></td><td><strong>${esc(name)}</strong></td><td>${c.jobs}</td><td>₦${formatNum(c.billed)}</td><td>₦${formatNum(c.paid)}</td><td style="color:${c.owed>0?'var(--danger)':'var(--success)'}">₦${formatNum(c.owed)}</td><td><span class="status-badge ${statusClass}">${statusText}</span></td></tr>`;
-  }).join('');
-}
+function renderFullInsights() { const period = document.getElementById('dashPeriod')?.value||'month', { from, to } = getDateRange(period); const filtered = allJobs.filter(j=>j.date>=from&&j.date<=to); const totalJobs=filtered.length, totalBilled=filtered.reduce((s,j)=>s+(j.chargedNGN||0),0), totalReceived=filtered.reduce((s,j)=>s+(j.paid||0),0), totalOutstanding=filtered.reduce((s,j)=>s+(j.owed||0),0), totalExpenses=filtered.reduce((s,j)=>s+(j.expTotal||0),0), netProfit=totalReceived-totalExpenses; const insights = buildInsights(filtered, totalJobs, totalBilled, totalReceived, totalOutstanding, totalExpenses, netProfit); document.getElementById('insightsContentFull').innerHTML = insights.map(i => `<div class="insight-item ${i.type}"><div class="insight-icon">${i.icon}</div><div class="insight-content"><div class="insight-title">${i.title}</div><div class="insight-text">${i.text}</div>${i.metric?`<div class="insight-metric">${i.metric}</div>`:''}</div></div>`).join(''); }
+
+function renderTopCustomersTable(filtered) { const customerMap = getCustomerStats(filtered), entries = Object.entries(customerMap).sort((a,b)=>b[1].billed-a[1].billed); const tbody = document.getElementById('topCustomersTableBody'); if (entries.length===0) { tbody.innerHTML='<tr><td colspan="7" class="no-data">No jobs in this period</td></tr>'; return; } tbody.innerHTML = entries.map(([name, c], idx) => { const statusClass = c.owed<=0?'status-paid':c.paid>0?'status-partial':'status-unpaid'; const statusText = c.owed<=0?'✓ Clear':c.paid>0?'◐ Partial':'✗ Owing'; const medal = idx===0?'🥇':idx===1?'🥈':idx===2?'🥉':`#${idx+1}`; return `<tr><td><strong>${medal}</strong></td><td><strong>${esc(name)}</strong></td><td>${c.jobs}</td><td>₦${formatNum(c.billed)}</td><td>₦${formatNum(c.paid)}</td><td style="color:${c.owed>0?'var(--danger)':'var(--success)'}">₦${formatNum(c.owed)}</td><td><span class="status-badge ${statusClass}">${statusText}</span></td></tr>`; }).join(''); }
 
 function renderCharts(filtered, billed, received, expenses, profit) {
   Object.values(charts).forEach(c => c && c.destroy()); charts = {};
-  const chartDefaults = { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9ca3af', font: { family: 'Inter', size: 11 } } } }, scales: { x: { ticks: { color: '#6b7280', font: { family: 'Inter', size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } }, y: { ticks: { color: '#6b7280', font: { family: 'JetBrains Mono', size: 10 }, callback: v => '₦' + formatNum(v) }, grid: { color: 'rgba(255,255,255,0.05)' } } } };
-  charts.revenue = new Chart(document.getElementById('revenueChart'), { type: 'bar', data: { labels: ['Billed', 'Received', 'Expenses', 'Profit'], datasets: [{ data: [billed, received, expenses, profit], backgroundColor: ['#2d8a4e', '#10b981', '#ef4444', profit >= 0 ? '#10b981' : '#ef4444'], borderRadius: 8, borderSkipped: false }] }, options: { ...chartDefaults, plugins: { legend: { display: false } } } });
-  const months = {}, now = new Date(); for (let i = 11; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months[d.toISOString().slice(0,7)] = { revenue: 0, expenses: 0, profit: 0 }; }
-  filtered.forEach(j => { const key = j.date.slice(0,7); if (months[key]) { months[key].revenue += (j.paid||0); months[key].expenses += (j.expTotal||0); months[key].profit += (j.profit||0); } });
+  const chartDefaults = { responsive:true, maintainAspectRatio:false, plugins:{legend:{labels:{color:'#9ca3af',font:{family:'Inter',size:11}}}}, scales:{x:{ticks:{color:'#6b7280',font:{family:'Inter',size:10}},grid:{color:'rgba(255,255,255,0.05)'}},y:{ticks:{color:'#6b7280',font:{family:'JetBrains Mono',size:10},callback:v=>'₦'+formatNum(v)},grid:{color:'rgba(255,255,255,0.05)'}}} };
+  charts.revenue = new Chart(document.getElementById('revenueChart'), { type:'bar', data:{labels:['Billed','Received','Expenses','Profit'],datasets:[{data:[billed,received,expenses,profit],backgroundColor:['#2d8a4e','#10b981','#ef4444',profit>=0?'#10b981':'#ef4444'],borderRadius:8,borderSkipped:false}]}, options:{...chartDefaults,plugins:{legend:{display:false}}} });
+  const months = {}, now = new Date(); for (let i=11; i>=0; i--) { const d = new Date(now.getFullYear(), now.getMonth()-i, 1); months[d.toISOString().slice(0,7)] = { revenue:0, expenses:0, profit:0 }; }
+  filtered.forEach(j => { const key = j.date.slice(0,7); if (months[key]) { months[key].revenue+=(j.paid||0); months[key].expenses+=(j.expTotal||0); months[key].profit+=(j.profit||0); } });
   const monthLabels = Object.keys(months).map(k => { const [y,m] = k.split('-'); return new Date(y,m-1).toLocaleDateString('en',{month:'short'}); });
-  charts.profitTrend = new Chart(document.getElementById('profitTrendChart'), { type: 'line', data: { labels: monthLabels, datasets: [{ label: 'Profit', data: Object.values(months).map(m => m.profit), borderColor: '#2d8a4e', backgroundColor: 'rgba(45, 138, 78, 0.1)', fill: true, tension: 0.4, pointBackgroundColor: '#2d8a4e', pointBorderColor: '#fff', pointBorderWidth: 2, pointRadius: 4, pointHoverRadius: 6 }] }, options: chartDefaults });
-  charts.direction = new Chart(document.getElementById('directionChart'), { type: 'doughnut', data: { labels: ['Export', 'Import', 'Clearing'], datasets: [{ data: [filtered.filter(j => j.direction === 'Export').length, filtered.filter(j => j.direction === 'Import').length, filtered.filter(j => j.direction === 'Clearing').length], backgroundColor: ['#1e3a5f','#2d8a4e','#a855f7'], borderWidth: 0, hoverOffset: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9ca3af', font: { family: 'Inter' } } } } } });
-  charts.payment = new Chart(document.getElementById('paymentChart'), { type: 'pie', data: { labels: ['Paid in Full', 'Partially Paid', 'Unpaid'], datasets: [{ data: [filtered.filter(j => j.status === 'Paid in Full').length, filtered.filter(j => j.status === 'Partially Paid').length, filtered.filter(j => j.status === 'Unpaid').length], backgroundColor: ['#10b981','#f59e0b','#ef4444'], borderWidth: 0, hoverOffset: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9ca3af', font: { family: 'Inter' } } } } } });
-  const custMap = {}; filtered.forEach(j => { custMap[j.customer] = (custMap[j.customer]||0) + (j.chargedNGN||0); }); const topCust = Object.entries(custMap).sort((a,b) => b[1]-a[1]).slice(0,5);
-  charts.topCust = new Chart(document.getElementById('topCustomersChart'), { type: 'bar', data: { labels: topCust.map(c => c[0]), datasets: [{ data: topCust.map(c => c[1]), backgroundColor: ['#fbbf24','#2d8a4e','#10b981','#a855f7','#f59e0b'], borderRadius: 8, borderSkipped: false }] }, options: { ...chartDefaults, indexAxis: 'y', plugins: { legend: { display: false } } } });
-  const expTotals = { transport:0, customs:0, agent:0, documentation:0, miscellaneous:0, other:0 }; filtered.forEach(j => { if (j.expenses) { expTotals.transport += j.expenses.transport||0; expTotals.customs += j.expenses.customs||0; expTotals.agent += j.expenses.agent||0; expTotals.documentation += j.expenses.documentation||0; expTotals.miscellaneous += j.expenses.miscellaneous||0; expTotals.other += j.expenses.other||0; } });
-  charts.expense = new Chart(document.getElementById('expenseChart'), { type: 'doughnut', data: { labels: ['Transport','Customs/Duty','Agent Fee','Documentation','Miscellaneous','Other'], datasets: [{ data: Object.values(expTotals), backgroundColor: ['#2d8a4e','#10b981','#f59e0b','#a855f7','#ef4444','#6b7280'], borderWidth: 0, hoverOffset: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9ca3af', font: { family: 'Inter', size: 10 } } } } } });
-  charts.trend = new Chart(document.getElementById('trendChart'), { type: 'line', data: { labels: monthLabels, datasets: [{ label: 'Revenue', data: Object.values(months).map(m => m.revenue), borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)', fill: true, tension: 0.4, pointRadius: 3 }, { label: 'Expenses', data: Object.values(months).map(m => m.expenses), borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)', fill: true, tension: 0.4, pointRadius: 3 }, { label: 'Profit', data: Object.values(months).map(m => m.profit), borderColor: '#2d8a4e', backgroundColor: 'rgba(45, 138, 78, 0.1)', fill: true, tension: 0.4, pointRadius: 3 }] }, options: chartDefaults });
-  const dirStats = {}; filtered.forEach(j => { if (!dirStats[j.direction]) dirStats[j.direction] = { revenue: 0, profit: 0, expenses: 0 }; dirStats[j.direction].revenue += (j.paid||0); dirStats[j.direction].profit += (j.profit||0); dirStats[j.direction].expenses += (j.expTotal||0); });
-  charts.dirProfit = new Chart(document.getElementById('directionProfitChart'), { type: 'bar', data: { labels: Object.keys(dirStats), datasets: [{ label: 'Revenue', data: Object.values(dirStats).map(d => d.revenue), backgroundColor: '#1e3a5f', borderRadius: 6, borderSkipped: false }, { label: 'Profit', data: Object.values(dirStats).map(d => d.profit), backgroundColor: '#2d8a4e', borderRadius: 6, borderSkipped: false }, { label: 'Expenses', data: Object.values(dirStats).map(d => d.expenses), backgroundColor: '#ef4444', borderRadius: 6, borderSkipped: false }] }, options: chartDefaults });
+  charts.profitTrend = new Chart(document.getElementById('profitTrendChart'), { type:'line', data:{labels:monthLabels,datasets:[{label:'Profit',data:Object.values(months).map(m=>m.profit),borderColor:'#2d8a4e',backgroundColor:'rgba(45,138,78,0.1)',fill:true,tension:0.4,pointBackgroundColor:'#2d8a4e',pointBorderColor:'#fff',pointBorderWidth:2,pointRadius:4,pointHoverRadius:6}]}, options:chartDefaults });
+  charts.direction = new Chart(document.getElementById('directionChart'), { type:'doughnut', data:{labels:['Export','Import','Clearing'],datasets:[{data:[filtered.filter(j=>j.direction==='Export').length,filtered.filter(j=>j.direction==='Import').length,filtered.filter(j=>j.direction==='Clearing').length],backgroundColor:['#1e3a5f','#2d8a4e','#a855f7'],borderWidth:0,hoverOffset:8}]}, options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9ca3af',font:{family:'Inter'}}}}} });
+  charts.payment = new Chart(document.getElementById('paymentChart'), { type:'pie', data:{labels:['Paid in Full','Partially Paid','Unpaid'],datasets:[{data:[filtered.filter(j=>j.status==='Paid in Full').length,filtered.filter(j=>j.status==='Partially Paid').length,filtered.filter(j=>j.status==='Unpaid').length],backgroundColor:['#10b981','#f59e0b','#ef4444'],borderWidth:0,hoverOffset:8}]}, options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9ca3af',font:{family:'Inter'}}}}} });
+  const custMap = {}; filtered.forEach(j => { custMap[j.customer]=(custMap[j.customer]||0)+(j.chargedNGN||0); }); const topCust = Object.entries(custMap).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  charts.topCust = new Chart(document.getElementById('topCustomersChart'), { type:'bar', data:{labels:topCust.map(c=>c[0]),datasets:[{data:topCust.map(c=>c[1]),backgroundColor:['#fbbf24','#2d8a4e','#10b981','#a855f7','#f59e0b'],borderRadius:8,borderSkipped:false}]}, options:{...chartDefaults,indexAxis:'y',plugins:{legend:{display:false}}} });
+  const expTotals = { transport:0, customs:0, agent:0, documentation:0, miscellaneous:0, other:0 }; filtered.forEach(j => { if (j.expenses) { expTotals.transport+=j.expenses.transport||0; expTotals.customs+=j.expenses.customs||0; expTotals.agent+=j.expenses.agent||0; expTotals.documentation+=j.expenses.documentation||0; expTotals.miscellaneous+=j.expenses.miscellaneous||0; expTotals.other+=j.expenses.other||0; } });
+  charts.expense = new Chart(document.getElementById('expenseChart'), { type:'doughnut', data:{labels:['Transport','Customs/Duty','Agent Fee','Documentation','Miscellaneous','Other'],datasets:[{data:Object.values(expTotals),backgroundColor:['#2d8a4e','#10b981','#f59e0b','#a855f7','#ef4444','#6b7280'],borderWidth:0,hoverOffset:8}]}, options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9ca3af',font:{family:'Inter',size:10}}}}} });
+  charts.trend = new Chart(document.getElementById('trendChart'), { type:'line', data:{labels:monthLabels,datasets:[{label:'Revenue',data:Object.values(months).map(m=>m.revenue),borderColor:'#10b981',backgroundColor:'rgba(16,185,129,0.1)',fill:true,tension:0.4,pointRadius:3},{label:'Expenses',data:Object.values(months).map(m=>m.expenses),borderColor:'#ef4444',backgroundColor:'rgba(239,68,68,0.1)',fill:true,tension:0.4,pointRadius:3},{label:'Profit',data:Object.values(months).map(m=>m.profit),borderColor:'#2d8a4e',backgroundColor:'rgba(45,138,78,0.1)',fill:true,tension:0.4,pointRadius:3}]}, options:chartDefaults });
+  const dirStats = {}; filtered.forEach(j => { if (!dirStats[j.direction]) dirStats[j.direction] = { revenue:0, profit:0, expenses:0 }; dirStats[j.direction].revenue+=(j.paid||0); dirStats[j.direction].profit+=(j.profit||0); dirStats[j.direction].expenses+=(j.expTotal||0); });
+  charts.dirProfit = new Chart(document.getElementById('directionProfitChart'), { type:'bar', data:{labels:Object.keys(dirStats),datasets:[{label:'Revenue',data:Object.values(dirStats).map(d=>d.revenue),backgroundColor:'#1e3a5f',borderRadius:6,borderSkipped:false},{label:'Profit',data:Object.values(dirStats).map(d=>d.profit),backgroundColor:'#2d8a4e',borderRadius:6,borderSkipped:false},{label:'Expenses',data:Object.values(dirStats).map(d=>d.expenses),backgroundColor:'#ef4444',borderRadius:6,borderSkipped:false}]}, options:chartDefaults });
 }
 
-function setReportPeriod(period, btn) { reportPeriod = period; document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active')); if (btn) btn.classList.add('active'); document.getElementById('customReportRange').style.display = period === 'custom' ? 'flex' : 'none'; if (period !== 'custom') generateReport(); }
+// ==================== REPORTS ====================
+function setReportPeriod(period, btn) { reportPeriod = period; document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active')); if (btn) btn.classList.add('active'); document.getElementById('customReportRange').style.display = period==='custom'?'flex':'none'; if (period!=='custom') generateReport(); }
+
 function generateReport() {
   let from, to; const now = new Date(), today = now.toISOString().split('T')[0];
-  switch(reportPeriod) { case 'week': const wa = new Date(now); wa.setDate(now.getDate()-7); from = wa.toISOString().split('T')[0]; to = today; break; case 'month': const ma = new Date(now); ma.setMonth(now.getMonth()-1); from = ma.toISOString().split('T')[0]; to = today; break; case 'quarter': const qa = new Date(now); qa.setMonth(now.getMonth()-3); from = qa.toISOString().split('T')[0]; to = today; break; case 'year': const ya = new Date(now); ya.setFullYear(now.getFullYear()-1); from = ya.toISOString().split('T')[0]; to = today; break; case 'custom': from = document.getElementById('reportDateFrom').value; to = document.getElementById('reportDateTo').value; if (!from || !to) { showToast('Please select date range', 'error'); return; } break; }
-  const filtered = allJobs.filter(j => j.date >= from && j.date <= to), totalJobs = filtered.length;
-  const totalBilled = filtered.reduce((s,j) => s + (j.chargedNGN||0), 0), totalPaid = filtered.reduce((s,j) => s + (j.paid||0), 0);
-  const totalOutstanding = filtered.reduce((s,j) => s + (j.owed||0), 0), totalExp = filtered.reduce((s,j) => s + (j.expTotal||0), 0);
-  const netProfit = totalPaid - totalExp, profitMargin = totalBilled > 0 ? ((netProfit/totalBilled)*100).toFixed(1) : 0, collectionRate = totalBilled > 0 ? ((totalPaid/totalBilled)*100).toFixed(1) : 0;
-  const dailyMap = {}; filtered.forEach(j => { if (!dailyMap[j.date]) dailyMap[j.date] = { jobs:0, revenue:0, expenses:0, profit:0 }; dailyMap[j.date].jobs++; dailyMap[j.date].revenue += (j.paid||0); dailyMap[j.date].expenses += (j.expTotal||0); dailyMap[j.date].profit += (j.profit||0); });
-  const dailyEntries = Object.entries(dailyMap).sort((a,b) => a[0].localeCompare(b[0]));
-  document.getElementById('reportContent').innerHTML = `<div class="kpi-grid"><div class="kpi-card"><div class="label">Period</div><div class="value blue" style="font-size:14px">${formatDate(from)} — ${formatDate(to)}</div></div><div class="kpi-card"><div class="label">Total Jobs</div><div class="value">${totalJobs}</div></div><div class="kpi-card"><div class="label">Revenue</div><div class="value green">₦${formatNum(totalPaid)}</div></div><div class="kpi-card"><div class="label">Net Profit</div><div class="value ${netProfit>=0?'green':'red'}">₦${formatNum(netProfit)}</div></div><div class="kpi-card"><div class="label">Profit Margin</div><div class="value">${profitMargin}%</div></div><div class="kpi-card"><div class="label">Collection Rate</div><div class="value">${collectionRate}%</div></div></div><div class="card"><h2 class="card-title"><span class="icon">📅</span> Daily Breakdown</h2><div class="table-wrapper"><table><thead><tr><th>Date</th><th>Jobs</th><th>Revenue</th><th>Expenses</th><th>Profit</th></tr></thead><tbody>${dailyEntries.length === 0 ? '<tr><td colspan="5" class="no-data">No data for this period</td></tr>' : dailyEntries.map(([date, d]) => `<tr><td>${formatDate(date)}</td><td>${d.jobs}</td><td>₦${formatNum(d.revenue)}</td><td>₦${formatNum(d.expenses)}</td><td style="color:${d.profit>=0?'var(--success)':'var(--danger)'};font-weight:600">₦${formatNum(d.profit)}</td></tr>`).join('')}</tbody></table></div></div><div class="charts-grid"><div class="chart-card"><h3>📊 Revenue Trend</h3><div class="chart-container"><canvas id="reportRevenueChart"></canvas></div></div><div class="chart-card"><h3>📈 Profit Trend</h3><div class="chart-container"><canvas id="reportProfitChart"></canvas></div></div></div>`;
-  setTimeout(() => { const rLabels = dailyEntries.map(e => formatDate(e[0])), reportChartOpts = { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{ticks:{color:'#6b7280',maxRotation:45,font:{family:'Inter',size:10}},grid:{color:'rgba(255,255,255,0.05)'}},y:{ticks:{color:'#6b7280',font:{family:'JetBrains Mono',size:10},callback:v=>'₦'+formatNum(v)},grid:{color:'rgba(255,255,255,0.05)'}}} }; new Chart(document.getElementById('reportRevenueChart'), { type: 'bar', data: { labels: rLabels, datasets: [{ data: dailyEntries.map(e => e[1].revenue), backgroundColor: '#10b981', borderRadius: 6, borderSkipped: false }] }, options: reportChartOpts }); new Chart(document.getElementById('reportProfitChart'), { type: 'line', data: { labels: rLabels, datasets: [{ data: dailyEntries.map(e => e[1].profit), borderColor: '#2d8a4e', backgroundColor: 'rgba(45, 138, 78, 0.1)', fill: true, tension: 0.4, pointRadius: 3 }] }, options: reportChartOpts }); }, 100);
+  switch(reportPeriod) { case 'week': const wa=new Date(now); wa.setDate(now.getDate()-7); from=wa.toISOString().split('T')[0]; to=today; break; case 'month': const ma=new Date(now); ma.setMonth(now.getMonth()-1); from=ma.toISOString().split('T')[0]; to=today; break; case 'quarter': const qa=new Date(now); qa.setMonth(now.getMonth()-3); from=qa.toISOString().split('T')[0]; to=today; break; case 'year': const ya=new Date(now); ya.setFullYear(now.getFullYear()-1); from=ya.toISOString().split('T')[0]; to=today; break; case 'custom': from=document.getElementById('reportDateFrom').value; to=document.getElementById('reportDateTo').value; if (!from||!to) { showToast('Please select date range','error'); return; } break; }
+  const filtered = allJobs.filter(j=>j.date>=from&&j.date<=to), totalJobs=filtered.length; const totalBilled=filtered.reduce((s,j)=>s+(j.chargedNGN||0),0), totalPaid=filtered.reduce((s,j)=>s+(j.paid||0),0); const totalOutstanding=filtered.reduce((s,j)=>s+(j.owed||0),0), totalExp=filtered.reduce((s,j)=>s+(j.expTotal||0),0); const netProfit=totalPaid-totalExp, profitMargin=totalBilled>0?((netProfit/totalBilled)*100).toFixed(1):0, collectionRate=totalBilled>0?((totalPaid/totalBilled)*100).toFixed(1):0;
+  const dailyMap = {}; filtered.forEach(j => { if (!dailyMap[j.date]) dailyMap[j.date] = { jobs:0, revenue:0, expenses:0, profit:0 }; dailyMap[j.date].jobs++; dailyMap[j.date].revenue+=(j.paid||0); dailyMap[j.date].expenses+=(j.expTotal||0); dailyMap[j.date].profit+=(j.profit||0); });
+  const dailyEntries = Object.entries(dailyMap).sort((a,b)=>a[0].localeCompare(b[0]));
+  document.getElementById('reportContent').innerHTML = `<div class="kpi-grid"><div class="kpi-card"><div class="label">Period</div><div class="value blue" style="font-size:14px">${formatDate(from)} — ${formatDate(to)}</div></div><div class="kpi-card"><div class="label">Total Jobs</div><div class="value">${totalJobs}</div></div><div class="kpi-card"><div class="label">Revenue</div><div class="value green">₦${formatNum(totalPaid)}</div></div><div class="kpi-card"><div class="label">Net Profit</div><div class="value ${netProfit>=0?'green':'red'}">₦${formatNum(netProfit)}</div></div><div class="kpi-card"><div class="label">Profit Margin</div><div class="value">${profitMargin}%</div></div><div class="kpi-card"><div class="label">Collection Rate</div><div class="value">${collectionRate}%</div></div></div><div class="card"><h2 class="card-title"><span class="icon">📅</span> Daily Breakdown</h2><div class="table-wrapper"><table><thead><tr><th>Date</th><th>Jobs</th><th>Revenue</th><th>Expenses</th><th>Profit</th></tr></thead><tbody>${dailyEntries.length===0?'<tr><td colspan="5" class="no-data">No data for this period</td></tr>':dailyEntries.map(([date,d])=>`<tr><td>${formatDate(date)}</td><td>${d.jobs}</td><td>₦${formatNum(d.revenue)}</td><td>₦${formatNum(d.expenses)}</td><td style="color:${d.profit>=0?'var(--success)':'var(--danger)'};font-weight:600">₦${formatNum(d.profit)}</td></tr>`).join('')}</tbody></table></div></div><div class="charts-grid"><div class="chart-card"><h3>📊 Revenue Trend</h3><div class="chart-container"><canvas id="reportRevenueChart"></canvas></div></div><div class="chart-card"><h3>📈 Profit Trend</h3><div class="chart-container"><canvas id="reportProfitChart"></canvas></div></div></div>`;
+  setTimeout(() => { const rLabels = dailyEntries.map(e=>formatDate(e[0])), reportChartOpts = { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{ticks:{color:'#6b7280',maxRotation:45,font:{family:'Inter',size:10}},grid:{color:'rgba(255,255,255,0.05)'}},y:{ticks:{color:'#6b7280',font:{family:'JetBrains Mono',size:10},callback:v=>'₦'+formatNum(v)},grid:{color:'rgba(255,255,255,0.05)'}}} }; new Chart(document.getElementById('reportRevenueChart'), { type:'bar', data:{labels:rLabels,datasets:[{data:dailyEntries.map(e=>e[1].revenue),backgroundColor:'#10b981',borderRadius:6,borderSkipped:false}]}, options:reportChartOpts }); new Chart(document.getElementById('reportProfitChart'), { type:'line', data:{labels:rLabels,datasets:[{data:dailyEntries.map(e=>e[1].profit),borderColor:'#2d8a4e',backgroundColor:'rgba(45,138,78,0.1)',fill:true,tension:0.4,pointRadius:3}]}, options:reportChartOpts }); }, 100);
 }
 
-async function saveRates() { const rates = { USD: parseFloat(document.getElementById('rateUSD').value) || 1500, GBP: parseFloat(document.getElementById('rateGBP').value) || 1900, EUR: parseFloat(document.getElementById('rateEUR').value) || 1600 }; setSyncStatus('saving'); try { await db.collection('users').doc(currentUser.uid).collection('settings').doc('rates').set(rates); exchangeRates = rates; showToast('✓ Exchange rates saved', 'success'); setSyncStatus('synced'); } catch(e) { showToast('Error saving rates', 'error'); } }
-function exportData() { const data = { jobs: allJobs, rates: exchangeRates, exportDate: new Date().toISOString(), user: currentUser.email }; const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `akinex-backup-${new Date().toISOString().split('T')[0]}.json`; a.click(); showToast('✓ Data exported', 'success'); }
-function importData(event) { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = async (e) => { try { const data = JSON.parse(e.target.result); if (!data.jobs || !Array.isArray(data.jobs)) throw new Error('Invalid file format'); if (!confirm(`Import ${data.jobs.length} jobs? This will add to existing data.`)) return; setSyncStatus('saving'); const batch = db.batch(); data.jobs.forEach(j => { const ref = db.collection('users').doc(currentUser.uid).collection('jobs').doc(); const { id, ...jobData } = j; batch.set(ref, jobData); }); await batch.commit(); showToast(`✓ Imported ${data.jobs.length} jobs`, 'success'); await loadData(); } catch(err) { showToast('Import error: ' + err.message, 'error'); } }; reader.readAsText(file); event.target.value = ''; }
-async function confirmClearData() { if (!confirm('⚠️ This will delete ALL your jobs. Are you sure?')) return; if (!confirm('This action cannot be undone. Really delete everything?')) return; setSyncStatus('saving'); try { const snap = await db.collection('users').doc(currentUser.uid).collection('jobs').get(); const batch = db.batch(); snap.docs.forEach(d => batch.delete(d.ref)); await batch.commit(); showToast('✓ All data cleared', 'success'); await loadData(); } catch(e) { showToast('Error: ' + e.message, 'error'); } }
+// ==================== ADMIN PANEL ====================
+async function loadAdminPanel() {
+  try {
+    const usersSnap = await db.collection('users').get();
+    const users = usersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const approved = users.filter(u => u.status === 'approved').length;
+    const pending = users.filter(u => u.status === 'pending').length;
+    const suspended = users.filter(u => u.status === 'suspended').length;
+    document.getElementById('adminKpiGrid').innerHTML = `<div class="kpi-card"><div class="label">Total Users</div><div class="value blue">${users.length}</div></div><div class="kpi-card"><div class="label">Approved</div><div class="value green">${approved}</div></div><div class="kpi-card"><div class="label">Pending Approval</div><div class="value gold">${pending}</div></div><div class="kpi-card"><div class="label">Suspended</div><div class="value red">${suspended}</div></div>`;
+    const tbody = document.getElementById('adminUsersTableBody');
+    if (users.length === 0) { tbody.innerHTML = '<tr><td colspan="6" class="no-data">No users registered yet.</td></tr>'; return; }
+    tbody.innerHTML = users.map(u => {
+      const statusClass = u.status === 'approved' ? 'status-approved' : u.status === 'pending' ? 'status-pending' : 'status-suspended';
+      const statusText = u.status ? u.status.charAt(0).toUpperCase() + u.status.slice(1) : 'Unknown';
+      const joinedDate = u.createdAt ? new Date(u.createdAt.seconds * 1000).toLocaleDateString() : '-';
+      const isMe = u.id === currentUser.uid;
+      return `<tr><td><strong>${esc(u.name || 'N/A')}</strong></td><td>${esc(u.company || '-')}</td><td>${esc(u.email)}</td><td>${joinedDate}</td><td><span class="status-badge ${statusClass}">${statusText}</span></td><td>${!isMe ? `${u.status !== 'approved' ? `<button class="btn btn-primary btn-sm" onclick="updateUserStatus('${u.id}', 'approved')" style="margin-right:4px;">✓ Approve</button>` : ''}${u.status !== 'suspended' ? `<button class="btn btn-warning btn-sm" onclick="updateUserStatus('${u.id}', 'suspended')" style="margin-right:4px;">⏸ Suspend</button>` : `<button class="btn btn-primary btn-sm" onclick="updateUserStatus('${u.id}', 'approved')" style="margin-right:4px;">✓ Reactivate</button>`}<button class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}')">🗑️</button>` : '<span style="color:var(--text-muted);font-size:11px;">(You)</span>'}</td></tr>`;
+    }).join('');
+  } catch(e) { console.error(e); showToast('Error loading admin panel: ' + e.message, 'error'); }
+}
 
+async function updateUserStatus(uid, status) {
+  if (!confirm(`Are you sure you want to mark this user as ${status}?`)) return;
+  try { await db.collection('users').doc(uid).update({ status: status }); showToast(`✓ User ${status} successfully`, 'success'); loadAdminPanel(); } catch(e) { showToast('Error updating user: ' + e.message, 'error'); }
+}
+
+async function deleteUser(uid) {
+  if (!confirm('⚠️ This will permanently delete this user and ALL their data. Continue?')) return;
+  if (!confirm('Really delete? This cannot be undone.')) return;
+  try {
+    const jobsSnap = await db.collection('users').doc(uid).collection('jobs').get();
+    const batch = db.batch();
+    jobsSnap.docs.forEach(d => batch.delete(d.ref));
+    const settingsSnap = await db.collection('users').doc(uid).collection('settings').get();
+    settingsSnap.docs.forEach(d => batch.delete(d.ref));
+    batch.delete(db.collection('users').doc(uid));
+    await batch.commit();
+    showToast('✓ User and data deleted', 'success');
+    loadAdminPanel();
+  } catch(e) { showToast('Error deleting user: ' + e.message, 'error'); }
+}
+
+// ==================== DATA MIGRATION ====================
+let pendingMigrationData = null;
+
+function openMigrationModal() { document.getElementById('migrationModal').style.display='flex'; document.getElementById('migrationModal').classList.add('active'); document.getElementById('migrationStep1').style.display='block'; document.getElementById('migrationStep2').style.display='none'; document.getElementById('migrationStep3').style.display='none'; document.getElementById('migrationFile').value=''; pendingMigrationData=null; }
+
+function closeMigrationModal() { document.getElementById('migrationModal').style.display='none'; document.getElementById('migrationModal').classList.remove('active'); pendingMigrationData=null; }
+
+function resetMigration() { document.getElementById('migrationStep1').style.display='block'; document.getElementById('migrationStep2').style.display='none'; document.getElementById('migrationFile').value=''; pendingMigrationData=null; }
+
+function handleMigrationFile(event) {
+  const file = event.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.jobs || !Array.isArray(data.jobs)) throw new Error('Invalid backup file format.');
+      pendingMigrationData = data;
+      const jobCount = data.jobs.length, customers = [...new Set(data.jobs.map(j=>j.customer))];
+      const totalBilled = data.jobs.reduce((s,j)=>s+(j.chargedNGN||0),0);
+      const dateRange = data.jobs.length>0 ? `${formatDate(data.jobs[data.jobs.length-1].date)} — ${formatDate(data.jobs[0].date)}` : 'N/A';
+      document.getElementById('migrationPreview').innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"><div><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;">Jobs to Import</div><div style="font-size:24px;font-weight:700;color:var(--accent);">${jobCount}</div></div><div><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;">Customers</div><div style="font-size:24px;font-weight:700;color:var(--accent);">${customers.length}</div></div><div><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;">Total Value</div><div style="font-size:16px;font-weight:700;color:var(--success);">₦${formatNum(totalBilled)}</div></div><div><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;">Date Range</div><div style="font-size:12px;font-weight:600;color:var(--text-primary);margin-top:4px;">${dateRange}</div></div></div>${data.rates?`<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--text-secondary);">💱 Exchange rates will also be imported</div>`:''}`;
+      document.getElementById('migrationStep1').style.display='none'; document.getElementById('migrationStep2').style.display='block';
+    } catch(err) { showToast('Error reading file: '+err.message, 'error'); }
+  };
+  reader.readAsText(file);
+}
+
+async function confirmMigration() {
+  if (!pendingMigrationData) return;
+  document.getElementById('migrationStep2').style.display='none'; document.getElementById('migrationStep3').style.display='block';
+  document.getElementById('migrationResultIcon').textContent='⏳'; document.getElementById('migrationResultTitle').textContent='Migrating Data...'; document.getElementById('migrationResultText').textContent='Please wait...'; document.getElementById('migrationDoneBtn').style.display='none';
+  setSyncStatus('saving');
+  try {
+    const jobs = pendingMigrationData.jobs; let importedCount = 0;
+    for (let i=0; i<jobs.length; i+=500) {
+      const batchSlice = jobs.slice(i, i+500); const newBatch = db.batch();
+      batchSlice.forEach(job => { const ref = db.collection('users').doc(currentUser.uid).collection('jobs').doc(); const { id, ...jobData } = job; jobData.migratedFrom = pendingMigrationData.user||'unknown'; jobData.migratedAt = new Date().toISOString(); newBatch.set(ref, jobData); });
+      await newBatch.commit(); importedCount += batchSlice.length;
+      document.getElementById('migrationResultText').textContent = `Imported ${importedCount} of ${jobs.length} jobs (${Math.round((importedCount/jobs.length)*100)}%)`;
+    }
+    if (pendingMigrationData.rates) { await db.collection('users').doc(currentUser.uid).collection('settings').doc('rates').set(pendingMigrationData.rates); exchangeRates = pendingMigrationData.rates; }
+    document.getElementById('migrationResultIcon').textContent='✅'; document.getElementById('migrationResultTitle').textContent='Migration Complete!'; document.getElementById('migrationResultText').textContent=`Successfully imported ${importedCount} jobs.`; document.getElementById('migrationDoneBtn').style.display='inline-flex';
+    setSyncStatus('synced'); showToast(`✓ Migrated ${importedCount} jobs!`, 'success'); await loadData();
+  } catch(err) { document.getElementById('migrationResultIcon').textContent='❌'; document.getElementById('migrationResultTitle').textContent='Migration Failed'; document.getElementById('migrationResultText').textContent=err.message; document.getElementById('migrationDoneBtn').style.display='inline-flex'; setSyncStatus('error'); showToast('Migration error: '+err.message, 'error'); }
+  pendingMigrationData = null;
+}
+
+function showMigrationHelp() { alert(`DATA MIGRATION GUIDE\n\nStep 1: Sign in to OLD account\nStep 2: Go to Data & Settings\nStep 3: Click "Export Backup (JSON)"\nStep 4: Save the file\n\nStep 5: Sign in to NEW account\nStep 6: Go to Data & Settings\nStep 7: Click "Start Data Migration"\nStep 8: Select the backup file\n\nYour data will be merged!`); }
+
+// ==================== DATA MANAGEMENT ====================
+async function saveRates() { const rates = { USD: parseFloat(document.getElementById('rateUSD').value)||1500, GBP: parseFloat(document.getElementById('rateGBP').value)||1900, EUR: parseFloat(document.getElementById('rateEUR').value)||1600 }; setSyncStatus('saving'); try { await db.collection('users').doc(currentUser.uid).collection('settings').doc('rates').set(rates); exchangeRates = rates; showToast('✓ Exchange rates saved', 'success'); setSyncStatus('synced'); } catch(e) { showToast('Error saving rates', 'error'); } }
+
+function exportData() { const data = { jobs: allJobs, rates: exchangeRates, exportDate: new Date().toISOString(), user: currentUser.email }; const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `akinex-backup-${new Date().toISOString().split('T')[0]}.json`; a.click(); showToast('✓ Data exported', 'success'); }
+
+function importData(event) { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = async (e) => { try { const data = JSON.parse(e.target.result); if (!data.jobs || !Array.isArray(data.jobs)) throw new Error('Invalid file format'); if (!confirm(`Import ${data.jobs.length} jobs?`)) return; setSyncStatus('saving'); const batch = db.batch(); data.jobs.forEach(j => { const ref = db.collection('users').doc(currentUser.uid).collection('jobs').doc(); const { id, ...jobData } = j; batch.set(ref, jobData); }); await batch.commit(); showToast(`✓ Imported ${data.jobs.length} jobs`, 'success'); await loadData(); } catch(err) { showToast('Import error: '+err.message, 'error'); } }; reader.readAsText(file); event.target.value=''; }
+
+async function confirmClearData() { if (!confirm('⚠️ This will delete ALL your jobs. Are you sure?')) return; if (!confirm('Really delete everything?')) return; setSyncStatus('saving'); try { const snap = await db.collection('users').doc(currentUser.uid).collection('jobs').get(); const batch = db.batch(); snap.docs.forEach(d => batch.delete(d.ref)); await batch.commit(); showToast('✓ All data cleared', 'success'); await loadData(); } catch(e) { showToast('Error: '+e.message, 'error'); } }
+
+// ==================== UTILITIES ====================
 function formatNum(n) { return Number(n||0).toLocaleString('en-NG', {minimumFractionDigits:0, maximumFractionDigits:2}); }
 function formatDate(d) { if (!d) return '-'; const parts = d.split('-'); return `${parts[2]}/${parts[1]}/${parts[0]}`; }
 function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-function showToast(msg, type='info') { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast ' + type + ' show'; setTimeout(() => t.classList.remove('show'), 3000); }
+function showToast(msg, type='info') { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast '+type+' show'; setTimeout(()=>t.classList.remove('show'), 3000); }
 
 setDefaultDate(); document.getElementById('dashDateFrom').value = new Date().toISOString().split('T')[0]; document.getElementById('dashDateTo').value = new Date().toISOString().split('T')[0];
 </script>

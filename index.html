@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AeroClear Pro — Aviation & Clearing Logistics</title>
+<title>AKINEX Technologies - Logistics Platform</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
@@ -12,22 +12,22 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
 :root {
-  --bg-deep: #030712;
-  --bg-primary: #0a0f1e;
-  --bg-secondary: #111827;
-  --bg-card: rgba(17, 24, 39, 0.6);
-  --bg-card-solid: #111827;
+  --bg-deep: #0a1628;
+  --bg-primary: #0f1f35;
+  --bg-secondary: #152a45;
+  --bg-card: rgba(21, 42, 69, 0.6);
+  --bg-card-solid: #152a45;
   --bg-glass: rgba(255, 255, 255, 0.03);
   --border: rgba(255, 255, 255, 0.08);
   --border-light: rgba(255, 255, 255, 0.12);
   --text-primary: #f9fafb;
   --text-secondary: #9ca3af;
   --text-muted: #6b7280;
-  --accent: #3b82f6;
-  --accent-glow: rgba(59, 130, 246, 0.4);
-  --accent-2: #06b6d4;
-  --success: #10b981;
-  --success-glow: rgba(16, 185, 129, 0.3);
+  --accent: #2d8a4e;
+  --accent-glow: rgba(45, 138, 78, 0.4);
+  --accent-2: #1e3a5f;
+  --success: #2d8a4e;
+  --success-glow: rgba(45, 138, 78, 0.3);
   --danger: #ef4444;
   --danger-glow: rgba(239, 68, 68, 0.3);
   --warning: #f59e0b;
@@ -35,13 +35,13 @@
   --gold: #fbbf24;
   --gold-glow: rgba(251, 191, 36, 0.3);
   --purple: #a855f7;
-  --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+  --gradient-primary: linear-gradient(135deg, #1e3a5f 0%, #2d8a4e 100%);
   --gradient-gold: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-  --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --gradient-success: linear-gradient(135deg, #2d8a4e 0%, #1e3a5f 100%);
   --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
   --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
   --shadow-lg: 0 20px 50px rgba(0,0,0,0.5);
-  --shadow-glow: 0 0 40px rgba(59, 130, 246, 0.15);
+  --shadow-glow: 0 0 40px rgba(45, 138, 78, 0.15);
 }
 
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -54,14 +54,13 @@ body {
   overflow-x: hidden;
 }
 
-/* Animated background */
 body::before {
   content: '';
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
   background: 
-    radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 20% 20%, rgba(30, 58, 95, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(45, 138, 78, 0.1) 0%, transparent 50%),
     radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.04) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
@@ -70,7 +69,7 @@ body::before {
 /* AUTH SCREEN */
 .auth-screen { 
   display:flex; align-items:center; justify-content:center; min-height:100vh; 
-  background: var(--bg-deep);
+  background: linear-gradient(135deg, #0a1628 0%, #1e3a5f 50%, #0f2a1f 100%);
   position: relative;
   padding: 20px;
 }
@@ -79,49 +78,48 @@ body::before {
   position: absolute;
   inset: 0;
   background: 
-    radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 70% 70%, rgba(6, 182, 212, 0.1) 0%, transparent 40%);
+    radial-gradient(circle at 30% 30%, rgba(30, 58, 95, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 70% 70%, rgba(45, 138, 78, 0.2) 0%, transparent 40%);
 }
 .auth-container { 
-  background: rgba(17, 24, 39, 0.7);
+  background: rgba(15, 31, 53, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--border-light);
+  border: 1px solid rgba(45, 138, 78, 0.2);
   border-radius: 20px; 
   padding: 48px 40px; 
   width: 100%; 
-  max-width: 440px; 
-  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  max-width: 480px; 
+  box-shadow: var(--shadow-lg), 0 0 60px rgba(45, 138, 78, 0.1);
   position: relative;
   z-index: 1;
 }
 .auth-logo {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   margin-bottom: 8px;
 }
-.auth-logo-icon {
-  width: 44px;
-  height: 44px;
-  background: var(--gradient-primary);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+.auth-logo-img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(45, 138, 78, 0.3));
 }
 .auth-container h1 { 
-  font-size: 24px; 
+  font-size: 28px; 
   font-weight: 700;
   letter-spacing: -0.02em;
+  color: #fff;
+  text-align: center;
 }
 .auth-container .subtitle { 
   color: var(--text-secondary); 
-  font-size: 13px; 
+  font-size: 14px; 
   margin-bottom: 32px;
-  padding-left: 56px;
+  text-align: center;
+  font-weight: 500;
 }
 .auth-container label { 
   display:block; 
@@ -129,7 +127,7 @@ body::before {
   color: var(--text-secondary); 
   margin-bottom: 6px; 
   margin-top: 18px;
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -153,11 +151,11 @@ body::before {
 .auth-btn { 
   width:100%; 
   padding: 14px; 
-  background: var(--gradient-primary);
+  background: linear-gradient(135deg, #1e3a5f 0%, #2d8a4e 100%);
   color: #fff;
   border:none; 
   border-radius: 10px; 
-  font-size: 14px; 
+  font-size: 15px; 
   font-weight: 600; 
   cursor:pointer; 
   margin-top: 24px; 
@@ -167,21 +165,16 @@ body::before {
 }
 .auth-btn:hover { 
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 8px 24px rgba(45, 138, 78, 0.4);
 }
-.auth-toggle { text-align:center; margin-top: 20px; font-size: 13px; color: var(--text-secondary); }
-.auth-toggle a { color: var(--accent); cursor:pointer; text-decoration:none; font-weight: 500; }
+.auth-toggle { text-align:center; margin-top: 20px; font-size: 14px; color: var(--text-secondary); }
+.auth-toggle a { color: #2d8a4e; cursor:pointer; text-decoration:none; font-weight: 500; }
 .auth-toggle a:hover { text-decoration: underline; }
 .auth-error { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--danger); padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-top: 12px; display:none; }
 .auth-success { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--success); padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-top: 12px; display:none; }
 
 /* LAYOUT */
-.app-layout {
-  display: flex;
-  min-height: 100vh;
-  position: relative;
-  z-index: 1;
-}
+.app-layout { display: flex; min-height: 100vh; position: relative; z-index: 1; }
 
 /* SIDEBAR */
 .sidebar {
@@ -191,800 +184,221 @@ body::before {
   -webkit-backdrop-filter: blur(20px);
   border-right: 1px solid var(--border);
   padding: 24px 16px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  overflow-y: auto;
-  z-index: 100;
+  position: fixed; top: 0; left: 0; bottom: 0;
+  overflow-y: auto; z-index: 100;
   transition: transform 0.3s;
 }
 .sidebar-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 8px 24px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 8px 24px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
 }
 .sidebar-logo-icon {
-  width: 40px;
-  height: 40px;
-  background: var(--gradient-primary);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+  width: 50px; height: 50px;
+  background: transparent; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: none;
 }
-.sidebar-logo-text {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.sidebar-logo-text span {
-  display: block;
-  font-size: 10px;
-  color: var(--text-muted);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-top: 2px;
-}
-.nav-section {
-  margin-bottom: 24px;
-}
-.nav-section-title {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
-  padding: 0 12px;
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  color: var(--text-secondary);
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-  transition: all 0.2s;
-  margin-bottom: 2px;
-  border: 1px solid transparent;
-}
-.nav-item:hover {
-  background: var(--bg-glass);
-  color: var(--text-primary);
-}
-.nav-item.active {
-  background: rgba(59, 130, 246, 0.1);
-  color: var(--accent);
-  border-color: rgba(59, 130, 246, 0.2);
-}
-.nav-item-icon {
-  font-size: 16px;
-  width: 20px;
-  text-align: center;
-}
-.nav-item-badge {
-  margin-left: auto;
-  background: var(--accent);
-  color: #fff;
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 10px;
-  font-weight: 600;
-}
+.sidebar-logo-icon img { width: 100%; height: 100%; object-fit: contain; }
+.sidebar-logo-text { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
+.sidebar-logo-text span { display: block; font-size: 10px; color: var(--text-muted); font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
 
-.sidebar-footer {
-  margin-top: auto;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
+.nav-section { margin-bottom: 24px; }
+.nav-section-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); padding: 0 12px; margin-bottom: 8px; font-weight: 600; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px;
+  color: var(--text-secondary); cursor: pointer; font-size: 14px; font-weight: 500;
+  transition: all 0.2s; margin-bottom: 2px; border: 1px solid transparent;
 }
-.user-card {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  background: var(--bg-glass);
-  border-radius: 10px;
-  margin-bottom: 12px;
-}
+.nav-item:hover { background: var(--bg-glass); color: var(--text-primary); }
+.nav-item.active { background: rgba(45, 138, 78, 0.1); color: #2d8a4e; border-color: rgba(45, 138, 78, 0.2); }
+.nav-item-icon { font-size: 16px; width: 20px; text-align: center; }
+.nav-item-badge { margin-left: auto; background: var(--accent); color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 10px; font-weight: 600; }
+
+.sidebar-footer { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border); }
+.user-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--bg-glass); border-radius: 10px; margin-bottom: 12px; }
 .user-avatar {
-  width: 36px;
-  height: 36px;
-  background: var(--gradient-primary);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 14px;
-  color: #fff;
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #1e3a5f 0%, #2d8a4e 100%);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 14px; color: #fff;
 }
-.user-info {
-  flex: 1;
-  min-width: 0;
-}
-.user-name {
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.user-email {
-  font-size: 11px;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.sync-indicator {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  color: var(--success);
-  padding: 6px 12px;
-}
-.sync-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--success);
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--success-glow); }
-  50% { opacity: 0.7; box-shadow: 0 0 0 6px transparent; }
-}
+.user-info { flex: 1; min-width: 0; }
+.user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-email { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sync-indicator { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--success); padding: 6px 12px; }
+.sync-dot { width: 6px; height: 6px; background: var(--success); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--success-glow); } 50% { opacity: 0.7; box-shadow: 0 0 0 6px transparent; } }
 .logout-btn {
-  width: 100%;
-  padding: 8px;
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 500;
-  transition: all 0.2s;
-  font-family: inherit;
+  width: 100%; padding: 8px; background: transparent; border: 1px solid var(--border);
+  color: var(--text-secondary); border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 500;
+  transition: all 0.2s; font-family: inherit;
 }
-.logout-btn:hover {
-  border-color: var(--danger);
-  color: var(--danger);
-  background: rgba(239, 68, 68, 0.05);
-}
+.logout-btn:hover { border-color: var(--danger); color: var(--danger); background: rgba(239, 68, 68, 0.05); }
 
 /* MAIN CONTENT */
-.main-content {
-  flex: 1;
-  margin-left: 260px;
-  padding: 32px;
-  max-width: calc(100% - 260px);
-}
-
-/* TOP BAR */
-.top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 32px;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.page-title {
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.page-title span {
-  display: block;
-  font-size: 13px;
-  color: var(--text-muted);
-  font-weight: 400;
-  margin-top: 4px;
-  letter-spacing: 0;
-}
-.top-actions {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
+.main-content { flex: 1; margin-left: 260px; padding: 32px; max-width: calc(100% - 260px); }
+.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+.page-title { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.page-title span { display: block; font-size: 13px; color: var(--text-muted); font-weight: 400; margin-top: 4px; letter-spacing: 0; }
+.top-actions { display: flex; gap: 10px; align-items: center; }
 
 /* CARDS */
 .card { 
-  background: var(--bg-card);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
-  border-radius: 16px; 
-  padding: 24px; 
-  margin-bottom: 20px;
+  background: var(--bg-card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 20px;
   transition: all 0.2s;
 }
-.card:hover {
-  border-color: var(--border-light);
-}
-.card-title { 
-  font-size: 16px; 
-  font-weight: 600; 
-  margin-bottom: 20px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  letter-spacing: -0.01em;
-}
-.card-title .icon {
-  font-size: 18px;
-}
+.card:hover { border-color: var(--border-light); }
+.card-title { font-size: 16px; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; letter-spacing: -0.01em; }
+.card-title .icon { font-size: 18px; }
 
 /* KPI GRID */
-.kpi-grid { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
-  gap: 16px; 
-  margin-bottom: 24px; 
-}
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
 .kpi-card { 
-  background: var(--bg-card);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
-  border-radius: 14px; 
-  padding: 20px;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s;
+  background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px; position: relative; overflow: hidden; transition: all 0.3s;
 }
-.kpi-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-light);
-  box-shadow: var(--shadow-md);
-}
-.kpi-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--gradient-primary);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.kpi-card:hover::before {
-  opacity: 1;
-}
-.kpi-card .label { 
-  font-size: 11px; 
-  text-transform: uppercase; 
-  letter-spacing: 0.08em; 
-  color: var(--text-muted); 
-  margin-bottom: 10px;
-  font-weight: 600;
-}
-.kpi-card .value { 
-  font-size: 26px; 
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-family: 'JetBrains Mono', monospace;
-}
+.kpi-card:hover { transform: translateY(-2px); border-color: var(--border-light); box-shadow: var(--shadow-md); }
+.kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gradient-primary); opacity: 0; transition: opacity 0.3s; }
+.kpi-card:hover::before { opacity: 1; }
+.kpi-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 10px; font-weight: 600; }
+.kpi-card .value { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-family: 'JetBrains Mono', monospace; }
 .kpi-card .value.green { color: var(--success); }
 .kpi-card .value.red { color: var(--danger); }
 .kpi-card .value.blue { color: var(--accent); }
 .kpi-card .value.gold { color: var(--gold); }
-.kpi-card .trend {
-  font-size: 11px;
-  margin-top: 8px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
+.kpi-card .trend { font-size: 11px; margin-top: 8px; display: flex; align-items: center; gap: 4px; }
 .kpi-card .trend.up { color: var(--success); }
 .kpi-card .trend.down { color: var(--danger); }
 
 /* TOP CUSTOMER SPOTLIGHT */
 .top-customer-spotlight {
   background: linear-gradient(135deg, rgba(251, 191, 36, 0.08) 0%, rgba(245, 158, 11, 0.04) 100%);
-  border: 1px solid rgba(251, 191, 36, 0.2);
-  border-radius: 20px;
-  padding: 28px;
-  margin-bottom: 24px;
-  position: relative;
-  overflow: hidden;
+  border: 1px solid rgba(251, 191, 36, 0.2); border-radius: 20px; padding: 28px; margin-bottom: 24px;
+  position: relative; overflow: hidden;
 }
-.top-customer-spotlight::before {
-  content: '';
-  position: absolute;
-  top: -100px;
-  right: -100px;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(251, 191, 36, 0.15) 0%, transparent 70%);
-  border-radius: 50%;
-}
-.top-customer-spotlight::after {
-  content: '👑';
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  font-size: 48px;
-  opacity: 0.3;
-}
-.tc-header { 
-  display: flex; 
-  justify-content: space-between; 
-  align-items: flex-start; 
-  flex-wrap: wrap; 
-  gap: 16px;
-  position: relative;
-  z-index: 1;
-}
-.tc-badge {
-  background: var(--gradient-gold);
-  color: #000;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.tc-name { 
-  font-size: 26px; 
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-top: 8px;
-}
-.tc-subtitle {
-  color: var(--text-secondary);
-  font-size: 13px;
-  margin-top: 4px;
-}
-.tc-stats { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
-  gap: 14px; 
-  margin-top: 24px;
-  position: relative;
-  z-index: 1;
-}
-.tc-stat { 
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid var(--border);
-  border-radius: 12px; 
-  padding: 14px;
-  transition: all 0.2s;
-}
-.tc-stat:hover {
-  border-color: var(--border-light);
-  transform: translateY(-1px);
-}
-.tc-stat .tc-label { 
-  font-size: 10px; 
-  color: var(--text-muted); 
-  text-transform: uppercase; 
-  letter-spacing: 0.08em;
-  font-weight: 600;
-}
-.tc-stat .tc-value { 
-  font-size: 18px; 
-  font-weight: 700; 
-  margin-top: 4px;
-  font-family: 'JetBrains Mono', monospace;
-}
+.top-customer-spotlight::before { content: ''; position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(251, 191, 36, 0.15) 0%, transparent 70%); border-radius: 50%; }
+.top-customer-spotlight::after { content: '👑'; position: absolute; top: 20px; right: 24px; font-size: 48px; opacity: 0.3; }
+.tc-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; position: relative; z-index: 1; }
+.tc-badge { background: var(--gradient-gold); color: #000; padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.tc-name { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-top: 8px; }
+.tc-subtitle { color: var(--text-secondary); font-size: 13px; margin-top: 4px; }
+.tc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-top: 24px; position: relative; z-index: 1; }
+.tc-stat { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border); border-radius: 12px; padding: 14px; transition: all 0.2s; }
+.tc-stat:hover { border-color: var(--border-light); transform: translateY(-1px); }
+.tc-stat .tc-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+.tc-stat .tc-value { font-size: 18px; font-weight: 700; margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
 .tc-stat .tc-value.green { color: var(--success); }
 .tc-stat .tc-value.gold { color: var(--gold); }
 .tc-stat .tc-value.blue { color: var(--accent); }
 
 /* INSIGHTS PANEL */
-.insights-panel {
-  background: var(--bg-card);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 28px;
-  margin-bottom: 24px;
-}
-.insights-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.insights-header h2 { 
-  font-size: 18px; 
-  display: flex; 
-  align-items: center; 
-  gap: 10px;
-  letter-spacing: -0.01em;
-}
-.insights-subtitle { 
-  color: var(--text-muted); 
-  font-size: 12px;
-  margin-top: 4px;
-}
-.insights-tag {
-  background: rgba(168, 85, 247, 0.1);
-  color: var(--purple);
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border: 1px solid rgba(168, 85, 247, 0.2);
-}
-.insight-item {
-  background: rgba(0, 0, 0, 0.2);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
-  padding: 16px 18px;
-  margin-bottom: 12px;
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  transition: all 0.2s;
-}
-.insight-item:hover {
-  background: rgba(0, 0, 0, 0.3);
-  transform: translateX(2px);
-}
+.insights-panel { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 20px; padding: 28px; margin-bottom: 24px; }
+.insights-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+.insights-header h2 { font-size: 18px; display: flex; align-items: center; gap: 10px; letter-spacing: -0.01em; }
+.insights-subtitle { color: var(--text-muted); font-size: 12px; margin-top: 4px; }
+.insights-tag { background: rgba(168, 85, 247, 0.1); color: var(--purple); padding: 4px 10px; border-radius: 12px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; border: 1px solid rgba(168, 85, 247, 0.2); }
+.insight-item { background: rgba(0, 0, 0, 0.2); border-left: 3px solid var(--accent); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; display: flex; gap: 14px; align-items: flex-start; transition: all 0.2s; }
+.insight-item:hover { background: rgba(0, 0, 0, 0.3); transform: translateX(2px); }
 .insight-item.positive { border-left-color: var(--success); }
 .insight-item.negative { border-left-color: var(--danger); }
 .insight-item.warning { border-left-color: var(--warning); }
 .insight-item.info { border-left-color: var(--accent); }
 .insight-item.strategy { border-left-color: var(--purple); }
-.insight-icon { 
-  font-size: 22px; 
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+.insight-icon { font-size: 22px; flex-shrink: 0; width: 36px; height: 36px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
 .insight-content { flex: 1; min-width: 0; }
-.insight-title { 
-  font-size: 14px; 
-  font-weight: 600; 
-  margin-bottom: 6px;
-  letter-spacing: -0.01em;
-}
-.insight-text { 
-  font-size: 13px; 
-  color: var(--text-secondary); 
-  line-height: 1.6;
-}
-.insight-metric { 
-  font-size: 11px; 
-  color: var(--text-muted); 
-  margin-top: 8px; 
-  padding-top: 8px; 
-  border-top: 1px solid var(--border);
-  font-family: 'JetBrains Mono', monospace;
-}
+.insight-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; letter-spacing: -0.01em; }
+.insight-text { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.insight-metric { font-size: 11px; color: var(--text-muted); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; }
 
 /* FORM */
-.form-grid { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
-  gap: 16px; 
-}
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
 .form-group { display: flex; flex-direction: column; }
-.form-group label { 
-  font-size: 11px; 
-  color: var(--text-muted); 
-  margin-bottom: 6px; 
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
+.form-group label { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 .form-group input, .form-group select, .form-group textarea { 
-  padding: 10px 12px; 
-  background: rgba(3, 7, 18, 0.6);
-  border: 1px solid var(--border); 
-  border-radius: 8px; 
-  color: var(--text-primary); 
-  font-size: 14px; 
-  outline: none; 
-  transition: all 0.2s;
-  font-family: inherit;
+  padding: 10px 12px; background: rgba(3, 7, 18, 0.6); border: 1px solid var(--border); border-radius: 8px; 
+  color: var(--text-primary); font-size: 14px; outline: none; transition: all 0.2s; font-family: inherit;
 }
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus { 
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-glow);
-}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 .form-group textarea { resize: vertical; min-height: 70px; }
-.form-section-title { 
-  font-size: 13px; 
-  font-weight: 600; 
-  color: var(--text-primary); 
-  margin: 24px 0 12px; 
-  padding-bottom: 10px; 
-  border-bottom: 1px solid var(--border);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
+.form-section-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin: 24px 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: 0.05em; }
 .form-section-title:first-child { margin-top: 0; }
-.form-section-title .num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  background: var(--gradient-primary);
-  color: #fff;
-  border-radius: 6px;
-  font-size: 11px;
-  margin-right: 8px;
-  font-weight: 700;
-}
+.form-section-title .num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; background: var(--gradient-primary); color: #fff; border-radius: 6px; font-size: 11px; margin-right: 8px; font-weight: 700; }
 
 /* BUTTONS */
-.btn { 
-  padding: 10px 18px; 
-  border: none; 
-  border-radius: 8px; 
-  font-size: 13px; 
-  font-weight: 600; 
-  cursor: pointer; 
-  transition: all 0.2s; 
-  display: inline-flex; 
-  align-items: center; 
-  gap: 6px;
-  font-family: inherit;
-  letter-spacing: 0.01em;
-}
-.btn-primary { 
-  background: var(--gradient-primary); 
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-}
-.btn-primary:hover { 
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
-}
-.btn-secondary { 
-  background: transparent; 
-  border: 1px solid var(--border); 
-  color: var(--text-secondary);
-}
-.btn-secondary:hover { 
-  border-color: var(--accent); 
-  color: var(--accent);
-  background: rgba(59, 130, 246, 0.05);
-}
-.btn-danger { 
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  color: var(--danger);
-}
-.btn-danger:hover { 
-  background: rgba(239, 68, 68, 0.2);
-}
-.btn-warning { 
-  background: rgba(245, 158, 11, 0.1);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  color: var(--warning);
-}
-.btn-warning:hover { 
-  background: rgba(245, 158, 11, 0.2);
-}
+.btn { padding: 10px 18px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; letter-spacing: 0.01em; }
+.btn-primary { background: var(--gradient-primary); color: #fff; box-shadow: 0 4px 12px rgba(45, 138, 78, 0.3); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(45, 138, 78, 0.4); }
+.btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); background: rgba(45, 138, 78, 0.05); }
+.btn-danger { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--danger); }
+.btn-danger:hover { background: rgba(239, 68, 68, 0.2); }
+.btn-warning { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); color: var(--warning); }
+.btn-warning:hover { background: rgba(245, 158, 11, 0.2); }
 .btn-sm { padding: 6px 10px; font-size: 11px; }
 .btn-group { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
 
 /* TABLE */
 .table-wrapper { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th { 
-  text-align: left; 
-  padding: 12px 10px; 
-  color: var(--text-muted); 
-  font-size: 10px; 
-  text-transform: uppercase; 
-  letter-spacing: 0.08em; 
-  border-bottom: 1px solid var(--border);
-  font-weight: 600;
-  white-space: nowrap;
-}
-td { 
-  padding: 14px 10px; 
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-tr:hover td { 
-  background: rgba(59, 130, 246, 0.03);
-}
-.status-badge { 
-  padding: 4px 10px; 
-  border-radius: 20px; 
-  font-size: 11px; 
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
+th { text-align: left; padding: 12px 10px; color: var(--text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--border); font-weight: 600; white-space: nowrap; }
+td { padding: 14px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+tr:hover td { background: rgba(45, 138, 78, 0.03); }
+.status-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
 .status-paid { background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.2); }
 .status-partial { background: rgba(245, 158, 11, 0.1); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.2); }
 .status-unpaid { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2); }
 .no-data { text-align: center; padding: 48px 20px; color: var(--text-muted); font-size: 14px; }
 
 /* FILTER BAR */
-.filter-bar { 
-  display: flex; 
-  gap: 12px; 
-  margin-bottom: 20px; 
-  flex-wrap: wrap; 
-  align-items: end;
-  padding: 16px;
-  background: var(--bg-glass);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
+.filter-bar { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: end; padding: 16px; background: var(--bg-glass); border: 1px solid var(--border); border-radius: 12px; }
 .filter-bar .form-group { min-width: 160px; margin: 0; }
 .filter-bar .form-group label { margin-bottom: 4px; }
 
 /* CHART CONTAINERS */
-.charts-grid { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); 
-  gap: 20px; 
-  margin-bottom: 20px; 
-}
-.chart-card { 
-  background: var(--bg-card);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
-  border-radius: 16px; 
-  padding: 24px;
-  transition: all 0.2s;
-}
-.chart-card:hover {
-  border-color: var(--border-light);
-}
-.chart-card h3 { 
-  font-size: 15px; 
-  margin-bottom: 20px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
+.charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; margin-bottom: 20px; }
+.chart-card { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 16px; padding: 24px; transition: all 0.2s; }
+.chart-card:hover { border-color: var(--border-light); }
+.chart-card h3 { font-size: 15px; margin-bottom: 20px; font-weight: 600; letter-spacing: -0.01em; }
 .chart-container { position: relative; height: 300px; }
 
 /* REPORT */
-.report-header { 
-  display: flex; 
-  justify-content: space-between; 
-  align-items: center; 
-  flex-wrap: wrap; 
-  gap: 12px; 
-  margin-bottom: 20px;
-}
+.report-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
 .report-period { display: flex; gap: 6px; flex-wrap: wrap; background: var(--bg-glass); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
-.period-btn { 
-  padding: 8px 14px; 
-  border: none;
-  background: transparent; 
-  color: var(--text-secondary); 
-  border-radius: 6px; 
-  cursor: pointer; 
-  font-size: 12px;
-  font-weight: 500;
-  transition: all 0.2s;
-  font-family: inherit;
-}
-.period-btn.active { 
-  background: var(--gradient-primary); 
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
-}
+.period-btn { padding: 8px 14px; border: none; background: transparent; color: var(--text-secondary); border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 500; transition: all 0.2s; font-family: inherit; }
+.period-btn.active { background: var(--gradient-primary); color: #fff; box-shadow: 0 2px 8px rgba(45, 138, 78, 0.3); }
 .period-btn:hover:not(.active) { color: var(--text-primary); }
 .custom-date-range { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
-.custom-date-range input { 
-  padding: 8px 12px; 
-  background: rgba(3, 7, 18, 0.6);
-  border: 1px solid var(--border); 
-  border-radius: 8px; 
-  color: var(--text-primary); 
-  font-size: 13px;
-  font-family: inherit;
-}
+.custom-date-range input { padding: 8px 12px; background: rgba(3, 7, 18, 0.6); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); font-size: 13px; font-family: inherit; }
 
 /* PAGE */
 .page { display: none; animation: fadeIn 0.3s; }
 .page.active { display: block; }
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
 /* TOAST */
-.toast { 
-  position: fixed; 
-  bottom: 24px; 
-  right: 24px; 
-  padding: 14px 20px; 
-  border-radius: 10px; 
-  font-size: 13px; 
-  font-weight: 500; 
-  z-index: 2000; 
-  transform: translateY(100px); 
-  opacity: 0; 
-  transition: all 0.3s;
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
-  font-family: inherit;
-}
+.toast { position: fixed; bottom: 24px; right: 24px; padding: 14px 20px; border-radius: 10px; font-size: 13px; font-weight: 500; z-index: 2000; transform: translateY(100px); opacity: 0; transition: all 0.3s; backdrop-filter: blur(10px); border: 1px solid var(--border); font-family: inherit; }
 .toast.show { transform: translateY(0); opacity: 1; }
 .toast.success { background: rgba(16, 185, 129, 0.9); color: #fff; border-color: rgba(16, 185, 129, 0.3); }
 .toast.error { background: rgba(239, 68, 68, 0.9); color: #fff; border-color: rgba(239, 68, 68, 0.3); }
 .toast.info { background: rgba(59, 130, 246, 0.9); color: #fff; border-color: rgba(59, 130, 246, 0.3); }
 
 /* MOBILE MENU */
-.mobile-menu-btn {
-  display: none;
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 200;
-  width: 40px;
-  height: 40px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text-primary);
-  font-size: 18px;
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-}
+.mobile-menu-btn { display: none; position: fixed; top: 16px; left: 16px; z-index: 200; width: 40px; height: 40px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); font-size: 18px; cursor: pointer; align-items: center; justify-content: center; }
 
 /* RESPONSIVE */
 @media (max-width: 1024px) {
-  .sidebar {
-    transform: translateX(-100%);
-  }
-  .sidebar.open {
-    transform: translateX(0);
-  }
-  .main-content {
-    margin-left: 0;
-    max-width: 100%;
-    padding: 24px 16px;
-    padding-top: 70px;
-  }
-  .mobile-menu-btn {
-    display: flex;
-  }
-  .charts-grid {
-    grid-template-columns: 1fr;
-  }
-  .kpi-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; max-width: 100%; padding: 24px 16px; padding-top: 70px; }
+  .mobile-menu-btn { display: flex; }
+  .charts-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
-  .kpi-grid {
-    grid-template-columns: 1fr;
-  }
-  .tc-stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .page-title {
-    font-size: 22px;
-  }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .tc-stats { grid-template-columns: repeat(2, 1fr); }
+  .page-title { font-size: 22px; }
 }
 </style>
 </head>
@@ -994,10 +408,10 @@ tr:hover td {
 <div id="authScreen" class="auth-screen">
   <div class="auth-container">
     <div class="auth-logo">
-      <div class="auth-logo-icon">✈️</div>
-      <h1>AeroClear Pro</h1>
+      <img src="logo.png" alt="AKINEX Technologies" class="auth-logo-img">
+      <h1>AKINEX Technologies</h1>
     </div>
-    <p class="subtitle">Aviation • Clearing • Freight • Logistics</p>
+    <p class="subtitle">Engineering Smarter Business Operations</p>
     
     <div id="loginForm">
       <label>Email Address</label>
@@ -1006,7 +420,7 @@ tr:hover td {
       <input type="password" id="loginPassword" placeholder="Enter your password">
       <div id="loginError" class="auth-error"></div>
       <button class="auth-btn" onclick="handleLogin()">Sign In to Dashboard</button>
-      <p class="auth-toggle">New to AeroClear? <a onclick="toggleAuth()">Create account</a></p>
+      <p class="auth-toggle">New to AKINEX? <a onclick="toggleAuth()">Create account</a></p>
     </div>
 
     <div id="signupForm" style="display:none">
@@ -1036,47 +450,43 @@ tr:hover td {
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-logo">
-        <div class="sidebar-logo-icon">✈️</div>
+        <div class="sidebar-logo-icon">
+          <img src="logo.png" alt="AKINEX">
+        </div>
         <div class="sidebar-logo-text">
-          AeroClear Pro
-          <span>Logistics Platform</span>
+          AKINEX
+          <span>Technologies</span>
         </div>
       </div>
 
       <div class="nav-section">
         <div class="nav-section-title">Main</div>
         <div class="nav-item active" onclick="switchTab('dashboard', this)">
-          <span class="nav-item-icon">📊</span>
-          Dashboard
+          <span class="nav-item-icon">📊</span> Dashboard
         </div>
         <div class="nav-item" onclick="switchTab('jobs', this)">
-          <span class="nav-item-icon">📋</span>
-          Jobs & Shipments
+          <span class="nav-item-icon">📋</span> Jobs & Shipments
           <span class="nav-item-badge" id="jobCount">0</span>
         </div>
         <div class="nav-item" onclick="switchTab('customers', this)">
-          <span class="nav-item-icon">👥</span>
-          Customers
+          <span class="nav-item-icon">👥</span> Customers
         </div>
       </div>
 
       <div class="nav-section">
         <div class="nav-section-title">Analytics</div>
         <div class="nav-item" onclick="switchTab('reports', this)">
-          <span class="nav-item-icon">📈</span>
-          Reports
+          <span class="nav-item-icon">📈</span> Reports
         </div>
         <div class="nav-item" onclick="switchTab('insights', this)">
-          <span class="nav-item-icon">🧠</span>
-          AI Insights
+          <span class="nav-item-icon">🧠</span> AI Insights
         </div>
       </div>
 
       <div class="nav-section">
         <div class="nav-section-title">System</div>
         <div class="nav-item" onclick="switchTab('data', this)">
-          <span class="nav-item-icon">⚙️</span>
-          Data & Settings
+          <span class="nav-item-icon">⚙️</span> Data & Settings
         </div>
       </div>
 
@@ -1134,7 +544,6 @@ tr:hover td {
         </div>
 
         <div class="kpi-grid" id="kpiGrid"></div>
-
         <div id="topCustomerSpotlight"></div>
 
         <div class="insights-panel" id="insightsPanel">
@@ -1149,59 +558,27 @@ tr:hover td {
         </div>
 
         <div class="charts-grid">
-          <div class="chart-card">
-            <h3>💰 Revenue vs Cost vs Profit</h3>
-            <div class="chart-container"><canvas id="revenueChart"></canvas></div>
-          </div>
-          <div class="chart-card">
-            <h3>📈 Profit Trend (12 Months)</h3>
-            <div class="chart-container"><canvas id="profitTrendChart"></canvas></div>
-          </div>
+          <div class="chart-card"><h3>💰 Revenue vs Cost vs Profit</h3><div class="chart-container"><canvas id="revenueChart"></canvas></div></div>
+          <div class="chart-card"><h3>📈 Profit Trend (12 Months)</h3><div class="chart-container"><canvas id="profitTrendChart"></canvas></div></div>
         </div>
-
         <div class="charts-grid">
-          <div class="chart-card">
-            <h3>🌍 Operations by Direction</h3>
-            <div class="chart-container"><canvas id="directionChart"></canvas></div>
-          </div>
-          <div class="chart-card">
-            <h3>💳 Payment Status</h3>
-            <div class="chart-container"><canvas id="paymentChart"></canvas></div>
-          </div>
+          <div class="chart-card"><h3>🌍 Operations by Direction</h3><div class="chart-container"><canvas id="directionChart"></canvas></div></div>
+          <div class="chart-card"><h3>💳 Payment Status</h3><div class="chart-container"><canvas id="paymentChart"></canvas></div></div>
         </div>
-
         <div class="charts-grid">
-          <div class="chart-card">
-            <h3>🏆 Top 5 Customers</h3>
-            <div class="chart-container"><canvas id="topCustomersChart"></canvas></div>
-          </div>
-          <div class="chart-card">
-            <h3>📊 Expense Breakdown</h3>
-            <div class="chart-container"><canvas id="expenseChart"></canvas></div>
-          </div>
+          <div class="chart-card"><h3>🏆 Top 5 Customers</h3><div class="chart-container"><canvas id="topCustomersChart"></canvas></div></div>
+          <div class="chart-card"><h3>📊 Expense Breakdown</h3><div class="chart-container"><canvas id="expenseChart"></canvas></div></div>
         </div>
-
         <div class="charts-grid">
-          <div class="chart-card">
-            <h3>📉 Monthly Performance</h3>
-            <div class="chart-container"><canvas id="trendChart"></canvas></div>
-          </div>
-          <div class="chart-card">
-            <h3>⚖️ Direction Profitability</h3>
-            <div class="chart-container"><canvas id="directionProfitChart"></canvas></div>
-          </div>
+          <div class="chart-card"><h3>📉 Monthly Performance</h3><div class="chart-container"><canvas id="trendChart"></canvas></div></div>
+          <div class="chart-card"><h3>⚖️ Direction Profitability</h3><div class="chart-container"><canvas id="directionProfitChart"></canvas></div></div>
         </div>
 
         <div class="card">
           <h2 class="card-title"><span class="icon">🏆</span> Top Customers</h2>
           <div class="table-wrapper">
             <table>
-              <thead>
-                <tr>
-                  <th>Rank</th><th>Customer</th><th>Jobs</th><th>Billed</th>
-                  <th>Paid</th><th>Owed</th><th>Status</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Rank</th><th>Customer</th><th>Jobs</th><th>Billed</th><th>Paid</th><th>Owed</th><th>Status</th></tr></thead>
               <tbody id="topCustomersTableBody"></tbody>
             </table>
           </div>
@@ -1211,12 +588,7 @@ tr:hover td {
           <h2 class="card-title"><span class="icon">⚠️</span> Outstanding Payments</h2>
           <div class="table-wrapper">
             <table>
-              <thead>
-                <tr>
-                  <th>Date</th><th>Customer</th><th>Goods</th>
-                  <th>Charged</th><th>Paid</th><th>Owed</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Date</th><th>Customer</th><th>Goods</th><th>Charged</th><th>Paid</th><th>Owed</th></tr></thead>
               <tbody id="outstandingTableBody"></tbody>
             </table>
           </div>
@@ -1226,128 +598,48 @@ tr:hover td {
       <!-- JOBS PAGE -->
       <div id="page-jobs" class="page">
         <div class="top-bar">
-          <div class="page-title">
-            Jobs & Shipments
-            <span>Manage all your clearing, import, and export operations</span>
-          </div>
+          <div class="page-title">Jobs & Shipments<span>Manage all your clearing, import, and export operations</span></div>
         </div>
-
         <div class="card">
           <h2 class="card-title" id="jobFormTitle">➕ Add New Job / Shipment</h2>
           <input type="hidden" id="editJobId" value="">
           
           <div class="form-section-title"><span class="num">1</span> Customer & Service Details</div>
           <div class="form-grid">
-            <div class="form-group">
-              <label>Date</label>
-              <input type="date" id="jobDate">
-            </div>
-            <div class="form-group">
-              <label>Customer</label>
-              <input type="text" id="jobCustomer" placeholder="Customer name" list="customerList">
-              <datalist id="customerList"></datalist>
-            </div>
-            <div class="form-group">
-              <label>Direction</label>
-              <select id="jobDirection">
-                <option value="Export">✈️ Export</option>
-                <option value="Import">📥 Import</option>
-                <option value="Clearing">🛃 Clearing</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Goods Description</label>
-              <input type="text" id="jobGoods" placeholder="e.g. 10kg groundnut">
-            </div>
-            <div class="form-group">
-              <label>Origin / Destination</label>
-              <input type="text" id="jobOrigin" placeholder="e.g. London → Lagos">
-            </div>
+            <div class="form-group"><label>Date</label><input type="date" id="jobDate"></div>
+            <div class="form-group"><label>Customer</label><input type="text" id="jobCustomer" placeholder="Customer name" list="customerList"><datalist id="customerList"></datalist></div>
+            <div class="form-group"><label>Direction</label><select id="jobDirection"><option value="Export">✈️ Export</option><option value="Import">📥 Import</option><option value="Clearing">🛃 Clearing</option></select></div>
+            <div class="form-group"><label>Goods Description</label><input type="text" id="jobGoods" placeholder="e.g. 10kg groundnut"></div>
+            <div class="form-group"><label>Origin / Destination</label><input type="text" id="jobOrigin" placeholder="e.g. London → Lagos"></div>
           </div>
 
           <div class="form-section-title"><span class="num">2</span> Billing Information</div>
           <div class="form-grid">
-            <div class="form-group">
-              <label>Currency</label>
-              <select id="jobCurrency" onchange="calcJobBalance()">
-                <option value="NGN">₦ NGN</option>
-                <option value="USD">$ USD</option>
-                <option value="GBP">£ GBP</option>
-                <option value="EUR">€ EUR</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Amount Charged</label>
-              <input type="number" id="jobCharged" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()">
-            </div>
-            <div class="form-group">
-              <label>Amount in ₦ (auto-converted)</label>
-              <input type="text" id="jobChargedNGN" readonly placeholder="0.00" style="background: rgba(59, 130, 246, 0.05);">
-            </div>
+            <div class="form-group"><label>Currency</label><select id="jobCurrency" onchange="calcJobBalance()"><option value="NGN">₦ NGN</option><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option></select></div>
+            <div class="form-group"><label>Amount Charged</label><input type="number" id="jobCharged" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()"></div>
+            <div class="form-group"><label>Amount in ₦ (auto-converted)</label><input type="text" id="jobChargedNGN" readonly placeholder="0.00" style="background: rgba(45, 138, 78, 0.05);"></div>
           </div>
 
           <div class="form-section-title"><span class="num">3</span> Payment Status</div>
           <div class="form-grid">
-            <div class="form-group">
-              <label>Status</label>
-              <select id="jobStatus" onchange="handleStatusChange()">
-                <option value="Paid in Full">✅ Paid in Full</option>
-                <option value="Partially Paid">⏳ Partially Paid</option>
-                <option value="Unpaid">❌ Unpaid</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Amount Paid (₦)</label>
-              <input type="number" id="jobPaid" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()">
-            </div>
-            <div class="form-group">
-              <label>Balance Owed (auto)</label>
-              <input type="text" id="jobOwed" readonly placeholder="0.00" style="background: rgba(239, 68, 68, 0.05);">
-            </div>
-            <div class="form-group">
-              <label>Payment Method</label>
-              <select id="jobPaymentMethod">
-                <option value="Cash">💵 Cash</option>
-                <option value="Bank Transfer">🏦 Bank Transfer</option>
-                <option value="Cheque">📝 Cheque</option>
-                <option value="Mobile Money">📱 Mobile Money</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
+            <div class="form-group"><label>Status</label><select id="jobStatus" onchange="handleStatusChange()"><option value="Paid in Full">✅ Paid in Full</option><option value="Partially Paid">⏳ Partially Paid</option><option value="Unpaid">❌ Unpaid</option></select></div>
+            <div class="form-group"><label>Amount Paid (₦)</label><input type="number" id="jobPaid" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()"></div>
+            <div class="form-group"><label>Balance Owed (auto)</label><input type="text" id="jobOwed" readonly placeholder="0.00" style="background: rgba(239, 68, 68, 0.05);"></div>
+            <div class="form-group"><label>Payment Method</label><select id="jobPaymentMethod"><option value="Cash">💵 Cash</option><option value="Bank Transfer">🏦 Bank Transfer</option><option value="Cheque">📝 Cheque</option><option value="Mobile Money">📱 Mobile Money</option><option value="Other">Other</option></select></div>
           </div>
 
           <div class="form-section-title"><span class="num">4</span> Operational Expenses (₦)</div>
           <div class="form-grid">
-            <div class="form-group">
-              <label>🚛 Transport</label>
-              <input type="number" id="expTransport" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()">
-            </div>
-            <div class="form-group">
-              <label>🛃 Customs / Duty</label>
-              <input type="number" id="expCustoms" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()">
-            </div>
-            <div class="form-group">
-              <label>🤝 Agent Fee</label>
-              <input type="number" id="expAgent" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()">
-            </div>
-            <div class="form-group">
-              <label>📄 Documentation</label>
-              <input type="number" id="expDoc" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()">
-            </div>
-            <div class="form-group">
-              <label>📦 Miscellaneous</label>
-              <input type="number" id="expMisc" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()">
-            </div>
-            <div class="form-group">
-              <label>➕ Other</label>
-              <input type="number" id="expOther" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()">
-            </div>
+            <div class="form-group"><label>🚛 Transport</label><input type="number" id="expTransport" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()"></div>
+            <div class="form-group"><label>🛃 Customs / Duty</label><input type="number" id="expCustoms" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()"></div>
+            <div class="form-group"><label>🤝 Agent Fee</label><input type="number" id="expAgent" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()"></div>
+            <div class="form-group"><label>📄 Documentation</label><input type="number" id="expDoc" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()"></div>
+            <div class="form-group"><label>📦 Miscellaneous</label><input type="number" id="expMisc" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()"></div>
+            <div class="form-group"><label>➕ Other</label><input type="number" id="expOther" placeholder="0.00" min="0" step="0.01" oninput="calcJobBalance()"></div>
           </div>
 
           <div class="form-section-title"><span class="num">5</span> Notes</div>
-          <div class="form-group">
-            <textarea id="jobNotes" placeholder="Optional notes about this shipment..."></textarea>
-          </div>
+          <div class="form-group"><textarea id="jobNotes" placeholder="Optional notes about this shipment..."></textarea></div>
 
           <div class="btn-group">
             <button class="btn btn-primary" onclick="saveJob()">💾 Save Job</button>
@@ -1359,38 +651,13 @@ tr:hover td {
         <div class="card">
           <h2 class="card-title"><span class="icon">📋</span> All Jobs</h2>
           <div class="filter-bar">
-            <div class="form-group">
-              <label>Status</label>
-              <select id="jobFilterStatus" onchange="renderJobs()">
-                <option value="All">All Statuses</option>
-                <option value="Paid in Full">Paid in Full</option>
-                <option value="Partially Paid">Partially Paid</option>
-                <option value="Unpaid">Unpaid</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Direction</label>
-              <select id="jobFilterDirection" onchange="renderJobs()">
-                <option value="All">All Directions</option>
-                <option value="Export">Export</option>
-                <option value="Import">Import</option>
-                <option value="Clearing">Clearing</option>
-              </select>
-            </div>
-            <div class="form-group" style="flex:1;min-width:200px">
-              <label>Search</label>
-              <input type="text" id="jobSearch" placeholder="Search customer or goods..." oninput="renderJobs()">
-            </div>
+            <div class="form-group"><label>Status</label><select id="jobFilterStatus" onchange="renderJobs()"><option value="All">All Statuses</option><option value="Paid in Full">Paid in Full</option><option value="Partially Paid">Partially Paid</option><option value="Unpaid">Unpaid</option></select></div>
+            <div class="form-group"><label>Direction</label><select id="jobFilterDirection" onchange="renderJobs()"><option value="All">All Directions</option><option value="Export">Export</option><option value="Import">Import</option><option value="Clearing">Clearing</option></select></div>
+            <div class="form-group" style="flex:1;min-width:200px"><label>Search</label><input type="text" id="jobSearch" placeholder="Search customer or goods..." oninput="renderJobs()"></div>
           </div>
           <div class="table-wrapper">
             <table>
-              <thead>
-                <tr>
-                  <th>Date</th><th>Customer</th><th>Dir</th><th>Goods</th>
-                  <th>Charged</th><th>Paid</th><th>Owed</th><th>Expenses</th>
-                  <th>Profit</th><th>Status</th><th>Actions</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Date</th><th>Customer</th><th>Dir</th><th>Goods</th><th>Charged</th><th>Paid</th><th>Owed</th><th>Expenses</th><th>Profit</th><th>Status</th><th>Actions</th></tr></thead>
               <tbody id="jobsTableBody"></tbody>
             </table>
           </div>
@@ -1399,38 +666,21 @@ tr:hover td {
 
       <!-- CUSTOMERS PAGE -->
       <div id="page-customers" class="page">
-        <div class="top-bar">
-          <div class="page-title">
-            Customers
-            <span>Complete customer relationship overview</span>
-          </div>
-        </div>
-
+        <div class="top-bar"><div class="page-title">Customers<span>Complete customer relationship overview</span></div></div>
         <div class="card">
           <h2 class="card-title"><span class="icon">👥</span> Customer Summary (All Time)</h2>
           <div class="table-wrapper">
             <table>
-              <thead>
-                <tr>
-                  <th>Customer</th><th>Jobs</th><th>Total Billed</th>
-                  <th>Total Paid</th><th>Outstanding</th><th>Last Job</th><th>Status</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Customer</th><th>Jobs</th><th>Total Billed</th><th>Total Paid</th><th>Outstanding</th><th>Last Job</th><th>Status</th></tr></thead>
               <tbody id="customersTableBody"></tbody>
             </table>
           </div>
         </div>
-
         <div class="card">
           <h2 class="card-title"><span class="icon">⚠️</span> Outstanding Payments</h2>
           <div class="table-wrapper">
             <table>
-              <thead>
-                <tr>
-                  <th>Date</th><th>Customer</th><th>Goods</th>
-                  <th>Charged</th><th>Paid</th><th>Owed</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Date</th><th>Customer</th><th>Goods</th><th>Charged</th><th>Paid</th><th>Owed</th></tr></thead>
               <tbody id="outstandingTableBody2"></tbody>
             </table>
           </div>
@@ -1439,18 +689,10 @@ tr:hover td {
 
       <!-- REPORTS PAGE -->
       <div id="page-reports" class="page">
-        <div class="top-bar">
-          <div class="page-title">
-            Performance Reports
-            <span>Detailed analytics with custom date ranges</span>
-          </div>
-        </div>
-
+        <div class="top-bar"><div class="page-title">Performance Reports<span>Detailed analytics with custom date ranges</span></div></div>
         <div class="card">
           <div class="report-header">
-            <div>
-              <h2 class="card-title" style="margin:0">📊 Generate Report</h2>
-            </div>
+            <div><h2 class="card-title" style="margin:0">📊 Generate Report</h2></div>
             <div class="report-period">
               <button class="period-btn" onclick="setReportPeriod('week', this)">Weekly</button>
               <button class="period-btn active" onclick="setReportPeriod('month', this)">Monthly</button>
@@ -1460,36 +702,21 @@ tr:hover td {
             </div>
           </div>
           <div class="custom-date-range" id="customReportRange" style="display:none;margin-top:16px">
-            <div class="form-group">
-              <label>From</label>
-              <input type="date" id="reportDateFrom">
-            </div>
-            <div class="form-group">
-              <label>To</label>
-              <input type="date" id="reportDateTo">
-            </div>
+            <div class="form-group"><label>From</label><input type="date" id="reportDateFrom"></div>
+            <div class="form-group"><label>To</label><input type="date" id="reportDateTo"></div>
             <button class="btn btn-primary" onclick="generateReport()" style="margin-top:18px">Generate Report</button>
           </div>
         </div>
-
         <div id="reportContent"></div>
       </div>
 
-      <!-- INSIGHTS PAGE (dedicated) -->
+      <!-- INSIGHTS PAGE -->
       <div id="page-insights" class="page">
-        <div class="top-bar">
-          <div class="page-title">
-            AI Business Insights
-            <span>Industry-specific recommendations powered by your data</span>
-          </div>
-        </div>
+        <div class="top-bar"><div class="page-title">AI Business Insights<span>Industry-specific recommendations powered by your data</span></div></div>
         <div class="insights-panel">
           <div class="insights-header">
-            <div>
-              <h2>🧠 Strategic Business Intelligence</h2>
-              <div class="insights-subtitle">Aviation, shipping & clearing industry benchmarks applied to your operations</div>
-            </div>
-            <div class="insights-tag">Powered by AeroClear AI</div>
+            <div><h2>🧠 Strategic Business Intelligence</h2><div class="insights-subtitle">Aviation, shipping & clearing industry benchmarks applied to your operations</div></div>
+            <div class="insights-tag">Powered by AKINEX AI</div>
           </div>
           <div id="insightsContentFull"></div>
         </div>
@@ -1497,18 +724,10 @@ tr:hover td {
 
       <!-- DATA PAGE -->
       <div id="page-data" class="page">
-        <div class="top-bar">
-          <div class="page-title">
-            Data & Settings
-            <span>Manage your data, backups, and system configuration</span>
-          </div>
-        </div>
-
+        <div class="top-bar"><div class="page-title">Data & Settings<span>Manage your data, backups, and system configuration</span></div></div>
         <div class="card">
           <h2 class="card-title"><span class="icon">☁️</span> Cloud Data Management</h2>
-          <p style="color:var(--text-secondary);margin-bottom:20px;font-size:14px;line-height:1.6">
-            Your data is encrypted and stored securely in Firebase Cloud. It automatically syncs across all your devices — phone, tablet, and laptop.
-          </p>
+          <p style="color:var(--text-secondary);margin-bottom:20px;font-size:14px;line-height:1.6">Your data is encrypted and stored securely in Firebase Cloud. It automatically syncs across all your devices.</p>
           <div class="btn-group">
             <button class="btn btn-primary" onclick="exportData()">📥 Export Backup (JSON)</button>
             <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📤 Import Data</button>
@@ -1516,103 +735,64 @@ tr:hover td {
             <button class="btn btn-danger" onclick="confirmClearData()">🗑️ Clear All Data</button>
           </div>
         </div>
-
         <div class="card">
           <h2 class="card-title"><span class="icon">💱</span> Exchange Rates</h2>
           <p style="color:var(--text-secondary);margin-bottom:16px;font-size:13px">Set current rates for automatic currency conversion</p>
           <div class="form-grid">
-            <div class="form-group">
-              <label>1 USD = ₦</label>
-              <input type="number" id="rateUSD" placeholder="1500" step="0.01">
-            </div>
-            <div class="form-group">
-              <label>1 GBP = ₦</label>
-              <input type="number" id="rateGBP" placeholder="1900" step="0.01">
-            </div>
-            <div class="form-group">
-              <label>1 EUR = ₦</label>
-              <input type="number" id="rateEUR" placeholder="1600" step="0.01">
-            </div>
+            <div class="form-group"><label>1 USD = ₦</label><input type="number" id="rateUSD" placeholder="1500" step="0.01"></div>
+            <div class="form-group"><label>1 GBP = ₦</label><input type="number" id="rateGBP" placeholder="1900" step="0.01"></div>
+            <div class="form-group"><label>1 EUR = ₦</label><input type="number" id="rateEUR" placeholder="1600" step="0.01"></div>
           </div>
-          <div class="btn-group">
-            <button class="btn btn-primary" onclick="saveRates()">💾 Save Rates</button>
-          </div>
+          <div class="btn-group"><button class="btn btn-primary" onclick="saveRates()">💾 Save Rates</button></div>
         </div>
       </div>
     </main>
   </div>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <script>
 // ==================== FIREBASE CONFIG ====================
 // REPLACE WITH YOUR OWN FIREBASE CONFIG FROM FIREBASE CONSOLE
 const firebaseConfig = {
-  apiKey: "AIzaSyCTcWUeJwp-0P3Fr-01JbsHCAn7-Z5ZBh8",
-  authDomain: "logistic-avaiation-exp-tracker.firebaseapp.com",
-  projectId: "logistic-avaiation-exp-tracker",
-  storageBucket: "logistic-avaiation-exp-tracker.firebasestorage.app",
-  messagingSenderId: "239362778127",
-  appId: "1:239362778127:web:035ca8b9405af2f426ef7a"
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
 };
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-// ==================== STATE ====================
-let currentUser = null;
-let allJobs = [];
-let exchangeRates = { USD: 1500, GBP: 1900, EUR: 1600 };
-let charts = {};
-let reportPeriod = 'month';
+let currentUser = null, allJobs = [], exchangeRates = { USD: 1500, GBP: 1900, EUR: 1600 }, charts = {}, reportPeriod = 'month';
 
-// ==================== AUTH ====================
 function toggleAuth() {
-  const login = document.getElementById('loginForm');
-  const signup = document.getElementById('signupForm');
-  if (login.style.display === 'none') {
-    login.style.display = 'block';
-    signup.style.display = 'none';
-  } else {
-    login.style.display = 'none';
-    signup.style.display = 'block';
-  }
+  const login = document.getElementById('loginForm'), signup = document.getElementById('signupForm');
+  if (login.style.display === 'none') { login.style.display = 'block'; signup.style.display = 'none'; } 
+  else { login.style.display = 'none'; signup.style.display = 'block'; }
   clearAuthErrors();
 }
-
 function clearAuthErrors() {
   document.getElementById('loginError').style.display = 'none';
   document.getElementById('signupError').style.display = 'none';
   document.getElementById('signupSuccess').style.display = 'none';
 }
-
-function showAuthError(id, msg) {
-  const el = document.getElementById(id);
-  el.textContent = msg;
-  el.style.display = 'block';
-}
+function showAuthError(id, msg) { const el = document.getElementById(id); el.textContent = msg; el.style.display = 'block'; }
 
 async function handleLogin() {
   clearAuthErrors();
-  const email = document.getElementById('loginEmail').value.trim();
-  const password = document.getElementById('loginPassword').value;
+  const email = document.getElementById('loginEmail').value.trim(), password = document.getElementById('loginPassword').value;
   if (!email || !password) return showAuthError('loginError', 'Please fill in all fields');
-  try {
-    await auth.signInWithEmailAndPassword(email, password);
-  } catch(e) {
-    showAuthError('loginError', e.message.replace('Firebase: ',''));
-  }
+  try { await auth.signInWithEmailAndPassword(email, password); } catch(e) { showAuthError('loginError', e.message.replace('Firebase: ','')); }
 }
-
 async function handleSignup() {
   clearAuthErrors();
-  const name = document.getElementById('signupName').value.trim();
-  const company = document.getElementById('signupCompany').value.trim();
-  const email = document.getElementById('signupEmail').value.trim();
-  const password = document.getElementById('signupPassword').value;
+  const name = document.getElementById('signupName').value.trim(), company = document.getElementById('signupCompany').value.trim();
+  const email = document.getElementById('signupEmail').value.trim(), password = document.getElementById('signupPassword').value;
   const confirm = document.getElementById('signupConfirm').value;
   if (!name || !email || !password) return showAuthError('signupError', 'Please fill in all required fields');
   if (password.length < 6) return showAuthError('signupError', 'Password must be at least 6 characters');
@@ -1620,20 +800,12 @@ async function handleSignup() {
   try {
     const cred = await auth.createUserWithEmailAndPassword(email, password);
     await cred.user.updateProfile({ displayName: name });
-    await db.collection('users').doc(cred.user.uid).set({
-      name, company, email, createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
+    await db.collection('users').doc(cred.user.uid).set({ name, company, email, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
     document.getElementById('signupSuccess').textContent = '✓ Account created! Signing you in...';
     document.getElementById('signupSuccess').style.display = 'block';
-    document.getElementById('signupError').style.display = 'none';
-  } catch(e) {
-    showAuthError('signupError', e.message.replace('Firebase: ',''));
-  }
+  } catch(e) { showAuthError('signupError', e.message.replace('Firebase: ','')); }
 }
-
-async function handleLogout() {
-  await auth.signOut();
-}
+async function handleLogout() { await auth.signOut(); }
 
 auth.onAuthStateChanged(user => {
   if (user) {
@@ -1651,13 +823,11 @@ auth.onAuthStateChanged(user => {
   }
 });
 
-// ==================== DATA LOADING ====================
 async function loadData() {
   setSyncStatus('loading');
   try {
     const jobsSnap = await db.collection('users').doc(currentUser.uid).collection('jobs').orderBy('date','desc').get();
     allJobs = jobsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-    
     const ratesDoc = await db.collection('users').doc(currentUser.uid).collection('settings').doc('rates').get();
     if (ratesDoc.exists) {
       exchangeRates = ratesDoc.data();
@@ -1665,33 +835,21 @@ async function loadData() {
       document.getElementById('rateGBP').value = exchangeRates.GBP || 1900;
       document.getElementById('rateEUR').value = exchangeRates.EUR || 1600;
     }
-
     setSyncStatus('synced');
     document.getElementById('jobCount').textContent = allJobs.length;
-    loadDashboard();
-    renderJobs();
-    renderCustomers();
-    updateCustomerDatalist();
-  } catch(e) {
-    console.error(e);
-    setSyncStatus('error');
-    showToast('Error loading data: ' + e.message, 'error');
-  }
+    loadDashboard(); renderJobs(); renderCustomers(); updateCustomerDatalist();
+  } catch(e) { console.error(e); setSyncStatus('error'); showToast('Error loading data: ' + e.message, 'error'); }
 }
 
 function setSyncStatus(status) {
   const el = document.getElementById('syncStatus');
-  if (status === 'loading') { el.innerHTML = '<span class="sync-dot" style="background:var(--warning)"></span><span style="color:var(--warning)">Syncing...</span>'; }
-  else if (status === 'synced') { el.innerHTML = '<span class="sync-dot"></span><span>Cloud Synced</span>'; }
-  else if (status === 'saving') { el.innerHTML = '<span class="sync-dot" style="background:var(--accent)"></span><span style="color:var(--accent)">Saving...</span>'; }
-  else { el.innerHTML = '<span class="sync-dot" style="background:var(--danger)"></span><span style="color:var(--danger)">Sync Error</span>'; }
+  if (status === 'loading') el.innerHTML = '<span class="sync-dot" style="background:var(--warning)"></span><span style="color:var(--warning)">Syncing...</span>';
+  else if (status === 'synced') el.innerHTML = '<span class="sync-dot"></span><span>Cloud Synced</span>';
+  else if (status === 'saving') el.innerHTML = '<span class="sync-dot" style="background:var(--accent)"></span><span style="color:var(--accent)">Saving...</span>';
+  else el.innerHTML = '<span class="sync-dot" style="background:var(--danger)"></span><span style="color:var(--danger)">Sync Error</span>';
 }
 
-// ==================== SIDEBAR / TABS ====================
-function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('open');
-}
-
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
 function switchTab(tab, btn) {
   document.querySelectorAll('.nav-item').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -1707,303 +865,148 @@ function switchTab(tab, btn) {
   if (tab === 'customers') renderCustomers();
   if (tab === 'reports') generateReport();
   if (tab === 'insights') renderFullInsights();
-  if (window.innerWidth < 1024) {
-    document.getElementById('sidebar').classList.remove('open');
-  }
+  if (window.innerWidth < 1024) document.getElementById('sidebar').classList.remove('open');
 }
 
-// ==================== JOB FORM ====================
-function setDefaultDate() {
-  const today = new Date().toISOString().split('T')[0];
-  if (!document.getElementById('jobDate').value) {
-    document.getElementById('jobDate').value = today;
-  }
-}
-
+function setDefaultDate() { const today = new Date().toISOString().split('T')[0]; if (!document.getElementById('jobDate').value) document.getElementById('jobDate').value = today; }
 function handleStatusChange() {
-  const status = document.getElementById('jobStatus').value;
-  const charged = parseFloat(document.getElementById('jobCharged').value) || 0;
-  const currency = document.getElementById('jobCurrency').value;
-  const rate = currency === 'NGN' ? 1 : (exchangeRates[currency] || 1);
+  const status = document.getElementById('jobStatus').value, charged = parseFloat(document.getElementById('jobCharged').value) || 0;
+  const currency = document.getElementById('jobCurrency').value, rate = currency === 'NGN' ? 1 : (exchangeRates[currency] || 1);
   const chargedNGN = charged * rate;
-  if (status === 'Paid in Full') {
-    document.getElementById('jobPaid').value = chargedNGN;
-  } else if (status === 'Unpaid') {
-    document.getElementById('jobPaid').value = 0;
-  }
+  if (status === 'Paid in Full') document.getElementById('jobPaid').value = chargedNGN;
+  else if (status === 'Unpaid') document.getElementById('jobPaid').value = 0;
   calcJobBalance();
 }
-
 function calcJobBalance() {
-  const charged = parseFloat(document.getElementById('jobCharged').value) || 0;
-  const paid = parseFloat(document.getElementById('jobPaid').value) || 0;
-  const currency = document.getElementById('jobCurrency').value;
-  const rate = currency === 'NGN' ? 1 : (exchangeRates[currency] || 1);
+  const charged = parseFloat(document.getElementById('jobCharged').value) || 0, paid = parseFloat(document.getElementById('jobPaid').value) || 0;
+  const currency = document.getElementById('jobCurrency').value, rate = currency === 'NGN' ? 1 : (exchangeRates[currency] || 1);
   const chargedNGN = charged * rate;
   document.getElementById('jobChargedNGN').value = '₦' + chargedNGN.toLocaleString('en-NG', {minimumFractionDigits:2, maximumFractionDigits:2});
   const owed = Math.max(0, chargedNGN - paid);
   document.getElementById('jobOwed').value = '₦' + owed.toLocaleString('en-NG', {minimumFractionDigits:2, maximumFractionDigits:2});
 }
-
 function getExpenses() {
   return {
-    transport: parseFloat(document.getElementById('expTransport').value) || 0,
-    customs: parseFloat(document.getElementById('expCustoms').value) || 0,
-    agent: parseFloat(document.getElementById('expAgent').value) || 0,
-    documentation: parseFloat(document.getElementById('expDoc').value) || 0,
-    miscellaneous: parseFloat(document.getElementById('expMisc').value) || 0,
-    other: parseFloat(document.getElementById('expOther').value) || 0
+    transport: parseFloat(document.getElementById('expTransport').value) || 0, customs: parseFloat(document.getElementById('expCustoms').value) || 0,
+    agent: parseFloat(document.getElementById('expAgent').value) || 0, documentation: parseFloat(document.getElementById('expDoc').value) || 0,
+    miscellaneous: parseFloat(document.getElementById('expMisc').value) || 0, other: parseFloat(document.getElementById('expOther').value) || 0
   };
 }
-
-function totalExpenses(exp) {
-  return exp.transport + exp.customs + exp.agent + exp.documentation + exp.miscellaneous + exp.other;
-}
+function totalExpenses(exp) { return exp.transport + exp.customs + exp.agent + exp.documentation + exp.miscellaneous + exp.other; }
 
 async function saveJob() {
-  const date = document.getElementById('jobDate').value;
-  const customer = document.getElementById('jobCustomer').value.trim();
-  const direction = document.getElementById('jobDirection').value;
-  const goods = document.getElementById('jobGoods').value.trim();
-  const origin = document.getElementById('jobOrigin').value.trim();
-  const currency = document.getElementById('jobCurrency').value;
-  const charged = parseFloat(document.getElementById('jobCharged').value) || 0;
-  const paid = parseFloat(document.getElementById('jobPaid').value) || 0;
-  const status = document.getElementById('jobStatus').value;
-  const paymentMethod = document.getElementById('jobPaymentMethod').value;
-  const notes = document.getElementById('jobNotes').value.trim();
-  const expenses = getExpenses();
-  const expTotal = totalExpenses(expenses);
-  const rate = currency === 'NGN' ? 1 : (exchangeRates[currency] || 1);
-  const chargedNGN = charged * rate;
-  const owed = Math.max(0, chargedNGN - paid);
-  const profit = paid - expTotal;
-
-  if (!date || !customer) {
-    showToast('Please fill in Date and Customer', 'error');
-    return;
-  }
-
-  const jobData = {
-    date, customer, direction, goods, origin, currency, charged, paid,
-    chargedNGN, owed, status, paymentMethod, notes, expenses,
-    expTotal, profit, updatedAt: new Date().toISOString()
-  };
-
+  const date = document.getElementById('jobDate').value, customer = document.getElementById('jobCustomer').value.trim();
+  const direction = document.getElementById('jobDirection').value, goods = document.getElementById('jobGoods').value.trim();
+  const origin = document.getElementById('jobOrigin').value.trim(), currency = document.getElementById('jobCurrency').value;
+  const charged = parseFloat(document.getElementById('jobCharged').value) || 0, paid = parseFloat(document.getElementById('jobPaid').value) || 0;
+  const status = document.getElementById('jobStatus').value, paymentMethod = document.getElementById('jobPaymentMethod').value;
+  const notes = document.getElementById('jobNotes').value.trim(), expenses = getExpenses(), expTotal = totalExpenses(expenses);
+  const rate = currency === 'NGN' ? 1 : (exchangeRates[currency] || 1), chargedNGN = charged * rate;
+  const owed = Math.max(0, chargedNGN - paid), profit = paid - expTotal;
+  if (!date || !customer) { showToast('Please fill in Date and Customer', 'error'); return; }
+  const jobData = { date, customer, direction, goods, origin, currency, charged, paid, chargedNGN, owed, status, paymentMethod, notes, expenses, expTotal, profit, updatedAt: new Date().toISOString() };
   setSyncStatus('saving');
   try {
     const editId = document.getElementById('editJobId').value;
-    if (editId) {
-      await db.collection('users').doc(currentUser.uid).collection('jobs').doc(editId).update(jobData);
-      showToast('✓ Job updated successfully', 'success');
-    } else {
-      jobData.createdAt = new Date().toISOString();
-      await db.collection('users').doc(currentUser.uid).collection('jobs').add(jobData);
-      showToast('✓ Job saved successfully', 'success');
-    }
-    clearJobForm();
-    await loadData();
-  } catch(e) {
-    showToast('Error saving: ' + e.message, 'error');
-    setSyncStatus('error');
-  }
+    if (editId) { await db.collection('users').doc(currentUser.uid).collection('jobs').doc(editId).update(jobData); showToast('✓ Job updated successfully', 'success'); } 
+    else { jobData.createdAt = new Date().toISOString(); await db.collection('users').doc(currentUser.uid).collection('jobs').add(jobData); showToast('✓ Job saved successfully', 'success'); }
+    clearJobForm(); await loadData();
+  } catch(e) { showToast('Error saving: ' + e.message, 'error'); setSyncStatus('error'); }
 }
 
 function clearJobForm() {
   document.getElementById('editJobId').value = '';
   document.getElementById('jobFormTitle').innerHTML = '➕ Add New Job / Shipment';
   document.getElementById('cancelEditBtn').style.display = 'none';
-  ['jobCustomer','jobGoods','jobOrigin','jobCharged','jobPaid','jobNotes',
-   'expTransport','expCustoms','expAgent','expDoc','expMisc','expOther'].forEach(id => {
-    document.getElementById(id).value = '';
-  });
-  document.getElementById('jobChargedNGN').value = '';
-  document.getElementById('jobOwed').value = '';
-  document.getElementById('jobStatus').value = 'Paid in Full';
-  document.getElementById('jobPaymentMethod').value = 'Cash';
-  document.getElementById('jobCurrency').value = 'NGN';
-  document.getElementById('jobDirection').value = 'Export';
+  ['jobCustomer','jobGoods','jobOrigin','jobCharged','jobPaid','jobNotes','expTransport','expCustoms','expAgent','expDoc','expMisc','expOther'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('jobChargedNGN').value = ''; document.getElementById('jobOwed').value = '';
+  document.getElementById('jobStatus').value = 'Paid in Full'; document.getElementById('jobPaymentMethod').value = 'Cash';
+  document.getElementById('jobCurrency').value = 'NGN'; document.getElementById('jobDirection').value = 'Export';
   setDefaultDate();
 }
-
-function cancelEdit() {
-  clearJobForm();
-  showToast('Edit cancelled', 'info');
-}
-
+function cancelEdit() { clearJobForm(); showToast('Edit cancelled', 'info'); }
 function editJob(id) {
-  const job = allJobs.find(j => j.id === id);
-  if (!job) return;
-  document.getElementById('editJobId').value = id;
-  document.getElementById('jobFormTitle').innerHTML = '✏️ Edit Job / Shipment';
+  const job = allJobs.find(j => j.id === id); if (!job) return;
+  document.getElementById('editJobId').value = id; document.getElementById('jobFormTitle').innerHTML = '✏️ Edit Job / Shipment';
   document.getElementById('cancelEditBtn').style.display = 'inline-flex';
-  document.getElementById('jobDate').value = job.date;
-  document.getElementById('jobCustomer').value = job.customer;
-  document.getElementById('jobDirection').value = job.direction;
-  document.getElementById('jobGoods').value = job.goods || '';
-  document.getElementById('jobOrigin').value = job.origin || '';
-  document.getElementById('jobCurrency').value = job.currency || 'NGN';
-  document.getElementById('jobCharged').value = job.charged || 0;
-  document.getElementById('jobPaid').value = job.paid || 0;
-  document.getElementById('jobStatus').value = job.status || 'Paid in Full';
-  document.getElementById('jobPaymentMethod').value = job.paymentMethod || 'Cash';
+  document.getElementById('jobDate').value = job.date; document.getElementById('jobCustomer').value = job.customer;
+  document.getElementById('jobDirection').value = job.direction; document.getElementById('jobGoods').value = job.goods || '';
+  document.getElementById('jobOrigin').value = job.origin || ''; document.getElementById('jobCurrency').value = job.currency || 'NGN';
+  document.getElementById('jobCharged').value = job.charged || 0; document.getElementById('jobPaid').value = job.paid || 0;
+  document.getElementById('jobStatus').value = job.status || 'Paid in Full'; document.getElementById('jobPaymentMethod').value = job.paymentMethod || 'Cash';
   document.getElementById('jobNotes').value = job.notes || '';
   if (job.expenses) {
-    document.getElementById('expTransport').value = job.expenses.transport || 0;
-    document.getElementById('expCustoms').value = job.expenses.customs || 0;
-    document.getElementById('expAgent').value = job.expenses.agent || 0;
-    document.getElementById('expDoc').value = job.expenses.documentation || 0;
-    document.getElementById('expMisc').value = job.expenses.miscellaneous || 0;
-    document.getElementById('expOther').value = job.expenses.other || 0;
+    document.getElementById('expTransport').value = job.expenses.transport || 0; document.getElementById('expCustoms').value = job.expenses.customs || 0;
+    document.getElementById('expAgent').value = job.expenses.agent || 0; document.getElementById('expDoc').value = job.expenses.documentation || 0;
+    document.getElementById('expMisc').value = job.expenses.miscellaneous || 0; document.getElementById('expOther').value = job.expenses.other || 0;
   }
-  calcJobBalance();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  calcJobBalance(); window.scrollTo({ top: 0, behavior: 'smooth' });
   switchTab('jobs', document.querySelectorAll('.nav-item')[1]);
 }
-
 async function deleteJob(id) {
   if (!confirm('Are you sure you want to delete this job? This cannot be undone.')) return;
   setSyncStatus('saving');
-  try {
-    await db.collection('users').doc(currentUser.uid).collection('jobs').doc(id).delete();
-    showToast('✓ Job deleted', 'success');
-    await loadData();
-  } catch(e) {
-    showToast('Error deleting: ' + e.message, 'error');
-  }
+  try { await db.collection('users').doc(currentUser.uid).collection('jobs').doc(id).delete(); showToast('✓ Job deleted', 'success'); await loadData(); } 
+  catch(e) { showToast('Error deleting: ' + e.message, 'error'); }
 }
 
-// ==================== RENDER JOBS TABLE ====================
 function renderJobs() {
-  const filterStatus = document.getElementById('jobFilterStatus').value;
-  const filterDir = document.getElementById('jobFilterDirection').value;
+  const filterStatus = document.getElementById('jobFilterStatus').value, filterDir = document.getElementById('jobFilterDirection').value;
   const search = (document.getElementById('jobSearch').value || '').toLowerCase();
-  
   let filtered = allJobs.filter(j => {
     if (filterStatus !== 'All' && j.status !== filterStatus) return false;
     if (filterDir !== 'All' && j.direction !== filterDir) return false;
     if (search && !j.customer.toLowerCase().includes(search) && !(j.goods||'').toLowerCase().includes(search)) return false;
     return true;
   });
-
   const tbody = document.getElementById('jobsTableBody');
-  if (filtered.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="11" class="no-data">No jobs found. Click "+ New Job" to get started.</td></tr>';
-    return;
-  }
-
+  if (filtered.length === 0) { tbody.innerHTML = '<tr><td colspan="11" class="no-data">No jobs found. Click "+ New Job" to get started.</td></tr>'; return; }
   tbody.innerHTML = filtered.map(j => {
     const statusClass = j.status === 'Paid in Full' ? 'status-paid' : j.status === 'Partially Paid' ? 'status-partial' : 'status-unpaid';
     const statusIcon = j.status === 'Paid in Full' ? '✓' : j.status === 'Partially Paid' ? '◐' : '✗';
-    return `<tr>
-      <td>${formatDate(j.date)}</td>
-      <td><strong>${esc(j.customer)}</strong></td>
-      <td>${j.direction}</td>
-      <td>${esc(j.goods||'-')}</td>
-      <td>₦${formatNum(j.chargedNGN||0)}</td>
-      <td>₦${formatNum(j.paid||0)}</td>
-      <td style="color:${(j.owed||0)>0?'var(--danger)':'var(--success)'}">₦${formatNum(j.owed||0)}</td>
-      <td>₦${formatNum(j.expTotal||0)}</td>
-      <td style="color:${(j.profit||0)>=0?'var(--success)':'var(--danger)'};font-weight:600">₦${formatNum(j.profit||0)}</td>
-      <td><span class="status-badge ${statusClass}">${statusIcon} ${j.status}</span></td>
-      <td>
-        <button class="btn btn-warning btn-sm" onclick="editJob('${j.id}')" title="Edit">✏️</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteJob('${j.id}')" title="Delete">🗑️</button>
-      </td>
-    </tr>`;
+    return `<tr><td>${formatDate(j.date)}</td><td><strong>${esc(j.customer)}</strong></td><td>${j.direction}</td><td>${esc(j.goods||'-')}</td><td>₦${formatNum(j.chargedNGN||0)}</td><td>₦${formatNum(j.paid||0)}</td><td style="color:${(j.owed||0)>0?'var(--danger)':'var(--success)'}">₦${formatNum(j.owed||0)}</td><td>₦${formatNum(j.expTotal||0)}</td><td style="color:${(j.profit||0)>=0?'var(--success)':'var(--danger)'};font-weight:600">₦${formatNum(j.profit||0)}</td><td><span class="status-badge ${statusClass}">${statusIcon} ${j.status}</span></td><td><button class="btn btn-warning btn-sm" onclick="editJob('${j.id}')" title="Edit">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteJob('${j.id}')" title="Delete">🗑️</button></td></tr>`;
   }).join('');
 }
 
-// ==================== CUSTOMERS ====================
 function getCustomerStats(jobs) {
   const customerMap = {};
   jobs.forEach(j => {
-    if (!customerMap[j.customer]) {
-      customerMap[j.customer] = { jobs:0, billed:0, paid:0, owed:0, profit:0, lastDate:'', directions:{}, goodsTypes:{} };
-    }
-    const c = customerMap[j.customer];
-    c.jobs++;
-    c.billed += (j.chargedNGN||0);
-    c.paid += (j.paid||0);
-    c.owed += (j.owed||0);
-    c.profit += (j.profit||0);
+    if (!customerMap[j.customer]) customerMap[j.customer] = { jobs:0, billed:0, paid:0, owed:0, profit:0, lastDate:'', directions:{}, goodsTypes:{} };
+    const c = customerMap[j.customer]; c.jobs++; c.billed += (j.chargedNGN||0); c.paid += (j.paid||0); c.owed += (j.owed||0); c.profit += (j.profit||0);
     if (j.date > c.lastDate) c.lastDate = j.date;
-    c.directions[j.direction] = (c.directions[j.direction]||0) + 1;
-    if (j.goods) c.goodsTypes[j.goods] = (c.goodsTypes[j.goods]||0) + 1;
+    c.directions[j.direction] = (c.directions[j.direction]||0) + 1; if (j.goods) c.goodsTypes[j.goods] = (c.goodsTypes[j.goods]||0) + 1;
   });
   return customerMap;
 }
 
 function renderCustomers() {
-  const customerMap = getCustomerStats(allJobs);
-  const tbody = document.getElementById('customersTableBody');
+  const customerMap = getCustomerStats(allJobs), tbody = document.getElementById('customersTableBody');
   const entries = Object.entries(customerMap).sort((a,b) => b[1].billed - a[1].billed);
-  if (entries.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" class="no-data">No customers yet. Add your first job to see customer data.</td></tr>';
-  } else {
-    tbody.innerHTML = entries.map(([name, c]) => {
-      const statusClass = c.owed <= 0 ? 'status-paid' : c.paid > 0 ? 'status-partial' : 'status-unpaid';
-      const statusText = c.owed <= 0 ? '✓ Clear' : c.paid > 0 ? '◐ Partial' : '✗ Owing';
-      return `<tr>
-        <td><strong>${esc(name)}</strong></td>
-        <td>${c.jobs}</td>
-        <td>₦${formatNum(c.billed)}</td>
-        <td>₦${formatNum(c.paid)}</td>
-        <td style="color:${c.owed>0?'var(--danger)':'var(--success)'};font-weight:600">₦${formatNum(c.owed)}</td>
-        <td>${c.lastDate ? formatDate(c.lastDate) : '-'}</td>
-        <td><span class="status-badge ${statusClass}">${statusText}</span></td>
-      </tr>`;
-    }).join('');
-  }
-
+  if (entries.length === 0) tbody.innerHTML = '<tr><td colspan="7" class="no-data">No customers yet. Add your first job to see customer data.</td></tr>';
+  else tbody.innerHTML = entries.map(([name, c]) => {
+    const statusClass = c.owed <= 0 ? 'status-paid' : c.paid > 0 ? 'status-partial' : 'status-unpaid';
+    const statusText = c.owed <= 0 ? '✓ Clear' : c.paid > 0 ? '◐ Partial' : '✗ Owing';
+    return `<tr><td><strong>${esc(name)}</strong></td><td>${c.jobs}</td><td>₦${formatNum(c.billed)}</td><td>₦${formatNum(c.paid)}</td><td style="color:${c.owed>0?'var(--danger)':'var(--success)'};font-weight:600">₦${formatNum(c.owed)}</td><td>${c.lastDate ? formatDate(c.lastDate) : '-'}</td><td><span class="status-badge ${statusClass}">${statusText}</span></td></tr>`;
+  }).join('');
   const outstanding = allJobs.filter(j => (j.owed||0) > 0).sort((a,b) => (b.owed||0) - (a.owed||0));
   ['outstandingTableBody', 'outstandingTableBody2'].forEach(tid => {
-    const otbody = document.getElementById(tid);
-    if (!otbody) return;
-    if (outstanding.length === 0) {
-      otbody.innerHTML = '<tr><td colspan="6" class="no-data">✓ No outstanding payments — great job!</td></tr>';
-    } else {
-      otbody.innerHTML = outstanding.map(j => `<tr>
-        <td>${formatDate(j.date)}</td>
-        <td><strong>${esc(j.customer)}</strong></td>
-        <td>${esc(j.goods||'-')}</td>
-        <td>₦${formatNum(j.chargedNGN||0)}</td>
-        <td>₦${formatNum(j.paid||0)}</td>
-        <td style="color:var(--danger);font-weight:600">₦${formatNum(j.owed||0)}</td>
-      </tr>`).join('');
-    }
+    const otbody = document.getElementById(tid); if (!otbody) return;
+    if (outstanding.length === 0) otbody.innerHTML = '<tr><td colspan="6" class="no-data">✓ No outstanding payments — great job!</td></tr>';
+    else otbody.innerHTML = outstanding.map(j => `<tr><td>${formatDate(j.date)}</td><td><strong>${esc(j.customer)}</strong></td><td>${esc(j.goods||'-')}</td><td>₦${formatNum(j.chargedNGN||0)}</td><td>₦${formatNum(j.paid||0)}</td><td style="color:var(--danger);font-weight:600">₦${formatNum(j.owed||0)}</td></tr>`).join('');
   });
 }
+function updateCustomerDatalist() { const customers = [...new Set(allJobs.map(j => j.customer))]; document.getElementById('customerList').innerHTML = customers.map(c => `<option value="${esc(c)}">`).join(''); }
 
-function updateCustomerDatalist() {
-  const customers = [...new Set(allJobs.map(j => j.customer))];
-  document.getElementById('customerList').innerHTML = customers.map(c => `<option value="${esc(c)}">`).join('');
-}
-
-// ==================== DASHBOARD ====================
 function getDateRange(period) {
-  const now = new Date();
-  const today = now.toISOString().split('T')[0];
-  let from, to = today;
+  const now = new Date(), today = now.toISOString().split('T')[0]; let from, to = today;
   switch(period) {
     case 'today': from = today; break;
-    case 'week':
-      const weekAgo = new Date(now); weekAgo.setDate(now.getDate() - 7);
-      from = weekAgo.toISOString().split('T')[0]; break;
-    case 'month':
-      const monthAgo = new Date(now); monthAgo.setMonth(now.getMonth() - 1);
-      from = monthAgo.toISOString().split('T')[0]; break;
-    case 'quarter':
-      const qAgo = new Date(now); qAgo.setMonth(now.getMonth() - 3);
-      from = qAgo.toISOString().split('T')[0]; break;
-    case 'year':
-      const yearAgo = new Date(now); yearAgo.setFullYear(now.getFullYear() - 1);
-      from = yearAgo.toISOString().split('T')[0]; break;
+    case 'week': const weekAgo = new Date(now); weekAgo.setDate(now.getDate() - 7); from = weekAgo.toISOString().split('T')[0]; break;
+    case 'month': const monthAgo = new Date(now); monthAgo.setMonth(now.getMonth() - 1); from = monthAgo.toISOString().split('T')[0]; break;
+    case 'quarter': const qAgo = new Date(now); qAgo.setMonth(now.getMonth() - 3); from = qAgo.toISOString().split('T')[0]; break;
+    case 'year': const yearAgo = new Date(now); yearAgo.setFullYear(now.getFullYear() - 1); from = yearAgo.toISOString().split('T')[0]; break;
     case 'all': from = '2000-01-01'; break;
-    case 'custom':
-      from = document.getElementById('dashDateFrom').value || '2000-01-01';
-      to = document.getElementById('dashDateTo').value || today;
-      break;
+    case 'custom': from = document.getElementById('dashDateFrom').value || '2000-01-01'; to = document.getElementById('dashDateTo').value || today; break;
   }
   return { from, to };
 }
@@ -2012,733 +1015,141 @@ function loadDashboard() {
   const period = document.getElementById('dashPeriod').value;
   document.getElementById('customDashRange').style.display = period === 'custom' ? 'flex' : 'none';
   document.getElementById('customDashRange2').style.display = period === 'custom' ? 'flex' : 'none';
-  
-  const { from, to } = getDateRange(period);
-  const filtered = allJobs.filter(j => j.date >= from && j.date <= to);
-  
-  const totalJobs = filtered.length;
-  const totalBilled = filtered.reduce((s,j) => s + (j.chargedNGN||0), 0);
-  const totalReceived = filtered.reduce((s,j) => s + (j.paid||0), 0);
-  const totalOutstanding = filtered.reduce((s,j) => s + (j.owed||0), 0);
-  const totalExpenses = filtered.reduce((s,j) => s + (j.expTotal||0), 0);
-  const netProfit = totalReceived - totalExpenses;
-
+  const { from, to } = getDateRange(period), filtered = allJobs.filter(j => j.date >= from && j.date <= to);
+  const totalJobs = filtered.length, totalBilled = filtered.reduce((s,j) => s + (j.chargedNGN||0), 0);
+  const totalReceived = filtered.reduce((s,j) => s + (j.paid||0), 0), totalOutstanding = filtered.reduce((s,j) => s + (j.owed||0), 0);
+  const totalExpenses = filtered.reduce((s,j) => s + (j.expTotal||0), 0), netProfit = totalReceived - totalExpenses;
   document.getElementById('kpiGrid').innerHTML = `
-    <div class="kpi-card">
-      <div class="label">Total Jobs</div>
-      <div class="value blue">${totalJobs}</div>
-      <div class="trend up">📦 Active shipments</div>
-    </div>
-    <div class="kpi-card">
-      <div class="label">Total Billed</div>
-      <div class="value">₦${formatNum(totalBilled)}</div>
-      <div class="trend">💼 Invoiced amount</div>
-    </div>
-    <div class="kpi-card">
-      <div class="label">Total Received</div>
-      <div class="value green">₦${formatNum(totalReceived)}</div>
-      <div class="trend up">✓ Collected</div>
-    </div>
-    <div class="kpi-card">
-      <div class="label">Outstanding</div>
-      <div class="value red">₦${formatNum(totalOutstanding)}</div>
-      <div class="trend ${totalOutstanding>0?'down':'up'}">${totalOutstanding>0?'⚠ Follow up':'✓ All clear'}</div>
-    </div>
-    <div class="kpi-card">
-      <div class="label">Total Expenses</div>
-      <div class="value red">₦${formatNum(totalExpenses)}</div>
-      <div class="trend">📊 Operational costs</div>
-    </div>
-    <div class="kpi-card">
-      <div class="label">Net Profit</div>
-      <div class="value ${netProfit>=0?'green':'red'}">₦${formatNum(netProfit)}</div>
-      <div class="trend ${netProfit>=0?'up':'down'}">${netProfit>=0?'📈 Profitable':'📉 Loss'}</div>
-    </div>
-  `;
-
+    <div class="kpi-card"><div class="label">Total Jobs</div><div class="value blue">${totalJobs}</div><div class="trend up">📦 Active shipments</div></div>
+    <div class="kpi-card"><div class="label">Total Billed</div><div class="value">₦${formatNum(totalBilled)}</div><div class="trend">💼 Invoiced amount</div></div>
+    <div class="kpi-card"><div class="label">Total Received</div><div class="value green">₦${formatNum(totalReceived)}</div><div class="trend up">✓ Collected</div></div>
+    <div class="kpi-card"><div class="label">Outstanding</div><div class="value red">₦${formatNum(totalOutstanding)}</div><div class="trend ${totalOutstanding>0?'down':'up'}">${totalOutstanding>0?'⚠ Follow up':'✓ All clear'}</div></div>
+    <div class="kpi-card"><div class="label">Total Expenses</div><div class="value red">₦${formatNum(totalExpenses)}</div><div class="trend">📊 Operational costs</div></div>
+    <div class="kpi-card"><div class="label">Net Profit</div><div class="value ${netProfit>=0?'green':'red'}">₦${formatNum(netProfit)}</div><div class="trend ${netProfit>=0?'up':'down'}">${netProfit>=0?'📈 Profitable':'📉 Loss'}</div></div>`;
   renderTopCustomerSpotlight(filtered);
   renderBusinessInsights(filtered, totalJobs, totalBilled, totalReceived, totalOutstanding, totalExpenses, netProfit, 'insightsContent');
-  renderTopCustomersTable(filtered);
-  renderCharts(filtered, totalBilled, totalReceived, totalExpenses, netProfit);
+  renderTopCustomersTable(filtered); renderCharts(filtered, totalBilled, totalReceived, totalExpenses, netProfit);
 }
 
 function renderTopCustomerSpotlight(filtered) {
-  const container = document.getElementById('topCustomerSpotlight');
-  if (filtered.length === 0) {
-    container.innerHTML = '';
-    return;
-  }
-  
-  const customerMap = getCustomerStats(filtered);
-  const entries = Object.entries(customerMap).sort((a,b) => b[1].paid - a[1].paid);
-  
-  if (entries.length === 0) {
-    container.innerHTML = '';
-    return;
-  }
-  
-  const [topName, topData] = entries[0];
-  const profitMargin = topData.billed > 0 ? ((topData.profit / topData.billed) * 100).toFixed(1) : 0;
-  const topDirection = Object.entries(topData.directions).sort((a,b) => b[1]-a[1])[0];
-  const topGood = Object.entries(topData.goodsTypes).sort((a,b) => b[1]-a[1])[0];
-  
-  container.innerHTML = `
-    <div class="top-customer-spotlight">
-      <div class="tc-header">
-        <div>
-          <div class="tc-badge">🏆 #1 Best Customer</div>
-          <div class="tc-name">${esc(topName)}</div>
-          <div class="tc-subtitle">Your most valuable customer this period</div>
-        </div>
-      </div>
-      <div class="tc-stats">
-        <div class="tc-stat">
-          <div class="tc-label">Total Jobs</div>
-          <div class="tc-value blue">${topData.jobs}</div>
-        </div>
-        <div class="tc-stat">
-          <div class="tc-label">Total Billed</div>
-          <div class="tc-value gold">₦${formatNum(topData.billed)}</div>
-        </div>
-        <div class="tc-stat">
-          <div class="tc-label">Total Paid</div>
-          <div class="tc-value green">₦${formatNum(topData.paid)}</div>
-        </div>
-        <div class="tc-stat">
-          <div class="tc-label">Profit Generated</div>
-          <div class="tc-value ${topData.profit>=0?'green':'red'}">₦${formatNum(topData.profit)}</div>
-        </div>
-        <div class="tc-stat">
-          <div class="tc-label">Profit Margin</div>
-          <div class="tc-value gold">${profitMargin}%</div>
-        </div>
-        <div class="tc-stat">
-          <div class="tc-label">Outstanding</div>
-          <div class="tc-value ${topData.owed>0?'red':'green'}">₦${formatNum(topData.owed)}</div>
-        </div>
-        <div class="tc-stat">
-          <div class="tc-label">Top Direction</div>
-          <div class="tc-value blue">${topDirection ? topDirection[0] : '-'}</div>
-        </div>
-        <div class="tc-stat">
-          <div class="tc-label">Top Goods</div>
-          <div class="tc-value" style="font-size:13px">${topGood ? esc(topGood[0]) : '-'}</div>
-        </div>
-      </div>
-    </div>
-  `;
+  const container = document.getElementById('topCustomerSpotlight'); if (filtered.length === 0) { container.innerHTML = ''; return; }
+  const customerMap = getCustomerStats(filtered), entries = Object.entries(customerMap).sort((a,b) => b[1].paid - a[1].paid);
+  if (entries.length === 0) { container.innerHTML = ''; return; }
+  const [topName, topData] = entries[0], profitMargin = topData.billed > 0 ? ((topData.profit / topData.billed) * 100).toFixed(1) : 0;
+  const topDirection = Object.entries(topData.directions).sort((a,b) => b[1]-a[1])[0], topGood = Object.entries(topData.goodsTypes).sort((a,b) => b[1]-a[1])[0];
+  container.innerHTML = `<div class="top-customer-spotlight"><div class="tc-header"><div><div class="tc-badge">🏆 #1 Best Customer</div><div class="tc-name">${esc(topName)}</div><div class="tc-subtitle">Your most valuable customer this period</div></div></div><div class="tc-stats"><div class="tc-stat"><div class="tc-label">Total Jobs</div><div class="tc-value blue">${topData.jobs}</div></div><div class="tc-stat"><div class="tc-label">Total Billed</div><div class="tc-value gold">₦${formatNum(topData.billed)}</div></div><div class="tc-stat"><div class="tc-label">Total Paid</div><div class="tc-value green">₦${formatNum(topData.paid)}</div></div><div class="tc-stat"><div class="tc-label">Profit Generated</div><div class="tc-value ${topData.profit>=0?'green':'red'}">₦${formatNum(topData.profit)}</div></div><div class="tc-stat"><div class="tc-label">Profit Margin</div><div class="tc-value gold">${profitMargin}%</div></div><div class="tc-stat"><div class="tc-label">Outstanding</div><div class="tc-value ${topData.owed>0?'red':'green'}">₦${formatNum(topData.owed)}</div></div><div class="tc-stat"><div class="tc-label">Top Direction</div><div class="tc-value blue">${topDirection ? topDirection[0] : '-'}</div></div><div class="tc-stat"><div class="tc-label">Top Goods</div><div class="tc-value" style="font-size:13px">${topGood ? esc(topGood[0]) : '-'}</div></div></div></div>`;
 }
 
 function buildInsights(filtered, totalJobs, totalBilled, totalReceived, totalOutstanding, totalExpenses, netProfit) {
-  const insights = [];
-  const profitMargin = totalBilled > 0 ? ((netProfit / totalBilled) * 100) : 0;
-  const collectionRate = totalBilled > 0 ? ((totalReceived / totalBilled) * 100) : 0;
+  const insights = [], profitMargin = totalBilled > 0 ? ((netProfit / totalBilled) * 100) : 0, collectionRate = totalBilled > 0 ? ((totalReceived / totalBilled) * 100) : 0;
   const outstandingRatio = totalBilled > 0 ? ((totalOutstanding / totalBilled) * 100) : 0;
-  
   const expTotals = { transport:0, customs:0, agent:0, documentation:0, miscellaneous:0, other:0 };
-  filtered.forEach(j => {
-    if (j.expenses) {
-      expTotals.transport += j.expenses.transport||0;
-      expTotals.customs += j.expenses.customs||0;
-      expTotals.agent += j.expenses.agent||0;
-      expTotals.documentation += j.expenses.documentation||0;
-      expTotals.miscellaneous += j.expenses.miscellaneous||0;
-      expTotals.other += j.expenses.other||0;
-    }
-  });
-  const totalExp = Object.values(expTotals).reduce((a,b) => a+b, 0);
-  const transportPct = totalExp > 0 ? (expTotals.transport/totalExp)*100 : 0;
-  const customsPct = totalExp > 0 ? (expTotals.customs/totalExp)*100 : 0;
-  
-  const dirStats = {};
-  filtered.forEach(j => {
-    if (!dirStats[j.direction]) dirStats[j.direction] = { jobs:0, revenue:0, profit:0 };
-    dirStats[j.direction].jobs++;
-    dirStats[j.direction].revenue += (j.paid||0);
-    dirStats[j.direction].profit += (j.profit||0);
-  });
-  
-  const customerMap = getCustomerStats(filtered);
-  const customerEntries = Object.entries(customerMap).sort((a,b) => b[1].billed - a[1].billed);
+  filtered.forEach(j => { if (j.expenses) { expTotals.transport += j.expenses.transport||0; expTotals.customs += j.expenses.customs||0; expTotals.agent += j.expenses.agent||0; expTotals.documentation += j.expenses.documentation||0; expTotals.miscellaneous += j.expenses.miscellaneous||0; expTotals.other += j.expenses.other||0; } });
+  const totalExp = Object.values(expTotals).reduce((a,b) => a+b, 0), transportPct = totalExp > 0 ? (expTotals.transport/totalExp)*100 : 0, customsPct = totalExp > 0 ? (expTotals.customs/totalExp)*100 : 0;
+  const dirStats = {}; filtered.forEach(j => { if (!dirStats[j.direction]) dirStats[j.direction] = { jobs:0, revenue:0, profit:0 }; dirStats[j.direction].jobs++; dirStats[j.direction].revenue += (j.paid||0); dirStats[j.direction].profit += (j.profit||0); });
+  const customerMap = getCustomerStats(filtered), customerEntries = Object.entries(customerMap).sort((a,b) => b[1].billed - a[1].billed);
   const topCustomerShare = customerEntries.length > 0 && totalBilled > 0 ? (customerEntries[0][1].billed / totalBilled) * 100 : 0;
+  const paidFull = filtered.filter(j => j.status === 'Paid in Full').length, partial = filtered.filter(j => j.status === 'Partially Paid').length, unpaid = filtered.filter(j => j.status === 'Unpaid').length;
   
-  const paidFull = filtered.filter(j => j.status === 'Paid in Full').length;
-  const partial = filtered.filter(j => j.status === 'Partially Paid').length;
-  const unpaid = filtered.filter(j => j.status === 'Unpaid').length;
-  
-  if (totalJobs === 0) {
-    insights.push({
-      type: 'info', icon: '📋',
-      title: 'Welcome to AeroClear Pro',
-      text: 'Start adding jobs to see personalized business insights based on aviation, shipping, and clearing industry benchmarks. Your data will be analyzed against real industry standards.',
-      metric: ''
-    });
-  } else {
-    if (profitMargin < 0) {
-      insights.push({
-        type: 'negative', icon: '📉',
-        title: 'Critical: Operating at a Loss',
-        text: `Your profit margin is ${profitMargin.toFixed(1)}%. In the clearing and forwarding industry, healthy margins are 15-25%. Immediately review your expense structure — particularly transport and agent fees which are often negotiable. Consider consolidating shipments to reduce per-unit costs and renegotiating contracts with transport providers.`,
-        metric: `Margin: ${profitMargin.toFixed(1)}% | Benchmark: 15-25%`
-      });
-    } else if (profitMargin < 15) {
-      insights.push({
-        type: 'warning', icon: '⚠️',
-        title: 'Low Profit Margin — Action Needed',
-        text: `Your margin of ${profitMargin.toFixed(1)}% is below the industry standard of 15-25%. With rising fuel costs affecting air and sea freight in 2026, consider: (1) Adding value-added services like warehousing or insurance brokerage (2-5% margin boost), (2) Renegotiating agent fees, (3) Implementing dynamic pricing based on shipment urgency and complexity.`,
-        metric: `Current: ${profitMargin.toFixed(1)}% | Target: 15-25%`
-      });
-    } else if (profitMargin >= 25) {
-      insights.push({
-        type: 'positive', icon: '📈',
-        title: 'Excellent Profit Performance',
-        text: `Your ${profitMargin.toFixed(1)}% profit margin exceeds industry benchmarks! This positions you well for growth. Consider reinvesting in technology (digital customs clearance systems), expanding your fleet, or hiring additional clearing agents. The aviation cargo sector is projected to grow 6.2% annually — position yourself to capture this growth.`,
-        metric: `Margin: ${profitMargin.toFixed(1)}% | Above Industry Average`
-      });
-    } else {
-      insights.push({
-        type: 'positive', icon: '✅',
-        title: 'Healthy Profit Margin',
-        text: `Your ${profitMargin.toFixed(1)}% margin is within the healthy range for logistics operations. Maintain this by monitoring expense ratios and keeping collection rates high. The clearing industry is seeing increased competition, so focus on customer retention and service quality.`,
-        metric: `Margin: ${profitMargin.toFixed(1)}% | Industry: 15-25%`
-      });
-    }
+  if (totalJobs === 0) insights.push({ type: 'info', icon: '📋', title: 'Welcome to AKINEX', text: 'Start adding jobs to see personalized business insights based on aviation, shipping, and clearing industry benchmarks.', metric: '' });
+  else {
+    if (profitMargin < 0) insights.push({ type: 'negative', icon: '📉', title: 'Critical: Operating at a Loss', text: `Your profit margin is ${profitMargin.toFixed(1)}%. In the clearing and forwarding industry, healthy margins are 15-25%. Immediately review your expense structure.`, metric: `Margin: ${profitMargin.toFixed(1)}% | Benchmark: 15-25%` });
+    else if (profitMargin < 15) insights.push({ type: 'warning', icon: '⚠️', title: 'Low Profit Margin — Action Needed', text: `Your margin of ${profitMargin.toFixed(1)}% is below the industry standard of 15-25%. Consider adding value-added services like warehousing or insurance brokerage.`, metric: `Current: ${profitMargin.toFixed(1)}% | Target: 15-25%` });
+    else if (profitMargin >= 25) insights.push({ type: 'positive', icon: '📈', title: 'Excellent Profit Performance', text: `Your ${profitMargin.toFixed(1)}% profit margin exceeds industry benchmarks! Consider reinvesting in technology or expanding your fleet.`, metric: `Margin: ${profitMargin.toFixed(1)}% | Above Industry Average` });
+    else insights.push({ type: 'positive', icon: '✅', title: 'Healthy Profit Margin', text: `Your ${profitMargin.toFixed(1)}% margin is within the healthy range for logistics operations. Maintain this by monitoring expense ratios.`, metric: `Margin: ${profitMargin.toFixed(1)}% | Industry: 15-25%` });
     
-    if (collectionRate < 70) {
-      insights.push({
-        type: 'negative', icon: '💸',
-        title: 'Critical: Cash Flow Risk',
-        text: `Only ${collectionRate.toFixed(1)}% of billed amounts collected. In logistics, delayed payments can cripple operations, especially when you must pay customs duties and transport upfront. Implement: (1) 50-70% advance payment for new customers, (2) Escrow for high-value shipments, (3) Automated payment reminders, (4) Consider factoring outstanding invoices if cash flow is critical.`,
-        metric: `Collection: ${collectionRate.toFixed(1)}% | Target: >85%`
-      });
-    } else if (collectionRate < 90) {
-      insights.push({
-        type: 'warning', icon: '⏰',
-        title: 'Improve Collection Efficiency',
-        text: `${collectionRate.toFixed(1)}% collection rate is acceptable but leaves room for improvement. Industry average is 85-92%. Follow up on outstanding payments within 7 days of due date. Offer small discounts (2-3%) for early payment to incentivize faster collections. This improves your working capital for taking on larger shipments.`,
-        metric: `Collection: ${collectionRate.toFixed(1)}% | Industry Avg: 85-92%`
-      });
-    } else {
-      insights.push({
-        type: 'positive', icon: '💰',
-        title: 'Strong Cash Collection',
-        text: `${collectionRate.toFixed(1)}% collection rate is excellent! Strong cash flow allows you to negotiate better rates with airlines and shipping lines, take on larger contracts, and invest in business growth. Consider offering credit terms to your best customers as a competitive advantage.`,
-        metric: `Collection: ${collectionRate.toFixed(1)}% | Above Average`
-      });
-    }
+    if (collectionRate < 70) insights.push({ type: 'negative', icon: '💸', title: 'Critical: Cash Flow Risk', text: `Only ${collectionRate.toFixed(1)}% of billed amounts collected. Implement 50-70% advance payment for new customers and automated reminders.`, metric: `Collection: ${collectionRate.toFixed(1)}% | Target: >85%` });
+    else if (collectionRate < 90) insights.push({ type: 'warning', icon: '⏰', title: 'Improve Collection Efficiency', text: `${collectionRate.toFixed(1)}% collection rate is acceptable but leaves room for improvement. Offer small discounts (2-3%) for early payment.`, metric: `Collection: ${collectionRate.toFixed(1)}% | Industry Avg: 85-92%` });
+    else insights.push({ type: 'positive', icon: '💰', title: 'Strong Cash Collection', text: `${collectionRate.toFixed(1)}% collection rate is excellent! Strong cash flow allows you to negotiate better rates with airlines and shipping lines.`, metric: `Collection: ${collectionRate.toFixed(1)}% | Above Average` });
     
-    if (totalOutstanding > 0 && outstandingRatio > 30) {
-      insights.push({
-        type: 'negative', icon: '🚨',
-        title: 'High Outstanding Payments Risk',
-        text: `${outstandingRatio.toFixed(1)}% of revenue is outstanding (₦${formatNum(totalOutstanding)}). This is critical in clearing where you often prepay duties and freight. Immediately: (1) Send formal demand letters to top debtors, (2) Suspend services for customers with >60 days outstanding, (3) Consider legal action for chronic defaulters, (4) Require deposits for future shipments.`,
-        metric: `Outstanding: ₦${formatNum(totalOutstanding)} (${outstandingRatio.toFixed(1)}%)`
-      });
-    }
-    
-    if (transportPct > 50 && totalExp > 0) {
-      insights.push({
-        type: 'warning', icon: '🚛',
-        title: 'High Transport Cost Ratio',
-        text: `Transport accounts for ${transportPct.toFixed(1)}% of expenses. With jet fuel prices volatile and road transport costs rising, optimize by: (1) Consolidating shipments for volume discounts, (2) Negotiating annual contracts with reliable transporters, (3) Exploring intermodal options (rail + road), (4) Booking air freight during off-peak seasons for 15-30% savings.`,
-        metric: `Transport: ${transportPct.toFixed(1)}% | Target: <40%`
-      });
-    }
-    
-    if (customsPct > 30 && totalExp > 0) {
-      insights.push({
-        type: 'info', icon: '🏛️',
-        title: 'Customs & Duty Optimization',
-        text: `Customs/duty represents ${customsPct.toFixed(1)}% of expenses. Leverage all available duty exemptions, free trade agreements, and bonded warehouse options. Stay updated on HS code reclassifications that could reduce duty rates. Consider hiring a dedicated customs compliance officer to minimize costly delays and penalties at ports.`,
-        metric: `Customs/Duty: ${customsPct.toFixed(1)}% of expenses`
-      });
-    }
+    if (totalOutstanding > 0 && outstandingRatio > 30) insights.push({ type: 'negative', icon: '🚨', title: 'High Outstanding Payments Risk', text: `${outstandingRatio.toFixed(1)}% of revenue is outstanding (₦${formatNum(totalOutstanding)}). Send formal demand letters and consider suspending services for chronic defaulters.`, metric: `Outstanding: ₦${formatNum(totalOutstanding)} (${outstandingRatio.toFixed(1)}%)` });
+    if (transportPct > 50 && totalExp > 0) insights.push({ type: 'warning', icon: '🚛', title: 'High Transport Cost Ratio', text: `Transport accounts for ${transportPct.toFixed(1)}% of expenses. Consolidate shipments for volume discounts and negotiate annual contracts.`, metric: `Transport: ${transportPct.toFixed(1)}% | Target: <40%` });
+    if (customsPct > 30 && totalExp > 0) insights.push({ type: 'info', icon: '🏛️', title: 'Customs & Duty Optimization', text: `Customs/duty represents ${customsPct.toFixed(1)}% of expenses. Leverage all available duty exemptions and free trade agreements.`, metric: `Customs/Duty: ${customsPct.toFixed(1)}% of expenses` });
     
     const dirEntries = Object.entries(dirStats).sort((a,b) => b[1].profit - a[1].profit);
-    if (dirEntries.length >= 2) {
-      const best = dirEntries[0];
-      const worst = dirEntries[dirEntries.length-1];
-      if (best[1].profit > 0 && worst[1].profit < best[1].profit * 0.3) {
-        insights.push({
-          type: 'strategy', icon: '🎯',
-          title: `Strategic Focus: ${best[0]} Operations`,
-          text: `${best[0]} jobs generate significantly higher profit (₦${formatNum(best[1].profit)}) vs ${worst[0]} (₦${formatNum(worst[1].profit)}). Consider reallocating resources toward ${best[0]}. The global air cargo market is growing at 6.2% CAGR — if ${best[0]} aligns with this trend, double down. For underperforming directions, review pricing or consider exiting unprofitable routes.`,
-          metric: `Best: ${best[0]} (₦${formatNum(best[1].profit)}) | Weakest: ${worst[0]} (₦${formatNum(worst[1].profit)})`
-        });
-      }
-    }
-    
-    if (topCustomerShare > 50 && customerEntries.length > 1) {
-      insights.push({
-        type: 'warning', icon: '⚠️',
-        title: 'Customer Concentration Risk',
-        text: `${customerEntries[0][0]} accounts for ${topCustomerShare.toFixed(1)}% of revenue — this is risky. Industry best practice: no single customer should exceed 30% of revenue. Actively acquire new customers, diversify across industries (agriculture, manufacturing, e-commerce), and strengthen relationships with mid-tier customers.`,
-        metric: `Top Customer: ${topCustomerShare.toFixed(1)}% | Safe: <30%`
-      });
-    }
-    
-    if (unpaid > 0) {
-      insights.push({
-        type: 'negative', icon: '❌',
-        title: `${unpaid} Unpaid Job${unpaid>1?'s':''} Need Attention`,
-        text: `You have ${unpaid} job${unpaid>1?'s':''} with zero payment. In clearing, this often means you've already paid duties and freight out of pocket. Immediately contact these customers. For future jobs, implement: no cargo release until minimum 50% payment is received.`,
-        metric: `Unpaid: ${unpaid} jobs | Value: ₦${formatNum(filtered.filter(j=>j.status==='Unpaid').reduce((s,j)=>s+(j.owed||0),0))}`
-      });
-    }
-    
-    if (totalJobs > 0 && totalJobs < 10) {
-      insights.push({
-        type: 'strategy', icon: '🚀',
-        title: 'Growth Opportunity',
-        text: `With ${totalJobs} jobs in this period, there's significant room for growth. The Nigerian logistics market is valued at $12B+ and growing. Strategies: (1) Partner with e-commerce platforms for last-mile delivery, (2) Offer consolidated groupage services for SMEs, (3) Expand into cold chain logistics for agricultural exports (groundnut, sesame, cocoa), (4) Leverage AfCFTA for cross-border opportunities.`,
-        metric: `Volume: ${totalJobs} jobs | Market: High Opportunity`
-      });
-    }
+    if (dirEntries.length >= 2) { const best = dirEntries[0], worst = dirEntries[dirEntries.length-1]; if (best[1].profit > 0 && worst[1].profit < best[1].profit * 0.3) insights.push({ type: 'strategy', icon: '🎯', title: `Strategic Focus: ${best[0]} Operations`, text: `${best[0]} jobs generate significantly higher profit (₦${formatNum(best[1].profit)}) vs ${worst[0]}. Consider reallocating resources.`, metric: `Best: ${best[0]} (₦${formatNum(best[1].profit)}) | Weakest: ${worst[0]} (₦${formatNum(worst[1].profit)})` }); }
+    if (topCustomerShare > 50 && customerEntries.length > 1) insights.push({ type: 'warning', icon: '⚠️', title: 'Customer Concentration Risk', text: `${customerEntries[0][0]} accounts for ${topCustomerShare.toFixed(1)}% of revenue. Actively acquire new customers to diversify.`, metric: `Top Customer: ${topCustomerShare.toFixed(1)}% | Safe: <30%` });
+    if (unpaid > 0) insights.push({ type: 'negative', icon: '❌', title: `${unpaid} Unpaid Job${unpaid>1?'s':''} Need Attention`, text: `You have ${unpaid} job${unpaid>1?'s':''} with zero payment. Implement a policy: no cargo release until minimum 50% payment is received.`, metric: `Unpaid: ${unpaid} jobs | Value: ₦${formatNum(filtered.filter(j=>j.status==='Unpaid').reduce((s,j)=>s+(j.owed||0),0))}` });
+    if (totalJobs > 0 && totalJobs < 10) insights.push({ type: 'strategy', icon: '🚀', title: 'Growth Opportunity', text: `With ${totalJobs} jobs in this period, there's significant room for growth. Partner with e-commerce platforms and expand into cold chain logistics.`, metric: `Volume: ${totalJobs} jobs | Market: High Opportunity` });
     
     const currentMonth = new Date().getMonth();
-    if (currentMonth >= 9 && currentMonth <= 11) {
-      insights.push({
-        type: 'info', icon: '📅',
-        title: 'Peak Season Alert (Q4)',
-        text: 'Q4 (Oct-Dec) is peak season for logistics due to holiday imports and year-end agricultural exports. Prepare by: pre-booking cargo space with airlines, securing warehouse capacity, hiring temporary clearing agents, and informing customers of potential delays. Charge premium rates (10-20% higher) for urgent peak-season shipments.',
-        metric: 'Peak Season: October - December'
-      });
-    } else if (currentMonth >= 2 && currentMonth <= 4) {
-      insights.push({
-        type: 'info', icon: '🌱',
-        title: 'Agricultural Export Season',
-        text: 'Q1-Q2 is peak season for Nigerian agricultural exports (groundnut, sesame, cocoa, cashew). Position yourself by building relationships with farming cooperatives, understanding phytosanitary requirements, and securing reliable cold chain transport. Export documentation accuracy is critical — invest in training.',
-        metric: 'Export Season: February - May'
-      });
-    }
-    
-    insights.push({
-      type: 'info', icon: '💱',
-      title: 'Currency Risk Management',
-      text: `With NGN volatility, protect your margins by: (1) Quoting international shipments in USD/GBP/EUR with NGN equivalent at current rates, (2) Building a 5-10% currency buffer into pricing, (3) Collecting payments quickly to minimize exchange rate exposure, (4) For large contracts, consider forward contracts with banks to lock in rates.`,
-      metric: `Rates: 1 USD = ₦${exchangeRates.USD} | 1 GBP = ₦${exchangeRates.GBP}`
-    });
+    if (currentMonth >= 9 && currentMonth <= 11) insights.push({ type: 'info', icon: '📅', title: 'Peak Season Alert (Q4)', text: 'Q4 is peak season for logistics. Pre-book cargo space, secure warehouse capacity, and charge premium rates (10-20% higher) for urgent shipments.', metric: 'Peak Season: October - December' });
+    else if (currentMonth >= 2 && currentMonth <= 4) insights.push({ type: 'info', icon: '🌱', title: 'Agricultural Export Season', text: 'Q1-Q2 is peak season for agricultural exports. Build relationships with farming cooperatives and secure reliable cold chain transport.', metric: 'Export Season: February - May' });
+    insights.push({ type: 'info', icon: '💱', title: 'Currency Risk Management', text: `With NGN volatility, protect margins by quoting international shipments in USD/GBP/EUR and building a 5-10% currency buffer into pricing.`, metric: `Rates: 1 USD = ₦${exchangeRates.USD} | 1 GBP = ₦${exchangeRates.GBP}` });
   }
-  
   return insights;
 }
 
 function renderBusinessInsights(filtered, totalJobs, totalBilled, totalReceived, totalOutstanding, totalExpenses, netProfit, containerId) {
   const insights = buildInsights(filtered, totalJobs, totalBilled, totalReceived, totalOutstanding, totalExpenses, netProfit);
-  const container = document.getElementById(containerId);
-  container.innerHTML = insights.slice(0, 6).map(i => `
-    <div class="insight-item ${i.type}">
-      <div class="insight-icon">${i.icon}</div>
-      <div class="insight-content">
-        <div class="insight-title">${i.title}</div>
-        <div class="insight-text">${i.text}</div>
-        ${i.metric ? `<div class="insight-metric">${i.metric}</div>` : ''}
-      </div>
-    </div>
-  `).join('');
+  document.getElementById(containerId).innerHTML = insights.slice(0, 6).map(i => `<div class="insight-item ${i.type}"><div class="insight-icon">${i.icon}</div><div class="insight-content"><div class="insight-title">${i.title}</div><div class="insight-text">${i.text}</div>${i.metric ? `<div class="insight-metric">${i.metric}</div>` : ''}</div></div>`).join('');
 }
-
 function renderFullInsights() {
-  const period = document.getElementById('dashPeriod')?.value || 'month';
-  const { from, to } = getDateRange(period);
+  const period = document.getElementById('dashPeriod')?.value || 'month', { from, to } = getDateRange(period);
   const filtered = allJobs.filter(j => j.date >= from && j.date <= to);
-  const totalJobs = filtered.length;
-  const totalBilled = filtered.reduce((s,j) => s + (j.chargedNGN||0), 0);
-  const totalReceived = filtered.reduce((s,j) => s + (j.paid||0), 0);
-  const totalOutstanding = filtered.reduce((s,j) => s + (j.owed||0), 0);
-  const totalExpenses = filtered.reduce((s,j) => s + (j.expTotal||0), 0);
-  const netProfit = totalReceived - totalExpenses;
-  
+  const totalJobs = filtered.length, totalBilled = filtered.reduce((s,j) => s + (j.chargedNGN||0), 0);
+  const totalReceived = filtered.reduce((s,j) => s + (j.paid||0), 0), totalOutstanding = filtered.reduce((s,j) => s + (j.owed||0), 0);
+  const totalExpenses = filtered.reduce((s,j) => s + (j.expTotal||0), 0), netProfit = totalReceived - totalExpenses;
   const insights = buildInsights(filtered, totalJobs, totalBilled, totalReceived, totalOutstanding, totalExpenses, netProfit);
-  document.getElementById('insightsContentFull').innerHTML = insights.map(i => `
-    <div class="insight-item ${i.type}">
-      <div class="insight-icon">${i.icon}</div>
-      <div class="insight-content">
-        <div class="insight-title">${i.title}</div>
-        <div class="insight-text">${i.text}</div>
-        ${i.metric ? `<div class="insight-metric">${i.metric}</div>` : ''}
-      </div>
-    </div>
-  `).join('');
+  document.getElementById('insightsContentFull').innerHTML = insights.map(i => `<div class="insight-item ${i.type}"><div class="insight-icon">${i.icon}</div><div class="insight-content"><div class="insight-title">${i.title}</div><div class="insight-text">${i.text}</div>${i.metric ? `<div class="insight-metric">${i.metric}</div>` : ''}</div></div>`).join('');
 }
 
 function renderTopCustomersTable(filtered) {
-  const customerMap = getCustomerStats(filtered);
-  const entries = Object.entries(customerMap).sort((a,b) => b[1].billed - a[1].billed);
+  const customerMap = getCustomerStats(filtered), entries = Object.entries(customerMap).sort((a,b) => b[1].billed - a[1].billed);
   const tbody = document.getElementById('topCustomersTableBody');
-  
-  if (entries.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" class="no-data">No jobs in this period</td></tr>';
-    return;
-  }
-  
+  if (entries.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="no-data">No jobs in this period</td></tr>'; return; }
   tbody.innerHTML = entries.map(([name, c], idx) => {
     const statusClass = c.owed <= 0 ? 'status-paid' : c.paid > 0 ? 'status-partial' : 'status-unpaid';
     const statusText = c.owed <= 0 ? '✓ Clear' : c.paid > 0 ? '◐ Partial' : '✗ Owing';
     const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
-    return `<tr>
-      <td><strong>${medal}</strong></td>
-      <td><strong>${esc(name)}</strong></td>
-      <td>${c.jobs}</td>
-      <td>₦${formatNum(c.billed)}</td>
-      <td>₦${formatNum(c.paid)}</td>
-      <td style="color:${c.owed>0?'var(--danger)':'var(--success)'}">₦${formatNum(c.owed)}</td>
-      <td><span class="status-badge ${statusClass}">${statusText}</span></td>
-    </tr>`;
+    return `<tr><td><strong>${medal}</strong></td><td><strong>${esc(name)}</strong></td><td>${c.jobs}</td><td>₦${formatNum(c.billed)}</td><td>₦${formatNum(c.paid)}</td><td style="color:${c.owed>0?'var(--danger)':'var(--success)'}">₦${formatNum(c.owed)}</td><td><span class="status-badge ${statusClass}">${statusText}</span></td></tr>`;
   }).join('');
 }
 
 function renderCharts(filtered, billed, received, expenses, profit) {
-  Object.values(charts).forEach(c => c && c.destroy());
-  charts = {};
-
-  const chartDefaults = {
-    responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { labels: { color: '#9ca3af', font: { family: 'Inter', size: 11 } } } },
-    scales: {
-      x: { ticks: { color: '#6b7280', font: { family: 'Inter', size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
-      y: { ticks: { color: '#6b7280', font: { family: 'JetBrains Mono', size: 10 }, callback: v => '₦' + formatNum(v) }, grid: { color: 'rgba(255,255,255,0.05)' } }
-    }
-  };
-
-  charts.revenue = new Chart(document.getElementById('revenueChart'), {
-    type: 'bar',
-    data: {
-      labels: ['Billed', 'Received', 'Expenses', 'Profit'],
-      datasets: [{
-        data: [billed, received, expenses, profit],
-        backgroundColor: ['#3b82f6', '#10b981', '#ef4444', profit >= 0 ? '#10b981' : '#ef4444'],
-        borderRadius: 8,
-        borderSkipped: false
-      }]
-    },
-    options: { ...chartDefaults, plugins: { legend: { display: false } } }
-  });
-
-  const months = {};
-  const now = new Date();
-  for (let i = 11; i >= 0; i--) {
-    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-    const key = d.toISOString().slice(0,7);
-    months[key] = { revenue: 0, expenses: 0, profit: 0 };
-  }
-  filtered.forEach(j => {
-    const key = j.date.slice(0,7);
-    if (months[key]) {
-      months[key].revenue += (j.paid||0);
-      months[key].expenses += (j.expTotal||0);
-      months[key].profit += (j.profit||0);
-    }
-  });
+  Object.values(charts).forEach(c => c && c.destroy()); charts = {};
+  const chartDefaults = { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9ca3af', font: { family: 'Inter', size: 11 } } } }, scales: { x: { ticks: { color: '#6b7280', font: { family: 'Inter', size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } }, y: { ticks: { color: '#6b7280', font: { family: 'JetBrains Mono', size: 10 }, callback: v => '₦' + formatNum(v) }, grid: { color: 'rgba(255,255,255,0.05)' } } } };
+  charts.revenue = new Chart(document.getElementById('revenueChart'), { type: 'bar', data: { labels: ['Billed', 'Received', 'Expenses', 'Profit'], datasets: [{ data: [billed, received, expenses, profit], backgroundColor: ['#2d8a4e', '#10b981', '#ef4444', profit >= 0 ? '#10b981' : '#ef4444'], borderRadius: 8, borderSkipped: false }] }, options: { ...chartDefaults, plugins: { legend: { display: false } } } });
+  const months = {}, now = new Date(); for (let i = 11; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months[d.toISOString().slice(0,7)] = { revenue: 0, expenses: 0, profit: 0 }; }
+  filtered.forEach(j => { const key = j.date.slice(0,7); if (months[key]) { months[key].revenue += (j.paid||0); months[key].expenses += (j.expTotal||0); months[key].profit += (j.profit||0); } });
   const monthLabels = Object.keys(months).map(k => { const [y,m] = k.split('-'); return new Date(y,m-1).toLocaleDateString('en',{month:'short'}); });
-  
-  charts.profitTrend = new Chart(document.getElementById('profitTrendChart'), {
-    type: 'line',
-    data: {
-      labels: monthLabels,
-      datasets: [{
-        label: 'Profit',
-        data: Object.values(months).map(m => m.profit),
-        borderColor: '#3b82f6',
-        backgroundColor: 'rgba(59, 130, 246, 0.1)',
-        fill: true,
-        tension: 0.4,
-        pointBackgroundColor: '#3b82f6',
-        pointBorderColor: '#fff',
-        pointBorderWidth: 2,
-        pointRadius: 4,
-        pointHoverRadius: 6
-      }]
-    },
-    options: chartDefaults
-  });
-
-  const exportCount = filtered.filter(j => j.direction === 'Export').length;
-  const importCount = filtered.filter(j => j.direction === 'Import').length;
-  const clearingCount = filtered.filter(j => j.direction === 'Clearing').length;
-  charts.direction = new Chart(document.getElementById('directionChart'), {
-    type: 'doughnut',
-    data: {
-      labels: ['Export', 'Import', 'Clearing'],
-      datasets: [{ data: [exportCount, importCount, clearingCount], backgroundColor: ['#3b82f6','#10b981','#a855f7'], borderWidth: 0, hoverOffset: 8 }]
-    },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9ca3af', font: { family: 'Inter' } } } } }
-  });
-
-  const paidFull = filtered.filter(j => j.status === 'Paid in Full').length;
-  const partial = filtered.filter(j => j.status === 'Partially Paid').length;
-  const unpaid = filtered.filter(j => j.status === 'Unpaid').length;
-  charts.payment = new Chart(document.getElementById('paymentChart'), {
-    type: 'pie',
-    data: {
-      labels: ['Paid in Full', 'Partially Paid', 'Unpaid'],
-      datasets: [{ data: [paidFull, partial, unpaid], backgroundColor: ['#10b981','#f59e0b','#ef4444'], borderWidth: 0, hoverOffset: 8 }]
-    },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9ca3af', font: { family: 'Inter' } } } } }
-  });
-
-  const custMap = {};
-  filtered.forEach(j => { custMap[j.customer] = (custMap[j.customer]||0) + (j.chargedNGN||0); });
-  const topCust = Object.entries(custMap).sort((a,b) => b[1]-a[1]).slice(0,5);
-  charts.topCust = new Chart(document.getElementById('topCustomersChart'), {
-    type: 'bar',
-    data: {
-      labels: topCust.map(c => c[0]),
-      datasets: [{ data: topCust.map(c => c[1]), backgroundColor: ['#fbbf24','#3b82f6','#10b981','#a855f7','#f59e0b'], borderRadius: 8, borderSkipped: false }]
-    },
-    options: { ...chartDefaults, indexAxis: 'y', plugins: { legend: { display: false } } }
-  });
-
-  const expTotals = { transport:0, customs:0, agent:0, documentation:0, miscellaneous:0, other:0 };
-  filtered.forEach(j => {
-    if (j.expenses) {
-      expTotals.transport += j.expenses.transport||0;
-      expTotals.customs += j.expenses.customs||0;
-      expTotals.agent += j.expenses.agent||0;
-      expTotals.documentation += j.expenses.documentation||0;
-      expTotals.miscellaneous += j.expenses.miscellaneous||0;
-      expTotals.other += j.expenses.other||0;
-    }
-  });
-  charts.expense = new Chart(document.getElementById('expenseChart'), {
-    type: 'doughnut',
-    data: {
-      labels: ['Transport','Customs/Duty','Agent Fee','Documentation','Miscellaneous','Other'],
-      datasets: [{ data: Object.values(expTotals), backgroundColor: ['#3b82f6','#10b981','#f59e0b','#a855f7','#ef4444','#6b7280'], borderWidth: 0, hoverOffset: 8 }]
-    },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9ca3af', font: { family: 'Inter', size: 10 } } } } }
-  });
-
-  charts.trend = new Chart(document.getElementById('trendChart'), {
-    type: 'line',
-    data: {
-      labels: monthLabels,
-      datasets: [
-        { label: 'Revenue', data: Object.values(months).map(m => m.revenue), borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)', fill: true, tension: 0.4, pointRadius: 3 },
-        { label: 'Expenses', data: Object.values(months).map(m => m.expenses), borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)', fill: true, tension: 0.4, pointRadius: 3 },
-        { label: 'Profit', data: Object.values(months).map(m => m.profit), borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.1)', fill: true, tension: 0.4, pointRadius: 3 }
-      ]
-    },
-    options: chartDefaults
-  });
-
-  const dirStats = {};
-  filtered.forEach(j => {
-    if (!dirStats[j.direction]) dirStats[j.direction] = { revenue: 0, profit: 0, expenses: 0 };
-    dirStats[j.direction].revenue += (j.paid||0);
-    dirStats[j.direction].profit += (j.profit||0);
-    dirStats[j.direction].expenses += (j.expTotal||0);
-  });
-  charts.dirProfit = new Chart(document.getElementById('directionProfitChart'), {
-    type: 'bar',
-    data: {
-      labels: Object.keys(dirStats),
-      datasets: [
-        { label: 'Revenue', data: Object.values(dirStats).map(d => d.revenue), backgroundColor: '#3b82f6', borderRadius: 6, borderSkipped: false },
-        { label: 'Profit', data: Object.values(dirStats).map(d => d.profit), backgroundColor: '#10b981', borderRadius: 6, borderSkipped: false },
-        { label: 'Expenses', data: Object.values(dirStats).map(d => d.expenses), backgroundColor: '#ef4444', borderRadius: 6, borderSkipped: false }
-      ]
-    },
-    options: chartDefaults
-  });
+  charts.profitTrend = new Chart(document.getElementById('profitTrendChart'), { type: 'line', data: { labels: monthLabels, datasets: [{ label: 'Profit', data: Object.values(months).map(m => m.profit), borderColor: '#2d8a4e', backgroundColor: 'rgba(45, 138, 78, 0.1)', fill: true, tension: 0.4, pointBackgroundColor: '#2d8a4e', pointBorderColor: '#fff', pointBorderWidth: 2, pointRadius: 4, pointHoverRadius: 6 }] }, options: chartDefaults });
+  charts.direction = new Chart(document.getElementById('directionChart'), { type: 'doughnut', data: { labels: ['Export', 'Import', 'Clearing'], datasets: [{ data: [filtered.filter(j => j.direction === 'Export').length, filtered.filter(j => j.direction === 'Import').length, filtered.filter(j => j.direction === 'Clearing').length], backgroundColor: ['#1e3a5f','#2d8a4e','#a855f7'], borderWidth: 0, hoverOffset: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9ca3af', font: { family: 'Inter' } } } } } });
+  charts.payment = new Chart(document.getElementById('paymentChart'), { type: 'pie', data: { labels: ['Paid in Full', 'Partially Paid', 'Unpaid'], datasets: [{ data: [filtered.filter(j => j.status === 'Paid in Full').length, filtered.filter(j => j.status === 'Partially Paid').length, filtered.filter(j => j.status === 'Unpaid').length], backgroundColor: ['#10b981','#f59e0b','#ef4444'], borderWidth: 0, hoverOffset: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9ca3af', font: { family: 'Inter' } } } } } });
+  const custMap = {}; filtered.forEach(j => { custMap[j.customer] = (custMap[j.customer]||0) + (j.chargedNGN||0); }); const topCust = Object.entries(custMap).sort((a,b) => b[1]-a[1]).slice(0,5);
+  charts.topCust = new Chart(document.getElementById('topCustomersChart'), { type: 'bar', data: { labels: topCust.map(c => c[0]), datasets: [{ data: topCust.map(c => c[1]), backgroundColor: ['#fbbf24','#2d8a4e','#10b981','#a855f7','#f59e0b'], borderRadius: 8, borderSkipped: false }] }, options: { ...chartDefaults, indexAxis: 'y', plugins: { legend: { display: false } } } });
+  const expTotals = { transport:0, customs:0, agent:0, documentation:0, miscellaneous:0, other:0 }; filtered.forEach(j => { if (j.expenses) { expTotals.transport += j.expenses.transport||0; expTotals.customs += j.expenses.customs||0; expTotals.agent += j.expenses.agent||0; expTotals.documentation += j.expenses.documentation||0; expTotals.miscellaneous += j.expenses.miscellaneous||0; expTotals.other += j.expenses.other||0; } });
+  charts.expense = new Chart(document.getElementById('expenseChart'), { type: 'doughnut', data: { labels: ['Transport','Customs/Duty','Agent Fee','Documentation','Miscellaneous','Other'], datasets: [{ data: Object.values(expTotals), backgroundColor: ['#2d8a4e','#10b981','#f59e0b','#a855f7','#ef4444','#6b7280'], borderWidth: 0, hoverOffset: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9ca3af', font: { family: 'Inter', size: 10 } } } } } });
+  charts.trend = new Chart(document.getElementById('trendChart'), { type: 'line', data: { labels: monthLabels, datasets: [{ label: 'Revenue', data: Object.values(months).map(m => m.revenue), borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)', fill: true, tension: 0.4, pointRadius: 3 }, { label: 'Expenses', data: Object.values(months).map(m => m.expenses), borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)', fill: true, tension: 0.4, pointRadius: 3 }, { label: 'Profit', data: Object.values(months).map(m => m.profit), borderColor: '#2d8a4e', backgroundColor: 'rgba(45, 138, 78, 0.1)', fill: true, tension: 0.4, pointRadius: 3 }] }, options: chartDefaults });
+  const dirStats = {}; filtered.forEach(j => { if (!dirStats[j.direction]) dirStats[j.direction] = { revenue: 0, profit: 0, expenses: 0 }; dirStats[j.direction].revenue += (j.paid||0); dirStats[j.direction].profit += (j.profit||0); dirStats[j.direction].expenses += (j.expTotal||0); });
+  charts.dirProfit = new Chart(document.getElementById('directionProfitChart'), { type: 'bar', data: { labels: Object.keys(dirStats), datasets: [{ label: 'Revenue', data: Object.values(dirStats).map(d => d.revenue), backgroundColor: '#1e3a5f', borderRadius: 6, borderSkipped: false }, { label: 'Profit', data: Object.values(dirStats).map(d => d.profit), backgroundColor: '#2d8a4e', borderRadius: 6, borderSkipped: false }, { label: 'Expenses', data: Object.values(dirStats).map(d => d.expenses), backgroundColor: '#ef4444', borderRadius: 6, borderSkipped: false }] }, options: chartDefaults });
 }
 
-// ==================== REPORTS ====================
-function setReportPeriod(period, btn) {
-  reportPeriod = period;
-  document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  document.getElementById('customReportRange').style.display = period === 'custom' ? 'flex' : 'none';
-  if (period !== 'custom') generateReport();
-}
-
+function setReportPeriod(period, btn) { reportPeriod = period; document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active')); if (btn) btn.classList.add('active'); document.getElementById('customReportRange').style.display = period === 'custom' ? 'flex' : 'none'; if (period !== 'custom') generateReport(); }
 function generateReport() {
-  let from, to;
-  const now = new Date();
-  const today = now.toISOString().split('T')[0];
-  
-  switch(reportPeriod) {
-    case 'week':
-      const wa = new Date(now); wa.setDate(now.getDate()-7);
-      from = wa.toISOString().split('T')[0]; to = today; break;
-    case 'month':
-      const ma = new Date(now); ma.setMonth(now.getMonth()-1);
-      from = ma.toISOString().split('T')[0]; to = today; break;
-    case 'quarter':
-      const qa = new Date(now); qa.setMonth(now.getMonth()-3);
-      from = qa.toISOString().split('T')[0]; to = today; break;
-    case 'year':
-      const ya = new Date(now); ya.setFullYear(now.getFullYear()-1);
-      from = ya.toISOString().split('T')[0]; to = today; break;
-    case 'custom':
-      from = document.getElementById('reportDateFrom').value;
-      to = document.getElementById('reportDateTo').value;
-      if (!from || !to) { showToast('Please select date range', 'error'); return; }
-      break;
-  }
-
-  const filtered = allJobs.filter(j => j.date >= from && j.date <= to);
-  const totalJobs = filtered.length;
-  const totalBilled = filtered.reduce((s,j) => s + (j.chargedNGN||0), 0);
-  const totalPaid = filtered.reduce((s,j) => s + (j.paid||0), 0);
-  const totalOutstanding = filtered.reduce((s,j) => s + (j.owed||0), 0);
-  const totalExp = filtered.reduce((s,j) => s + (j.expTotal||0), 0);
-  const netProfit = totalPaid - totalExp;
-  const profitMargin = totalBilled > 0 ? ((netProfit/totalBilled)*100).toFixed(1) : 0;
-  const collectionRate = totalBilled > 0 ? ((totalPaid/totalBilled)*100).toFixed(1) : 0;
-
-  const dailyMap = {};
-  filtered.forEach(j => {
-    if (!dailyMap[j.date]) dailyMap[j.date] = { jobs:0, revenue:0, expenses:0, profit:0 };
-    dailyMap[j.date].jobs++;
-    dailyMap[j.date].revenue += (j.paid||0);
-    dailyMap[j.date].expenses += (j.expTotal||0);
-    dailyMap[j.date].profit += (j.profit||0);
-  });
+  let from, to; const now = new Date(), today = now.toISOString().split('T')[0];
+  switch(reportPeriod) { case 'week': const wa = new Date(now); wa.setDate(now.getDate()-7); from = wa.toISOString().split('T')[0]; to = today; break; case 'month': const ma = new Date(now); ma.setMonth(now.getMonth()-1); from = ma.toISOString().split('T')[0]; to = today; break; case 'quarter': const qa = new Date(now); qa.setMonth(now.getMonth()-3); from = qa.toISOString().split('T')[0]; to = today; break; case 'year': const ya = new Date(now); ya.setFullYear(now.getFullYear()-1); from = ya.toISOString().split('T')[0]; to = today; break; case 'custom': from = document.getElementById('reportDateFrom').value; to = document.getElementById('reportDateTo').value; if (!from || !to) { showToast('Please select date range', 'error'); return; } break; }
+  const filtered = allJobs.filter(j => j.date >= from && j.date <= to), totalJobs = filtered.length;
+  const totalBilled = filtered.reduce((s,j) => s + (j.chargedNGN||0), 0), totalPaid = filtered.reduce((s,j) => s + (j.paid||0), 0);
+  const totalOutstanding = filtered.reduce((s,j) => s + (j.owed||0), 0), totalExp = filtered.reduce((s,j) => s + (j.expTotal||0), 0);
+  const netProfit = totalPaid - totalExp, profitMargin = totalBilled > 0 ? ((netProfit/totalBilled)*100).toFixed(1) : 0, collectionRate = totalBilled > 0 ? ((totalPaid/totalBilled)*100).toFixed(1) : 0;
+  const dailyMap = {}; filtered.forEach(j => { if (!dailyMap[j.date]) dailyMap[j.date] = { jobs:0, revenue:0, expenses:0, profit:0 }; dailyMap[j.date].jobs++; dailyMap[j.date].revenue += (j.paid||0); dailyMap[j.date].expenses += (j.expTotal||0); dailyMap[j.date].profit += (j.profit||0); });
   const dailyEntries = Object.entries(dailyMap).sort((a,b) => a[0].localeCompare(b[0]));
-
-  document.getElementById('reportContent').innerHTML = `
-    <div class="kpi-grid">
-      <div class="kpi-card"><div class="label">Period</div><div class="value blue" style="font-size:14px">${formatDate(from)} — ${formatDate(to)}</div></div>
-      <div class="kpi-card"><div class="label">Total Jobs</div><div class="value">${totalJobs}</div></div>
-      <div class="kpi-card"><div class="label">Revenue</div><div class="value green">₦${formatNum(totalPaid)}</div></div>
-      <div class="kpi-card"><div class="label">Net Profit</div><div class="value ${netProfit>=0?'green':'red'}">₦${formatNum(netProfit)}</div></div>
-      <div class="kpi-card"><div class="label">Profit Margin</div><div class="value">${profitMargin}%</div></div>
-      <div class="kpi-card"><div class="label">Collection Rate</div><div class="value">${collectionRate}%</div></div>
-    </div>
-
-    <div class="card">
-      <h2 class="card-title"><span class="icon">📅</span> Daily Breakdown</h2>
-      <div class="table-wrapper">
-        <table>
-          <thead><tr><th>Date</th><th>Jobs</th><th>Revenue</th><th>Expenses</th><th>Profit</th></tr></thead>
-          <tbody>
-            ${dailyEntries.length === 0 ? '<tr><td colspan="5" class="no-data">No data for this period</td></tr>' :
-            dailyEntries.map(([date, d]) => `<tr>
-              <td>${formatDate(date)}</td><td>${d.jobs}</td>
-              <td>₦${formatNum(d.revenue)}</td><td>₦${formatNum(d.expenses)}</td>
-              <td style="color:${d.profit>=0?'var(--success)':'var(--danger)'};font-weight:600">₦${formatNum(d.profit)}</td>
-            </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="charts-grid">
-      <div class="chart-card">
-        <h3>📊 Revenue Trend</h3>
-        <div class="chart-container"><canvas id="reportRevenueChart"></canvas></div>
-      </div>
-      <div class="chart-card">
-        <h3>📈 Profit Trend</h3>
-        <div class="chart-container"><canvas id="reportProfitChart"></canvas></div>
-      </div>
-    </div>
-  `;
-
-  setTimeout(() => {
-    const rLabels = dailyEntries.map(e => formatDate(e[0]));
-    const reportChartOpts = { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{ticks:{color:'#6b7280',maxRotation:45,font:{family:'Inter',size:10}},grid:{color:'rgba(255,255,255,0.05)'}},y:{ticks:{color:'#6b7280',font:{family:'JetBrains Mono',size:10},callback:v=>'₦'+formatNum(v)},grid:{color:'rgba(255,255,255,0.05)'}}} };
-    new Chart(document.getElementById('reportRevenueChart'), {
-      type: 'bar',
-      data: { labels: rLabels, datasets: [{ data: dailyEntries.map(e => e[1].revenue), backgroundColor: '#10b981', borderRadius: 6, borderSkipped: false }] },
-      options: reportChartOpts
-    });
-    new Chart(document.getElementById('reportProfitChart'), {
-      type: 'line',
-      data: { labels: rLabels, datasets: [{ data: dailyEntries.map(e => e[1].profit), borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.1)', fill: true, tension: 0.4, pointRadius: 3 }] },
-      options: reportChartOpts
-    });
-  }, 100);
+  document.getElementById('reportContent').innerHTML = `<div class="kpi-grid"><div class="kpi-card"><div class="label">Period</div><div class="value blue" style="font-size:14px">${formatDate(from)} — ${formatDate(to)}</div></div><div class="kpi-card"><div class="label">Total Jobs</div><div class="value">${totalJobs}</div></div><div class="kpi-card"><div class="label">Revenue</div><div class="value green">₦${formatNum(totalPaid)}</div></div><div class="kpi-card"><div class="label">Net Profit</div><div class="value ${netProfit>=0?'green':'red'}">₦${formatNum(netProfit)}</div></div><div class="kpi-card"><div class="label">Profit Margin</div><div class="value">${profitMargin}%</div></div><div class="kpi-card"><div class="label">Collection Rate</div><div class="value">${collectionRate}%</div></div></div><div class="card"><h2 class="card-title"><span class="icon">📅</span> Daily Breakdown</h2><div class="table-wrapper"><table><thead><tr><th>Date</th><th>Jobs</th><th>Revenue</th><th>Expenses</th><th>Profit</th></tr></thead><tbody>${dailyEntries.length === 0 ? '<tr><td colspan="5" class="no-data">No data for this period</td></tr>' : dailyEntries.map(([date, d]) => `<tr><td>${formatDate(date)}</td><td>${d.jobs}</td><td>₦${formatNum(d.revenue)}</td><td>₦${formatNum(d.expenses)}</td><td style="color:${d.profit>=0?'var(--success)':'var(--danger)'};font-weight:600">₦${formatNum(d.profit)}</td></tr>`).join('')}</tbody></table></div></div><div class="charts-grid"><div class="chart-card"><h3>📊 Revenue Trend</h3><div class="chart-container"><canvas id="reportRevenueChart"></canvas></div></div><div class="chart-card"><h3>📈 Profit Trend</h3><div class="chart-container"><canvas id="reportProfitChart"></canvas></div></div></div>`;
+  setTimeout(() => { const rLabels = dailyEntries.map(e => formatDate(e[0])), reportChartOpts = { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{ticks:{color:'#6b7280',maxRotation:45,font:{family:'Inter',size:10}},grid:{color:'rgba(255,255,255,0.05)'}},y:{ticks:{color:'#6b7280',font:{family:'JetBrains Mono',size:10},callback:v=>'₦'+formatNum(v)},grid:{color:'rgba(255,255,255,0.05)'}}} }; new Chart(document.getElementById('reportRevenueChart'), { type: 'bar', data: { labels: rLabels, datasets: [{ data: dailyEntries.map(e => e[1].revenue), backgroundColor: '#10b981', borderRadius: 6, borderSkipped: false }] }, options: reportChartOpts }); new Chart(document.getElementById('reportProfitChart'), { type: 'line', data: { labels: rLabels, datasets: [{ data: dailyEntries.map(e => e[1].profit), borderColor: '#2d8a4e', backgroundColor: 'rgba(45, 138, 78, 0.1)', fill: true, tension: 0.4, pointRadius: 3 }] }, options: reportChartOpts }); }, 100);
 }
 
-// ==================== DATA MANAGEMENT ====================
-async function saveRates() {
-  const rates = {
-    USD: parseFloat(document.getElementById('rateUSD').value) || 1500,
-    GBP: parseFloat(document.getElementById('rateGBP').value) || 1900,
-    EUR: parseFloat(document.getElementById('rateEUR').value) || 1600
-  };
-  setSyncStatus('saving');
-  try {
-    await db.collection('users').doc(currentUser.uid).collection('settings').doc('rates').set(rates);
-    exchangeRates = rates;
-    showToast('✓ Exchange rates saved', 'success');
-    setSyncStatus('synced');
-  } catch(e) {
-    showToast('Error saving rates', 'error');
-  }
-}
+async function saveRates() { const rates = { USD: parseFloat(document.getElementById('rateUSD').value) || 1500, GBP: parseFloat(document.getElementById('rateGBP').value) || 1900, EUR: parseFloat(document.getElementById('rateEUR').value) || 1600 }; setSyncStatus('saving'); try { await db.collection('users').doc(currentUser.uid).collection('settings').doc('rates').set(rates); exchangeRates = rates; showToast('✓ Exchange rates saved', 'success'); setSyncStatus('synced'); } catch(e) { showToast('Error saving rates', 'error'); } }
+function exportData() { const data = { jobs: allJobs, rates: exchangeRates, exportDate: new Date().toISOString(), user: currentUser.email }; const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `akinex-backup-${new Date().toISOString().split('T')[0]}.json`; a.click(); showToast('✓ Data exported', 'success'); }
+function importData(event) { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = async (e) => { try { const data = JSON.parse(e.target.result); if (!data.jobs || !Array.isArray(data.jobs)) throw new Error('Invalid file format'); if (!confirm(`Import ${data.jobs.length} jobs? This will add to existing data.`)) return; setSyncStatus('saving'); const batch = db.batch(); data.jobs.forEach(j => { const ref = db.collection('users').doc(currentUser.uid).collection('jobs').doc(); const { id, ...jobData } = j; batch.set(ref, jobData); }); await batch.commit(); showToast(`✓ Imported ${data.jobs.length} jobs`, 'success'); await loadData(); } catch(err) { showToast('Import error: ' + err.message, 'error'); } }; reader.readAsText(file); event.target.value = ''; }
+async function confirmClearData() { if (!confirm('⚠️ This will delete ALL your jobs. Are you sure?')) return; if (!confirm('This action cannot be undone. Really delete everything?')) return; setSyncStatus('saving'); try { const snap = await db.collection('users').doc(currentUser.uid).collection('jobs').get(); const batch = db.batch(); snap.docs.forEach(d => batch.delete(d.ref)); await batch.commit(); showToast('✓ All data cleared', 'success'); await loadData(); } catch(e) { showToast('Error: ' + e.message, 'error'); } }
 
-function exportData() {
-  const data = { jobs: allJobs, rates: exchangeRates, exportDate: new Date().toISOString(), user: currentUser.email };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `aeroclear-backup-${new Date().toISOString().split('T')[0]}.json`;
-  a.click();
-  showToast('✓ Data exported', 'success');
-}
-
-function importData(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = async (e) => {
-    try {
-      const data = JSON.parse(e.target.result);
-      if (!data.jobs || !Array.isArray(data.jobs)) throw new Error('Invalid file format');
-      if (!confirm(`Import ${data.jobs.length} jobs? This will add to existing data.`)) return;
-      setSyncStatus('saving');
-      const batch = db.batch();
-      data.jobs.forEach(j => {
-        const ref = db.collection('users').doc(currentUser.uid).collection('jobs').doc();
-        const { id, ...jobData } = j;
-        batch.set(ref, jobData);
-      });
-      await batch.commit();
-      showToast(`✓ Imported ${data.jobs.length} jobs`, 'success');
-      await loadData();
-    } catch(err) {
-      showToast('Import error: ' + err.message, 'error');
-    }
-  };
-  reader.readAsText(file);
-  event.target.value = '';
-}
-
-async function confirmClearData() {
-  if (!confirm('⚠️ This will delete ALL your jobs. Are you sure?')) return;
-  if (!confirm('This action cannot be undone. Really delete everything?')) return;
-  setSyncStatus('saving');
-  try {
-    const snap = await db.collection('users').doc(currentUser.uid).collection('jobs').get();
-    const batch = db.batch();
-    snap.docs.forEach(d => batch.delete(d.ref));
-    await batch.commit();
-    showToast('✓ All data cleared', 'success');
-    await loadData();
-  } catch(e) {
-    showToast('Error: ' + e.message, 'error');
-  }
-}
-
-// ==================== UTILITIES ====================
 function formatNum(n) { return Number(n||0).toLocaleString('en-NG', {minimumFractionDigits:0, maximumFractionDigits:2}); }
 function formatDate(d) { if (!d) return '-'; const parts = d.split('-'); return `${parts[2]}/${parts[1]}/${parts[0]}`; }
 function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function showToast(msg, type='info') { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast ' + type + ' show'; setTimeout(() => t.classList.remove('show'), 3000); }
 
-function showToast(msg, type='info') {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast ' + type + ' show';
-  setTimeout(() => t.classList.remove('show'), 3000);
-}
-
-// Init
-setDefaultDate();
-document.getElementById('dashDateFrom').value = new Date().toISOString().split('T')[0];
-document.getElementById('dashDateTo').value = new Date().toISOString().split('T')[0];
+setDefaultDate(); document.getElementById('dashDateFrom').value = new Date().toISOString().split('T')[0]; document.getElementById('dashDateTo').value = new Date().toISOString().split('T')[0];
 </script>
 </body>
 </html>
